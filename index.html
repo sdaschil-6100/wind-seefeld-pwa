@@ -318,7 +318,7 @@
           </svg>
           <span>Prognose</span>
         </h2>
-        <a href="https://www.windy.com/de/-Satellit-satellite?satellite,47.129,11.676,9,p:cities" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.windy.com/47.27/11.19?47.27,11.19,10,p:cities" target="_blank" rel="noopener noreferrer"
           class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1">
           <span>Windy Vollansicht</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -327,12 +327,12 @@
         </a>
       </div>
 
-      <!-- Direkte Abbildung des Wetterradars von Windy (Overlay: Radar) -->
+      <!-- Direkte Abbildung des Wetterradars & Vorhersage von Windy für Seefeld -->
       <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
         <iframe
-          title="Windy Wetterradar Seefeld / Tirol"
-          src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricWind=km/h&metricTemp=%C2%B0C&radarRange=-1&overlay=radar&product=radar&level=surface&lat=47.129&lon=11.676&detailLat=47.27&detailLon=11.19&detail=true&message=true&zoom=9"
-          class="w-full h-72 sm:h-96 border-0 block"
+          title="Windy Vorhersage & Radar Seefeld / Tirol"
+          src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricWind=km/h&metricTemp=%C2%B0C&radarRange=-1&overlay=radar&product=ecmwf&level=surface&lat=47.27&lon=11.19&detailLat=47.27&detailLon=11.19&detail=true&message=true&zoom=10"
+          class="w-full h-[27rem] sm:h-[36rem] border-0 block"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
@@ -362,13 +362,18 @@
           </div>
         </details>
 
-        <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 overflow-hidden">
+        <details open class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 overflow-hidden">
           <summary class="cursor-pointer list-none px-4 py-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white select-none">
             <span>ORF Prognose Tirol</span>
             <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
           </summary>
-          <div class="px-4 pb-4 pt-1 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-            <p>Regionale Wetterprognose für Tirol.</p>
+          <div class="px-4 pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
+            <iframe
+              title="ORF Prognose Tirol"
+              src="https://wetter.orf.at/tirol/prognose"
+              class="w-full h-[27rem] sm:h-[36rem] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
+              loading="lazy"
+            ></iframe>
             <a href="https://wetter.orf.at/tirol/prognose" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">
               <span>ORF Wetter Tirol öffnen</span>
@@ -384,12 +389,11 @@
             <span>XC Therm Windprognose</span>
             <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
           </summary>
-          <div class="px-4 pb-4 pt-1 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-            <p>ICON-Modellübersicht auf XC Therm. Eine feste Höhen-Vorgabe auf 2.000 m per URL ist nicht dokumentiert; die Höhenstufe bitte direkt im Tool prüfen.</p>
+          <div class="px-4 pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
             <iframe
               title="XC Therm Windprognose"
               src="https://xctherm.com/icon"
-              class="w-full h-72 sm:h-96 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950"
+              class="w-full h-[27rem] sm:h-[36rem] rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950"
               loading="lazy"
             ></iframe>
             <a href="https://xctherm.com/icon" target="_blank" rel="noopener noreferrer"
