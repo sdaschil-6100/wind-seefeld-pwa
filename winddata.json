@@ -992,9 +992,9 @@
     {
       "id": "hohe_munde",
       "name": "Hohe Munde",
-      "avgKmh": 14,
-      "gustKmh": 29,
-      "dirDeg": 187,
+      "avgKmh": 15,
+      "gustKmh": 43,
+      "dirDeg": 190,
       "time": "2026-12-29T21:20:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
@@ -1388,7 +1388,7 @@
           16,
           16,
           13,
-          15
+          13
         ],
         "gustSeries": [
           26,
@@ -1583,7 +1583,7 @@
           32,
           33,
           29,
-          43
+          29
         ],
         "dirSeries": [
           233,
@@ -1778,7 +1778,7 @@
           196,
           200,
           190,
-          191
+          196
         ],
         "timesSeries": [
           "2026-12-27T21:10:00+00:00",
@@ -1980,9 +1980,9 @@
     {
       "id": "gehrenspitze",
       "name": "Gehrenspitze",
-      "avgKmh": 21,
-      "gustKmh": 28,
-      "dirDeg": 230,
+      "avgKmh": 26,
+      "gustKmh": 38,
+      "dirDeg": 226,
       "time": "2026-12-29T21:20:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
@@ -2376,7 +2376,7 @@
           27,
           28,
           26,
-          27
+          23
         ],
         "gustSeries": [
           39,
@@ -2571,7 +2571,7 @@
           32,
           34,
           31,
-          38
+          33
         ],
         "dirSeries": [
           228,
@@ -2766,7 +2766,7 @@
           224,
           225,
           229,
-          226
+          230
         ],
         "timesSeries": [
           "2026-12-27T21:10:00+00:00",
@@ -3956,9 +3956,9 @@
     {
       "id": "rosshuette",
       "name": "Rosshütte",
-      "avgKmh": 3,
-      "gustKmh": 7,
-      "dirDeg": 72,
+      "avgKmh": 2,
+      "gustKmh": 9,
+      "dirDeg": 201,
       "time": "2026-12-29T21:20:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
@@ -4547,7 +4547,7 @@
           4,
           4,
           5,
-          9
+          6
         ],
         "dirSeries": [
           188,
@@ -4742,7 +4742,7 @@
           79,
           123,
           108,
-          205
+          83
         ],
         "timesSeries": [
           "2026-12-27T21:10:00+00:00",
