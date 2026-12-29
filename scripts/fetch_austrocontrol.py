@@ -20,9 +20,15 @@ OUT_PATH = Path("forecast.json")
 USER_AGENT = "Mozilla/5.0 (compatible; SeefeldWindDashboard/1.0)"
 
 
-def build_opener() -> urllib.request.OpenerDirector:
+def build_opener(user: str | None = None, password: str | None = None) -> urllib.request.OpenerDirector:
     cj = CookieJar()
-    return urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+    handlers: list[urllib.request.BaseHandler] = [urllib.request.HTTPCookieProcessor(cj)]
+    if user and password:
+        mgr = urllib.request.HTTPPasswordMgrWithDefaultRealm()
+        mgr.add_password(None, TARGET_URL, user, password)
+        mgr.add_password(None, "https://www.austrocontrol.at/", user, password)
+        handlers.append(urllib.request.HTTPBasicAuthHandler(mgr))
+    return urllib.request.build_opener(*handlers)
 
 
 def fetch_html(opener: urllib.request.OpenerDirector, url: str, data: dict[str, str] | None = None) -> str:
@@ -47,7 +53,11 @@ def extract_login_form(page_html: str, base_url: str) -> tuple[str, dict[str, st
         return None
     form_tag = re.search(r"<form\b([^>]*)>", page_html, flags=re.I)
     action_match = re.search(r'action=["\']([^"\']*)["\']', form_tag.group(1) if form_tag else "", flags=re.I)
-    action_url = urllib.parse.urljoin(base_url, html.unescape(action_match.group(1))) if action_match and action_match.group(1) else base_url
+    action_url = (
+        urllib.parse.urljoin(base_url, html.unescape(action_match.group(1)))
+        if action_match and action_match.group(1)
+        else base_url
+    )
 
     fields: dict[str, str] = {}
     for inp in re.finditer(r"<input\b([^>]*)>", form_match.group(1), flags=re.I):
@@ -86,8 +96,18 @@ def extract_forecast_text(page_html: str) -> str:
     return strip_tags_to_text(page_html)[:6000]
 
 
+def load_existing_text() -> str:
+    if not OUT_PATH.exists():
+        return ""
+    try:
+        existing = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        return str(existing.get("text") or "")
+    except Exception:
+        return ""
+
+
 def write_forecast(text: str, status: str, error: str | None = None) -> None:
-    payload = {
+    payload: dict[str, object] = {
         "source": "Austrocontrol Flugwetter (id=550)",
         "url": TARGET_URL,
         "updated": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -102,15 +122,15 @@ def write_forecast(text: str, status: str, error: str | None = None) -> None:
 def main() -> int:
     user = os.environ.get("AC_USER", "").strip()
     password = os.environ.get("AC_PASS", "").strip()
+    previous_text = load_existing_text()
 
     if not user or not password:
         msg = "Secrets AUSTROCONTROL_USER / AUSTROCONTROL_PASS fehlen."
         print(msg, file=sys.stderr)
-        if not OUT_PATH.exists():
-            write_forecast("", "missing_credentials", msg)
+        write_forecast(previous_text, "missing_credentials", msg)
         return 0
 
-    opener = build_opener()
+    opener = build_opener(user, password)
     try:
         page = fetch_html(opener, TARGET_URL)
         form = extract_login_form(page, TARGET_URL)
@@ -132,8 +152,7 @@ def main() -> int:
     except (urllib.error.URLError, TimeoutError, RuntimeError, Exception) as exc:
         err = f"{type(exc).__name__}: {exc}"
         print(f"Austrocontrol-Abruf fehlgeschlagen: {err}", file=sys.stderr)
-        if not OUT_PATH.exists():
-            write_forecast("", "error", err)
+        write_forecast(previous_text, "error", err)
         # Workflow nicht hart abbrechen, damit winddata.json weiter aktualisiert wird
         return 0
 
