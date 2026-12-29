@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-29T21:00:00+00:00",
+  "timestamp": "2026-12-29T21:10:00+00:00",
   "stations": [
     {
       "id": "zugspitze",
@@ -2970,8 +2970,8 @@
       "name": "Patscherkofel",
       "avgKmh": 19,
       "gustKmh": 23,
-      "dirDeg": 174,
-      "time": "2026-12-29T21:00:00+00:00",
+      "dirDeg": 176,
+      "time": "2026-12-29T21:10:00+00:00",
       "source": "GeoSphere Austria TAWES",
       "interval": "10 min",
       "status": "live",
@@ -4945,9 +4945,9 @@
       "id": "seefeld_ort",
       "name": "Seefeld Ort",
       "avgKmh": 4,
-      "gustKmh": 7,
-      "dirDeg": 228,
-      "time": "2026-12-29T21:00:00+00:00",
+      "gustKmh": 6,
+      "dirDeg": 234,
+      "time": "2026-12-29T21:10:00+00:00",
       "source": "GeoSphere Austria TAWES",
       "interval": "10 min",
       "status": "live",
