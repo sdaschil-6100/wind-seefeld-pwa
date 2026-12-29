@@ -51,7 +51,7 @@
     };
   </script>
 
-    <style>
+  <style>
     :root {
       --bg-color: #f8fafc;
       --text-color: #0f172a;
@@ -159,10 +159,10 @@
     <!-- Header -->
     <header class="sticky top-0 z-40 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 pt-3 pb-3.5 bg-slate-50/95 dark:bg-[#090d16]/95 backdrop-blur-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-200 dark:border-slate-800/80">
       <div class="space-y-1.5">
-<h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Wind Seefelder Plateau
         </h1>
-</div>
+      </div>
 
       <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto justify-between lg:justify-end">
         <div class="inline-flex rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 shadow-xs" role="group" aria-label="Design wechseln">
@@ -199,7 +199,8 @@
         </button>
       </div>
     </header>
-<!-- Zeitschieber mit 24h / 48h Umschalter + einzeilige Legende darunter -->
+
+    <!-- Zeitschieber mit 6/12/24/48h Umschalter + einzeilige Legende darunter -->
     <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Zeitschieber">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
@@ -220,7 +221,6 @@
               48 h
             </button>
           </div>
-
         </div>
       </div>
 
@@ -258,8 +258,9 @@
 
     <!-- Stationen untereinander: 1/3 Info & 2/3 Diagramm -->
     <section class="space-y-4" aria-label="Stationen mit Verlauf">
-<div id="stationRowsContainer" class="space-y-4"></div>
+      <div id="stationRowsContainer" class="space-y-4"></div>
     </section>
+
     <!-- Webcams -->
     <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Webcams">
       <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -269,45 +270,39 @@
         <span>Webcams</span>
       </h2>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <a href="https://seefeld.panomax.com/joch" target="_blank" rel="noopener noreferrer" data-webcam-slug="joch"
-          class="webcam-btn group relative overflow-hidden flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
-          <img alt="" aria-hidden="true" loading="lazy" class="webcam-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:scale-105" />
-          <span class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/65 to-slate-950/45"></span>
-          <span class="relative z-10 inline-flex items-center gap-2 drop-shadow-xs">
+        <a href="https://seefeld.panomax.com/joch" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+          <span class="inline-flex items-center gap-2">
             <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
             <span>Seefelder Joch</span>
           </span>
-          <svg class="relative z-10 w-4 h-4 text-sky-300 shrink-0 drop-shadow-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
-        <a href="https://seefeld.panomax.com/arena365" target="_blank" rel="noopener noreferrer" data-webcam-slug="arena365"
-          class="webcam-btn group relative overflow-hidden flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
-          <img alt="" aria-hidden="true" loading="lazy" class="webcam-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:scale-105" />
-          <span class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/65 to-slate-950/45"></span>
-          <span class="relative z-10 inline-flex items-center gap-2 drop-shadow-xs">
+        <a href="https://seefeld.panomax.com/arena365" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+          <span class="inline-flex items-center gap-2">
             <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
             <span>Arena 365</span>
           </span>
-          <svg class="relative z-10 w-4 h-4 text-sky-300 shrink-0 drop-shadow-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
-        <a href="https://seefeld.panomax.com/toni-seelos-schanze" target="_blank" rel="noopener noreferrer" data-webcam-slug="toni-seelos-schanze"
-          class="webcam-btn group relative overflow-hidden flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
-          <img alt="" aria-hidden="true" loading="lazy" class="webcam-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:scale-105" />
-          <span class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/65 to-slate-950/45"></span>
-          <span class="relative z-10 inline-flex items-center gap-2 drop-shadow-xs">
+        <a href="https://seefeld.panomax.com/toni-seelos-schanze" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+          <span class="inline-flex items-center gap-2">
             <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
             <span>Toni-Seelos-Schanze</span>
           </span>
-          <svg class="relative z-10 w-4 h-4 text-sky-300 shrink-0 drop-shadow-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
@@ -802,8 +797,8 @@
           : 'range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-300 hover:text-white';
       });
 
-      // Heading bleibt fix: "Zeitschieber alle Stationen" 
-      const rangeNote = document.getElementById('stationChartRangeNote'); if (rangeNote) rangeNote.textContent = `Zeitfenster: ${state.rangeHours} h`;
+      const rangeNote = document.getElementById('stationChartRangeNote');
+      if (rangeNote) rangeNote.textContent = `Zeitfenster: ${state.rangeHours} h`;
       renderAll();
     }
 
@@ -840,7 +835,8 @@
     }
 
     function renderAll() {
-      const lastLbl = document.getElementById('lastUpdatedLabel'); if (lastLbl) lastLbl.textContent = `Messzeit: ${formatTimeLabel(state.newestTimestamp)}`;
+      const lastLbl = document.getElementById('lastUpdatedLabel');
+      if (lastLbl) lastLbl.textContent = `Messzeit: ${formatTimeLabel(state.newestTimestamp)}`;
       const viewStations = getStationsAtSelectedTime();
       latestViewStationsById = new Map(viewStations.map((s) => [s.id, s]));
 
@@ -998,23 +994,18 @@
                   </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 text-[11px] text-slate-700 dark:text-slate-300 pt-1.5 border-t border-slate-200 dark:border-slate-800/70">
-                  <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2.5 h-2.5 rounded-xs bg-[#00f5d4]"></span>
-                      Wind: <strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2.5 h-2.5 rounded-xs bg-[#fb923c]"></span>
-                      Böen: <strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2.5 h-2.5 rounded-xs bg-[#facc15]"></span>
-                      Richtung: <strong id="hoverDir-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
-                    </span>
-                  </div>
-                  <span class="font-mono text-slate-400 ml-auto">
-                    Messzeit: <strong id="hoverTime-${s.id}" class="text-slate-700 dark:text-slate-200">–</strong>
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-slate-700 dark:text-slate-300 pt-1.5 border-t border-slate-200 dark:border-slate-800/70">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-xs bg-[#00f5d4]"></span>
+                    Wind: <strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-xs bg-[#fb923c]"></span>
+                    Böen: <strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-xs bg-[#facc15]"></span>
+                    Richtung: <strong id="hoverDir-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
                   </span>
                 </div>
               </div>
@@ -1260,7 +1251,7 @@
         { deg: 360, label: 'N' },
       ];
 
-      const SHARED_Y_AXIS_WIDTH = 34;
+      const SHARED_Y_AXIS_WIDTH = 38;
 
       viewStations.forEach((s) => {
         const windCanvas = document.getElementById(`chart-${s.id}`);
@@ -1341,21 +1332,18 @@
         };
 
         const setReadout = (idx, animate = false) => {
-          const tEl = document.getElementById(`hoverTime-${s.id}`);
           const aEl = document.getElementById(`hoverAvg-${s.id}`);
           const gEl = document.getElementById(`hoverGust-${s.id}`);
           const dEl = document.getElementById(`hoverDir-${s.id}`);
-          if (!tEl) return;
+          if (!aEl) return;
 
           if (idx === null || idx < 0 || idx >= pts.length) {
-            setElWithFlash(tEl, '–', animate);
             setElWithFlash(aEl, '–', animate);
             setElWithFlash(gEl, '–', animate);
             setElWithFlash(dEl, '–', animate);
             return;
           }
           const pt = pts[idx];
-          setElWithFlash(tEl, formatTimeLabel(pt.ms), animate);
           setElWithFlash(aEl, isFiniteNum(pt.avg) ? formatWind(pt.avg) : '–', animate);
           setElWithFlash(gEl, isFiniteNum(pt.gust) ? formatWind(pt.gust) : '–', animate);
           setElWithFlash(dEl, isFiniteNum(pt.dir) ? formatDirectionWithDeg(pt.dir) : '–', animate);
@@ -1418,7 +1406,7 @@
             responsive: true,
             maintainAspectRatio: false,
             animation: false,
-            layout: { padding: { left: 0, right: 6, top: 2, bottom: 0 } },
+            layout: { padding: { left: 0, right: 0, top: 2, bottom: 0 } },
             interaction: { mode: 'index', axis: 'x', intersect: false },
             onHover(_event, elements) {
               const idx = elements?.length ? elements[0].index : null;
@@ -1480,7 +1468,7 @@
             responsive: true,
             maintainAspectRatio: false,
             animation: false,
-            layout: { padding: { left: 0, right: 6, top: 0, bottom: 0 } },
+            layout: { padding: { left: 0, right: 0, top: 0, bottom: 0 } },
             interaction: { mode: 'index', axis: 'x', intersect: false },
             onHover(_event, elements) {
               const idx = elements?.length ? elements[0].index : null;
@@ -1621,8 +1609,6 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeStationInfoModal();
       });
-
-      // Proxy-Konfiguration & JSON-Import entfernt
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -1639,47 +1625,6 @@
         });
       });
     }
-  </script>
-
-  <script>
-    (function initWebcamThumbnails() {
-      const buttons = document.querySelectorAll('.webcam-btn[data-webcam-slug]');
-      if (!buttons.length) return;
-
-      const overrides = window.WEBCAM_SNAPSHOT_URLS || {};
-      const cacheBust = Math.floor(Date.now() / (5 * 60 * 1000));
-
-      buttons.forEach((btn) => {
-        const slug = btn.dataset.webcamSlug;
-        const img = btn.querySelector('.webcam-bg-img');
-        if (!slug || !img) return;
-
-        const candidates = [
-          overrides[slug],
-          `https://media.panomax.com/cams/${slug}/default/current.jpg?t=${cacheBust}`,
-          `https://live.panomax.com/cams/${slug}/default/current.jpg?t=${cacheBust}`,
-          `https://api.panomax.com/v1/cams/${slug}/current.jpg?t=${cacheBust}`,
-          `https://seefeld.panomax.com/cams/${slug}/default/current.jpg?t=${cacheBust}`,
-        ].filter(Boolean);
-
-        let idx = 0;
-        const tryNext = () => {
-          if (idx >= candidates.length) {
-            img.remove();
-            return;
-          }
-          const url = candidates[idx++];
-          img.onload = () => {
-            img.classList.remove('opacity-0');
-            img.classList.add('opacity-65', 'group-hover:opacity-85');
-          };
-          img.onerror = tryNext;
-          img.src = url;
-        };
-
-        tryNext();
-      });
-    })();
   </script>
 </body>
 </html>
