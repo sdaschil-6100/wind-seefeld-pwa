@@ -142,6 +142,15 @@
         height: 20px;
       }
     }
+    @keyframes value-flash {
+      0% { background-color: rgba(56, 189, 248, 0.35); color: #ffffff; transform: scale(1.04); }
+      100% { background-color: transparent; transform: scale(1); }
+    }
+    .value-flash {
+      animation: value-flash 0.42s ease-out;
+      border-radius: 4px;
+      padding: 0 3px;
+    }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen selection:bg-sky-500/30 selection:text-sky-200">
@@ -980,7 +989,6 @@
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between text-[11px] px-1">
                     <span class="text-emerald-700 dark:text-emerald-300 font-medium">Wind (${unitLabel})</span>
-                    <span class="font-mono text-slate-400">Messzeit: <strong id="hoverTime-${s.id}" class="text-slate-700 dark:text-slate-200">–</strong></span>
                   </div>
                   <div class="relative h-28 sm:h-32 w-full">
                     <canvas id="chart-${s.id}"></canvas>
@@ -990,18 +998,23 @@
                   </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] text-slate-700 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-slate-800/70">
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-xs bg-[#00f5d4]"></span>
-                    Wind: <strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
-                  </span>
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-xs bg-[#fb923c]"></span>
-                    Böen: <strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
-                  </span>
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-xs bg-[#facc15]"></span>
-                    Richtung: <strong id="hoverDir-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 text-[11px] text-slate-700 dark:text-slate-300 pt-1.5 border-t border-slate-200 dark:border-slate-800/70">
+                  <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-xs bg-[#00f5d4]"></span>
+                      Wind: <strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-xs bg-[#fb923c]"></span>
+                      Böen: <strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-xs bg-[#facc15]"></span>
+                      Richtung: <strong id="hoverDir-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                    </span>
+                  </div>
+                  <span class="font-mono text-slate-400 ml-auto">
+                    Messzeit: <strong id="hoverTime-${s.id}" class="text-slate-700 dark:text-slate-200">–</strong>
                   </span>
                 </div>
               </div>
@@ -1247,6 +1260,8 @@
         { deg: 360, label: 'N' },
       ];
 
+      const SHARED_Y_AXIS_WIDTH = 34;
+
       viewStations.forEach((s) => {
         const windCanvas = document.getElementById(`chart-${s.id}`);
         const dirCanvas = document.getElementById(`chart-dir-${s.id}`);
@@ -1314,7 +1329,18 @@
           },
         };
 
-        const setReadout = (idx) => {
+        const setElWithFlash = (el, nextText, animate) => {
+          if (!el) return;
+          const prevText = el.textContent;
+          el.textContent = nextText;
+          if (animate && prevText !== nextText) {
+            el.classList.remove('value-flash');
+            void el.offsetWidth;
+            el.classList.add('value-flash');
+          }
+        };
+
+        const setReadout = (idx, animate = false) => {
           const tEl = document.getElementById(`hoverTime-${s.id}`);
           const aEl = document.getElementById(`hoverAvg-${s.id}`);
           const gEl = document.getElementById(`hoverGust-${s.id}`);
@@ -1322,73 +1348,41 @@
           if (!tEl) return;
 
           if (idx === null || idx < 0 || idx >= pts.length) {
-            tEl.textContent = '–';
-            if (aEl) aEl.textContent = '–';
-            if (gEl) gEl.textContent = '–';
-            if (dEl) dEl.textContent = '–';
+            setElWithFlash(tEl, '–', animate);
+            setElWithFlash(aEl, '–', animate);
+            setElWithFlash(gEl, '–', animate);
+            setElWithFlash(dEl, '–', animate);
             return;
           }
           const pt = pts[idx];
-          tEl.textContent = formatTimeLabel(pt.ms);
-          if (aEl) aEl.textContent = isFiniteNum(pt.avg) ? formatWind(pt.avg) : '–';
-          if (gEl) gEl.textContent = isFiniteNum(pt.gust) ? formatWind(pt.gust) : '–';
-          if (dEl) dEl.textContent = isFiniteNum(pt.dir) ? formatDirectionWithDeg(pt.dir) : '–';
+          setElWithFlash(tEl, formatTimeLabel(pt.ms), animate);
+          setElWithFlash(aEl, isFiniteNum(pt.avg) ? formatWind(pt.avg) : '–', animate);
+          setElWithFlash(gEl, isFiniteNum(pt.gust) ? formatWind(pt.gust) : '–', animate);
+          setElWithFlash(dEl, isFiniteNum(pt.dir) ? formatDirectionWithDeg(pt.dir) : '–', animate);
         };
-        setReadout(activeIdx);
-
-        const buildTooltipCallbacks = () => ({
-          title(items) {
-            const idx = items?.[0]?.dataIndex ?? hoverIdx;
-            const pt = idx >= 0 && idx < pts.length ? pts[idx] : null;
-            return pt ? `Messzeit: ${formatTimeLabel(pt.ms)}` : '';
-          },
-          label(ctx) {
-            const idx = ctx.dataIndex;
-            const pt = idx >= 0 && idx < pts.length ? pts[idx] : null;
-            if (!pt) return '';
-            if (ctx.datasetIndex === 0) {
-              return `Wind: ${isFiniteNum(pt.avg) ? formatWind(pt.avg) : '–'}`;
-            }
-            return `Böen: ${isFiniteNum(pt.gust) ? formatWind(pt.gust) : '–'}`;
-          },
-          afterBody(items) {
-            const idx = items?.[0]?.dataIndex ?? hoverIdx;
-            const pt = idx >= 0 && idx < pts.length ? pts[idx] : null;
-            if (!pt) return [];
-            return [`Richtung: ${isFiniteNum(pt.dir) ? formatDirectionWithDeg(pt.dir) : '–'}`];
-          },
-        });
+        setReadout(activeIdx, false);
 
         let windChart = null;
         let dirChart = null;
 
-        const syncPairHover = (sourceChart, idx) => {
+        const syncPairHover = (idx) => {
           if (syncingHover) return;
           syncingHover = true;
           hoverIdx = idx;
-          setReadout(idx);
+          setReadout(idx, true);
 
           const validIdx = idx >= 0 && idx < pts.length ? idx : null;
-          const targets = [
-            { chart: windChart, active: validIdx !== null ? [{ datasetIndex: 0, index: validIdx }, { datasetIndex: 1, index: validIdx }] : [] },
-            { chart: dirChart, active: validIdx !== null ? [{ datasetIndex: 0, index: validIdx }] : [] },
-          ];
+          const windActive = validIdx !== null ? [{ datasetIndex: 0, index: validIdx }, { datasetIndex: 1, index: validIdx }] : [];
+          const dirActive = validIdx !== null ? [{ datasetIndex: 0, index: validIdx }] : [];
 
-          targets.forEach(({ chart, active }) => {
-            if (!chart) return;
-            chart.setActiveElements(active);
-            if (chart.tooltip) {
-              if (chart === sourceChart) {
-                chart.tooltip.setActiveElements(active, { x: chart.chartArea?.left || 0, y: chart.chartArea?.top || 0 });
-              } else {
-                const pt = validIdx !== null ? pts[validIdx] : null;
-                const xPos = pt ? chart.scales.x.getPixelForValue(pt.ms) : (chart.chartArea?.left || 0);
-                const yPos = (chart.chartArea.top + chart.chartArea.bottom) / 2;
-                chart.tooltip.setActiveElements(active, { x: xPos, y: yPos });
-              }
-            }
-            chart.update('none');
-          });
+          if (windChart) {
+            windChart.setActiveElements(windActive);
+            windChart.update('none');
+          }
+          if (dirChart) {
+            dirChart.setActiveElements(dirActive);
+            dirChart.update('none');
+          }
           syncingHover = false;
         };
 
@@ -1424,32 +1418,31 @@
             responsive: true,
             maintainAspectRatio: false,
             animation: false,
+            layout: { padding: { left: 0, right: 6, top: 2, bottom: 0 } },
             interaction: { mode: 'index', axis: 'x', intersect: false },
-            onHover(event, elements) {
+            onHover(_event, elements) {
               const idx = elements?.length ? elements[0].index : null;
               if (idx !== null && idx !== undefined) {
-                syncPairHover(windChart, idx);
+                syncPairHover(idx);
               }
             },
             plugins: {
               legend: { display: false },
-              tooltip: {
-                enabled: true,
-                mode: 'index',
-                intersect: false,
-                callbacks: buildTooltipCallbacks(),
-              },
+              tooltip: { enabled: false },
             },
             scales: {
               x: {
                 type: 'linear',
                 min: minMs,
                 max: maxMs,
+                bounds: 'ticks',
+                offset: false,
                 display: false,
               },
               y: {
                 min: 0,
                 max: yMaxUnit,
+                afterFit(axis) { axis.width = SHARED_Y_AXIS_WIDTH; },
                 grid: { color: 'rgba(148,163,184,0.12)' },
                 afterBuildTicks(axis) {
                   const ticks = [];
@@ -1459,6 +1452,7 @@
                 ticks: {
                   color: state.theme === 'dark' ? '#2dd4bf' : '#0f766e',
                   autoSkip: false,
+                  padding: 4,
                   font: { size: 10, family: 'monospace' },
                 },
               },
@@ -1486,27 +1480,25 @@
             responsive: true,
             maintainAspectRatio: false,
             animation: false,
+            layout: { padding: { left: 0, right: 6, top: 0, bottom: 0 } },
             interaction: { mode: 'index', axis: 'x', intersect: false },
-            onHover(event, elements) {
+            onHover(_event, elements) {
               const idx = elements?.length ? elements[0].index : null;
               if (idx !== null && idx !== undefined) {
-                syncPairHover(dirChart, idx);
+                syncPairHover(idx);
               }
             },
             plugins: {
               legend: { display: false },
-              tooltip: {
-                enabled: true,
-                mode: 'index',
-                intersect: false,
-                callbacks: buildTooltipCallbacks(),
-              },
+              tooltip: { enabled: false },
             },
             scales: {
               x: {
                 type: 'linear',
                 min: minMs,
                 max: maxMs,
+                bounds: 'ticks',
+                offset: false,
                 grid: { color: 'rgba(148,163,184,0.08)' },
                 ticks: {
                   color: '#94a3b8',
@@ -1524,6 +1516,7 @@
               y: {
                 min: 0,
                 max: 360,
+                afterFit(axis) { axis.width = SHARED_Y_AXIS_WIDTH; },
                 grid: { color: 'rgba(148,163,184,0.12)' },
                 afterBuildTicks(axis) {
                   axis.ticks = cardinalTicks.map((t) => ({ value: t.deg }));
@@ -1531,6 +1524,7 @@
                 ticks: {
                   color: state.theme === 'dark' ? '#facc15' : '#b45309',
                   autoSkip: false,
+                  padding: 4,
                   font: { size: 10, family: 'monospace' },
                   callback(val) {
                     const hit = cardinalTicks.find((t) => t.deg === Number(val));
@@ -1545,11 +1539,10 @@
 
         const clearHover = () => {
           hoverIdx = activeIdx;
-          setReadout(activeIdx);
+          setReadout(activeIdx, true);
           [windChart, dirChart].forEach((c) => {
             if (!c) return;
             c.setActiveElements([]);
-            if (c.tooltip) c.tooltip.setActiveElements([], { x: 0, y: 0 });
             c.update('none');
           });
         };
@@ -1653,16 +1646,21 @@
       const buttons = document.querySelectorAll('.webcam-btn[data-webcam-slug]');
       if (!buttons.length) return;
 
+      const overrides = window.WEBCAM_SNAPSHOT_URLS || {};
       const cacheBust = Math.floor(Date.now() / (5 * 60 * 1000));
+
       buttons.forEach((btn) => {
         const slug = btn.dataset.webcamSlug;
         const img = btn.querySelector('.webcam-bg-img');
         if (!slug || !img) return;
 
         const candidates = [
+          overrides[slug],
+          `https://media.panomax.com/cams/${slug}/default/current.jpg?t=${cacheBust}`,
           `https://live.panomax.com/cams/${slug}/default/current.jpg?t=${cacheBust}`,
           `https://api.panomax.com/v1/cams/${slug}/current.jpg?t=${cacheBust}`,
-        ];
+          `https://seefeld.panomax.com/cams/${slug}/default/current.jpg?t=${cacheBust}`,
+        ].filter(Boolean);
 
         let idx = 0;
         const tryNext = () => {
@@ -1673,7 +1671,7 @@
           const url = candidates[idx++];
           img.onload = () => {
             img.classList.remove('opacity-0');
-            img.classList.add('opacity-55', 'group-hover:opacity-75');
+            img.classList.add('opacity-65', 'group-hover:opacity-85');
           };
           img.onerror = tryNext;
           img.src = url;
