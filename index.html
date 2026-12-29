@@ -253,26 +253,52 @@
     </section>
     <!-- Webcams -->
     <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Webcams">
-      <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Webcams</h2>
+      <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+        <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span>Webcams</span>
+      </h2>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <a href="https://seefeld.panomax.com/joch" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-sky-500/10 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition">
-          <span>Seefelder Joch</span>
-          <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <a href="https://seefeld.panomax.com/joch" target="_blank" rel="noopener noreferrer" data-webcam-slug="joch"
+          class="webcam-btn group relative overflow-hidden flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+          <img alt="" aria-hidden="true" loading="lazy" class="webcam-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:scale-105" />
+          <span class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/65 to-slate-950/45"></span>
+          <span class="relative z-10 inline-flex items-center gap-2 drop-shadow-xs">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Seefelder Joch</span>
+          </span>
+          <svg class="relative z-10 w-4 h-4 text-sky-300 shrink-0 drop-shadow-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
-        <a href="https://seefeld.panomax.com/arena365" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-sky-500/10 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition">
-          <span>Arena 365</span>
-          <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <a href="https://seefeld.panomax.com/arena365" target="_blank" rel="noopener noreferrer" data-webcam-slug="arena365"
+          class="webcam-btn group relative overflow-hidden flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+          <img alt="" aria-hidden="true" loading="lazy" class="webcam-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:scale-105" />
+          <span class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/65 to-slate-950/45"></span>
+          <span class="relative z-10 inline-flex items-center gap-2 drop-shadow-xs">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Arena 365</span>
+          </span>
+          <svg class="relative z-10 w-4 h-4 text-sky-300 shrink-0 drop-shadow-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
-        <a href="https://seefeld.panomax.com/toni-seelos-schanze" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-sky-500/10 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition">
-          <span>Toni-Seelos-Schanze</span>
-          <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <a href="https://seefeld.panomax.com/toni-seelos-schanze" target="_blank" rel="noopener noreferrer" data-webcam-slug="toni-seelos-schanze"
+          class="webcam-btn group relative overflow-hidden flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+          <img alt="" aria-hidden="true" loading="lazy" class="webcam-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:scale-105" />
+          <span class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/65 to-slate-950/45"></span>
+          <span class="relative z-10 inline-flex items-center gap-2 drop-shadow-xs">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Toni-Seelos-Schanze</span>
+          </span>
+          <svg class="relative z-10 w-4 h-4 text-sky-300 shrink-0 drop-shadow-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
@@ -567,9 +593,15 @@
     function degToCardinal4(deg) {
       const n = ((Number(deg) % 360) + 360) % 360;
       if (n >= 315 || n < 45) return 'N';
-      if (n >= 45 && n < 135) return 'E';
+      if (n >= 45 && n < 135) return 'O';
       if (n >= 135 && n < 225) return 'S';
       return 'W';
+    }
+
+    function formatDirectionWithDeg(deg) {
+      if (!isFiniteNum(deg)) return '–';
+      const n = ((Math.round(deg) % 360) + 360) % 360;
+      return `${n}° ${degToCompass(n)}`;
     }
 
     function showToast(message, type = 'info') {
@@ -960,6 +992,10 @@
 
                 <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] text-slate-700 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-slate-800/70">
                   <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-xs bg-[#00f5d4]"></span>
+                    Wind: <strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-xs bg-[#fb923c]"></span>
                     Böen: <strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
                   </span>
@@ -1203,6 +1239,14 @@
         },
       };
 
+      const cardinalTicks = [
+        { deg: 0, label: 'N' },
+        { deg: 90, label: 'O' },
+        { deg: 180, label: 'S' },
+        { deg: 270, label: 'W' },
+        { deg: 360, label: 'N' },
+      ];
+
       viewStations.forEach((s) => {
         const windCanvas = document.getElementById(`chart-${s.id}`);
         const dirCanvas = document.getElementById(`chart-dir-${s.id}`);
@@ -1223,73 +1267,156 @@
           ...pts.map((p) => p.gust).filter(isFiniteNum)
         );
         const yMaxKmh = maxObservedKmh < 70 ? 70 : maxObservedKmh * 1.15;
-        const yMaxUnit = Math.ceil((yMaxKmh * cfg.factor) / 5) * 5;
+        const windStep = state.unit === 'kmh' ? 10 : Math.max(5, Math.ceil((yMaxKmh * cfg.factor) / 70) * 10);
+        const yMaxUnit = Math.ceil((yMaxKmh * cfg.factor) / windStep) * windStep;
 
-        const makeGuidePlugin = (tag) => ({
-          id: `guide-${tag}-${s.id}`,
+        let hoverIdx = activeIdx;
+        let syncingHover = false;
+
+        const hoverGuidePlugin = {
+          id: `hoverGuide-${s.id}`,
           afterDatasetsDraw(chart) {
             const xScale = chart.scales.x;
             const area = chart.chartArea;
-            if (!xScale || !area || !Number.isFinite(anchorMs)) return;
-            const xPx = xScale.getPixelForValue(anchorMs);
-            if (xPx < area.left || xPx > area.right) return;
+            if (!xScale || !area) return;
             const ctx = chart.ctx;
-            ctx.save();
-            ctx.beginPath();
-            ctx.setLineDash([2, 2]);
-            ctx.strokeStyle = 'rgba(248, 250, 252, 0.55)';
-            ctx.lineWidth = 1;
-            ctx.moveTo(xPx, area.top);
-            ctx.lineTo(xPx, area.bottom);
-            ctx.stroke();
-            ctx.restore();
+
+            if (Number.isFinite(anchorMs)) {
+              const aPx = xScale.getPixelForValue(anchorMs);
+              if (aPx >= area.left && aPx <= area.right) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.setLineDash([2, 2]);
+                ctx.strokeStyle = 'rgba(248, 250, 252, 0.45)';
+                ctx.lineWidth = 1;
+                ctx.moveTo(aPx, area.top);
+                ctx.lineTo(aPx, area.bottom);
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+
+            if (hoverIdx >= 0 && hoverIdx < pts.length) {
+              const hMs = pts[hoverIdx].ms;
+              const hPx = xScale.getPixelForValue(hMs);
+              if (hPx >= area.left && hPx <= area.right) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.setLineDash([]);
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+                ctx.lineWidth = 1.25;
+                ctx.moveTo(hPx, area.top);
+                ctx.lineTo(hPx, area.bottom);
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
           },
-        });
+        };
 
         const setReadout = (idx) => {
           const tEl = document.getElementById(`hoverTime-${s.id}`);
+          const aEl = document.getElementById(`hoverAvg-${s.id}`);
           const gEl = document.getElementById(`hoverGust-${s.id}`);
           const dEl = document.getElementById(`hoverDir-${s.id}`);
           if (!tEl) return;
 
           if (idx === null || idx < 0 || idx >= pts.length) {
             tEl.textContent = '–';
+            if (aEl) aEl.textContent = '–';
             if (gEl) gEl.textContent = '–';
             if (dEl) dEl.textContent = '–';
             return;
           }
           const pt = pts[idx];
           tEl.textContent = formatTimeLabel(pt.ms);
-          if (gEl) gEl.textContent = isFiniteNum(pt.gust) ? formatWind(pt.gust, false) : '–';
-          if (dEl) dEl.textContent = isFiniteNum(pt.dir) ? degToCompass(pt.dir) : '–';
+          if (aEl) aEl.textContent = isFiniteNum(pt.avg) ? formatWind(pt.avg) : '–';
+          if (gEl) gEl.textContent = isFiniteNum(pt.gust) ? formatWind(pt.gust) : '–';
+          if (dEl) dEl.textContent = isFiniteNum(pt.dir) ? formatDirectionWithDeg(pt.dir) : '–';
         };
         setReadout(activeIdx);
 
-        const windChart = new Chart(windCanvas.getContext('2d'), {
+        const buildTooltipCallbacks = () => ({
+          title(items) {
+            const idx = items?.[0]?.dataIndex ?? hoverIdx;
+            const pt = idx >= 0 && idx < pts.length ? pts[idx] : null;
+            return pt ? `Messzeit: ${formatTimeLabel(pt.ms)}` : '';
+          },
+          label(ctx) {
+            const idx = ctx.dataIndex;
+            const pt = idx >= 0 && idx < pts.length ? pts[idx] : null;
+            if (!pt) return '';
+            if (ctx.datasetIndex === 0) {
+              return `Wind: ${isFiniteNum(pt.avg) ? formatWind(pt.avg) : '–'}`;
+            }
+            return `Böen: ${isFiniteNum(pt.gust) ? formatWind(pt.gust) : '–'}`;
+          },
+          afterBody(items) {
+            const idx = items?.[0]?.dataIndex ?? hoverIdx;
+            const pt = idx >= 0 && idx < pts.length ? pts[idx] : null;
+            if (!pt) return [];
+            return [`Richtung: ${isFiniteNum(pt.dir) ? formatDirectionWithDeg(pt.dir) : '–'}`];
+          },
+        });
+
+        let windChart = null;
+        let dirChart = null;
+
+        const syncPairHover = (sourceChart, idx) => {
+          if (syncingHover) return;
+          syncingHover = true;
+          hoverIdx = idx;
+          setReadout(idx);
+
+          const validIdx = idx >= 0 && idx < pts.length ? idx : null;
+          const targets = [
+            { chart: windChart, active: validIdx !== null ? [{ datasetIndex: 0, index: validIdx }, { datasetIndex: 1, index: validIdx }] : [] },
+            { chart: dirChart, active: validIdx !== null ? [{ datasetIndex: 0, index: validIdx }] : [] },
+          ];
+
+          targets.forEach(({ chart, active }) => {
+            if (!chart) return;
+            chart.setActiveElements(active);
+            if (chart.tooltip) {
+              if (chart === sourceChart) {
+                chart.tooltip.setActiveElements(active, { x: chart.chartArea?.left || 0, y: chart.chartArea?.top || 0 });
+              } else {
+                const pt = validIdx !== null ? pts[validIdx] : null;
+                const xPos = pt ? chart.scales.x.getPixelForValue(pt.ms) : (chart.chartArea?.left || 0);
+                const yPos = (chart.chartArea.top + chart.chartArea.bottom) / 2;
+                chart.tooltip.setActiveElements(active, { x: xPos, y: yPos });
+              }
+            }
+            chart.update('none');
+          });
+          syncingHover = false;
+        };
+
+        windChart = new Chart(windCanvas.getContext('2d'), {
           type: 'line',
           data: {
             datasets: [
-              {
-                label: 'Böen',
-                data: gustData,
-                borderColor: '#fb923c',
-                backgroundColor: '#fb923c',
-                borderWidth: 1.0,
-                spanGaps: false,
-                tension: 0.2,
-                pointRadius: 0,
-                pointHoverRadius: 3.5,
-              },
               {
                 label: 'Wind',
                 data: avgData,
                 borderColor: '#00f5d4',
                 backgroundColor: '#00f5d4',
-                borderWidth: 1.25,
+                borderWidth: 1.35,
                 spanGaps: false,
                 tension: 0.2,
                 pointRadius: 0,
-                pointHoverRadius: 3.5,
+                pointHoverRadius: 4,
+              },
+              {
+                label: 'Böen',
+                data: gustData,
+                borderColor: '#fb923c',
+                backgroundColor: '#fb923c',
+                borderWidth: 1.05,
+                spanGaps: false,
+                tension: 0.2,
+                pointRadius: 0,
+                pointHoverRadius: 4,
               },
             ],
           },
@@ -1297,26 +1424,20 @@
             responsive: true,
             maintainAspectRatio: false,
             animation: false,
-            interaction: { mode: 'nearest', axis: 'x', intersect: false },
-            onHover(_event, elements) {
-              if (elements && elements.length) setReadout(elements[0].index);
+            interaction: { mode: 'index', axis: 'x', intersect: false },
+            onHover(event, elements) {
+              const idx = elements?.length ? elements[0].index : null;
+              if (idx !== null && idx !== undefined) {
+                syncPairHover(windChart, idx);
+              }
             },
             plugins: {
               legend: { display: false },
               tooltip: {
                 enabled: true,
-                callbacks: {
-                  title(items) {
-                    const pt = items?.[0] ? pts[items[0].dataIndex] : null;
-                    return pt ? `Messzeit: ${formatTimeLabel(pt.ms)}` : '';
-                  },
-                  label(ctx) {
-                    const pt = pts[ctx.dataIndex];
-                    if (!pt) return '';
-                    const rawVal = ctx.datasetIndex === 0 ? pt.gust : pt.avg;
-                    return `${ctx.dataset.label}: ${isFiniteNum(rawVal) ? formatWind(rawVal) : '–'}`;
-                  },
-                },
+                mode: 'index',
+                intersect: false,
+                callbacks: buildTooltipCallbacks(),
               },
             },
             scales: {
@@ -1329,19 +1450,24 @@
               y: {
                 min: 0,
                 max: yMaxUnit,
-                grid: { color: 'rgba(148,163,184,0.1)' },
+                grid: { color: 'rgba(148,163,184,0.12)' },
+                afterBuildTicks(axis) {
+                  const ticks = [];
+                  for (let v = 0; v <= yMaxUnit; v += windStep) ticks.push({ value: v });
+                  axis.ticks = ticks;
+                },
                 ticks: {
                   color: state.theme === 'dark' ? '#2dd4bf' : '#0f766e',
-                  maxTicksLimit: 4,
+                  autoSkip: false,
                   font: { size: 10, family: 'monospace' },
                 },
               },
             },
           },
-          plugins: [thresholdLinesPlugin, makeDayChangePlugin(false), makeGuidePlugin('wind')],
+          plugins: [thresholdLinesPlugin, makeDayChangePlugin(false), hoverGuidePlugin],
         });
 
-        const dirChart = new Chart(dirCanvas.getContext('2d'), {
+        dirChart = new Chart(dirCanvas.getContext('2d'), {
           type: 'line',
           data: {
             datasets: [
@@ -1351,8 +1477,8 @@
                 showLine: false,
                 borderColor: '#facc15',
                 backgroundColor: '#facc15',
-                pointRadius: 2.0,
-                pointHoverRadius: 4,
+                pointRadius: 2.2,
+                pointHoverRadius: 4.5,
               },
             ],
           },
@@ -1360,24 +1486,20 @@
             responsive: true,
             maintainAspectRatio: false,
             animation: false,
-            interaction: { mode: 'nearest', axis: 'x', intersect: false },
-            onHover(_event, elements) {
-              if (elements && elements.length) setReadout(elements[0].index);
+            interaction: { mode: 'index', axis: 'x', intersect: false },
+            onHover(event, elements) {
+              const idx = elements?.length ? elements[0].index : null;
+              if (idx !== null && idx !== undefined) {
+                syncPairHover(dirChart, idx);
+              }
             },
             plugins: {
               legend: { display: false },
               tooltip: {
                 enabled: true,
-                callbacks: {
-                  title(items) {
-                    const pt = items?.[0] ? pts[items[0].dataIndex] : null;
-                    return pt ? `Messzeit: ${formatTimeLabel(pt.ms)}` : '';
-                  },
-                  label(ctx) {
-                    const pt = pts[ctx.dataIndex];
-                    return pt && isFiniteNum(pt.dir) ? `Richtung: ${degToCompass(pt.dir)}` : 'Richtung: –';
-                  },
-                },
+                mode: 'index',
+                intersect: false,
+                callbacks: buildTooltipCallbacks(),
               },
             },
             scales: {
@@ -1402,21 +1524,38 @@
               y: {
                 min: 0,
                 max: 360,
-                grid: { color: 'rgba(148,163,184,0.08)' },
+                grid: { color: 'rgba(148,163,184,0.12)' },
+                afterBuildTicks(axis) {
+                  axis.ticks = cardinalTicks.map((t) => ({ value: t.deg }));
+                },
                 ticks: {
                   color: state.theme === 'dark' ? '#facc15' : '#b45309',
-                  stepSize: 90,
+                  autoSkip: false,
                   font: { size: 10, family: 'monospace' },
-                  callback: (v) => degToCardinal4(v),
+                  callback(val) {
+                    const hit = cardinalTicks.find((t) => t.deg === Number(val));
+                    return hit ? hit.label : degToCardinal4(val);
+                  },
                 },
               },
             },
           },
-          plugins: [makeDayChangePlugin(true), makeGuidePlugin('dir')],
+          plugins: [makeDayChangePlugin(true), hoverGuidePlugin],
         });
 
-        windCanvas.addEventListener('mouseleave', () => setReadout(activeIdx));
-        dirCanvas.addEventListener('mouseleave', () => setReadout(activeIdx));
+        const clearHover = () => {
+          hoverIdx = activeIdx;
+          setReadout(activeIdx);
+          [windChart, dirChart].forEach((c) => {
+            if (!c) return;
+            c.setActiveElements([]);
+            if (c.tooltip) c.tooltip.setActiveElements([], { x: 0, y: 0 });
+            c.update('none');
+          });
+        };
+
+        windCanvas.addEventListener('mouseleave', clearHover);
+        dirCanvas.addEventListener('mouseleave', clearHover);
         stationChartInstances.set(s.id, windChart);
         stationChartInstances.set(`dir-${s.id}`, dirChart);
       });
@@ -1507,6 +1646,42 @@
         });
       });
     }
+  </script>
+
+  <script>
+    (function initWebcamThumbnails() {
+      const buttons = document.querySelectorAll('.webcam-btn[data-webcam-slug]');
+      if (!buttons.length) return;
+
+      const cacheBust = Math.floor(Date.now() / (5 * 60 * 1000));
+      buttons.forEach((btn) => {
+        const slug = btn.dataset.webcamSlug;
+        const img = btn.querySelector('.webcam-bg-img');
+        if (!slug || !img) return;
+
+        const candidates = [
+          `https://live.panomax.com/cams/${slug}/default/current.jpg?t=${cacheBust}`,
+          `https://api.panomax.com/v1/cams/${slug}/current.jpg?t=${cacheBust}`,
+        ];
+
+        let idx = 0;
+        const tryNext = () => {
+          if (idx >= candidates.length) {
+            img.remove();
+            return;
+          }
+          const url = candidates[idx++];
+          img.onload = () => {
+            img.classList.remove('opacity-0');
+            img.classList.add('opacity-55', 'group-hover:opacity-75');
+          };
+          img.onerror = tryNext;
+          img.src = url;
+        };
+
+        tryNext();
+      });
+    })();
   </script>
 </body>
 </html>
