@@ -2,7 +2,7 @@ name: Update Wind Data
 
 on:
   schedule:
-    - cron: "*/30 * * * *" # alle 30 Minuten (UTC)
+    - cron: "*/10 * * * *" # alle 10 Minuten (UTC)
   workflow_dispatch:       # manueller Start per Button
 
 permissions:
