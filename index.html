@@ -994,19 +994,22 @@
                   </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-slate-700 dark:text-slate-300 pt-1.5 border-t border-slate-200 dark:border-slate-800/70">
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-xs bg-[#00f5d4]"></span>
-                    Wind: <strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
-                  </span>
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-xs bg-[#fb923c]"></span>
-                    Böen: <strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
-                  </span>
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-xs bg-[#facc15]"></span>
-                    Richtung: <strong id="hoverDir-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
-                  </span>
+                <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 text-[11px] text-slate-700 dark:text-slate-300 pt-1.5 border-t border-slate-200 dark:border-slate-800/70">
+                  <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-xs bg-[#00f5d4]"></span>
+                      Wind: <strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-xs bg-[#fb923c]"></span>
+                      Böen: <strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-xs bg-[#facc15]"></span>
+                      Richtung: <strong id="hoverDir-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                    </span>
+                  </div>
+                  <strong id="hoverTime-${s.id}" class="font-mono text-slate-700 dark:text-slate-200 ml-auto">–</strong>
                 </div>
               </div>
             </div>
@@ -1252,6 +1255,7 @@
       ];
 
       const SHARED_Y_AXIS_WIDTH = 38;
+      const SHARED_RIGHT_PAD = 18;
 
       viewStations.forEach((s) => {
         const windCanvas = document.getElementById(`chart-${s.id}`);
@@ -1332,18 +1336,21 @@
         };
 
         const setReadout = (idx, animate = false) => {
+          const tEl = document.getElementById(`hoverTime-${s.id}`);
           const aEl = document.getElementById(`hoverAvg-${s.id}`);
           const gEl = document.getElementById(`hoverGust-${s.id}`);
           const dEl = document.getElementById(`hoverDir-${s.id}`);
-          if (!aEl) return;
+          if (!tEl) return;
 
           if (idx === null || idx < 0 || idx >= pts.length) {
+            setElWithFlash(tEl, '–', animate);
             setElWithFlash(aEl, '–', animate);
             setElWithFlash(gEl, '–', animate);
             setElWithFlash(dEl, '–', animate);
             return;
           }
           const pt = pts[idx];
+          setElWithFlash(tEl, formatTimeLabel(pt.ms), animate);
           setElWithFlash(aEl, isFiniteNum(pt.avg) ? formatWind(pt.avg) : '–', animate);
           setElWithFlash(gEl, isFiniteNum(pt.gust) ? formatWind(pt.gust) : '–', animate);
           setElWithFlash(dEl, isFiniteNum(pt.dir) ? formatDirectionWithDeg(pt.dir) : '–', animate);
@@ -1406,7 +1413,7 @@
             responsive: true,
             maintainAspectRatio: false,
             animation: false,
-            layout: { padding: { left: 0, right: 0, top: 2, bottom: 0 } },
+            layout: { padding: { left: 0, right: SHARED_RIGHT_PAD, top: 2, bottom: 0 } },
             interaction: { mode: 'index', axis: 'x', intersect: false },
             onHover(_event, elements) {
               const idx = elements?.length ? elements[0].index : null;
@@ -1425,7 +1432,18 @@
                 max: maxMs,
                 bounds: 'ticks',
                 offset: false,
-                display: false,
+                display: true,
+                border: { display: false },
+                afterFit(axis) { axis.height = 0; },
+                grid: {
+                  color: 'rgba(148,163,184,0.08)',
+                  drawTicks: false,
+                },
+                ticks: {
+                  display: false,
+                  autoSkip: true,
+                  maxTicksLimit: 6,
+                },
               },
               y: {
                 min: 0,
@@ -1468,7 +1486,7 @@
             responsive: true,
             maintainAspectRatio: false,
             animation: false,
-            layout: { padding: { left: 0, right: 0, top: 0, bottom: 0 } },
+            layout: { padding: { left: 0, right: SHARED_RIGHT_PAD, top: 0, bottom: 0 } },
             interaction: { mode: 'index', axis: 'x', intersect: false },
             onHover(_event, elements) {
               const idx = elements?.length ? elements[0].index : null;
