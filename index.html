@@ -1102,6 +1102,24 @@
       });
     }
 
+    function formatDayChangeArrow(ms) {
+      const d = new Date(ms);
+      if (isNaN(d.getTime())) return '';
+      return '→ ' + d.toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit' });
+    }
+
+    function getDayBoundaries(minMs, maxMs) {
+      const boundaries = [];
+      const start = new Date(minMs);
+      start.setHours(24, 0, 0, 0);
+      let t = start.getTime();
+      while (t <= maxMs) {
+        boundaries.push(t);
+        t += 24 * 60 * 60 * 1000;
+      }
+      return boundaries;
+    }
+
     function renderStationCharts(viewStations) {
       const cfg = UNIT_CONFIG[state.unit];
       const toUnitOrNull = (v) => (isFiniteNum(v) ? Number((v * cfg.factor).toFixed(cfg.decimals)) : null);
@@ -1111,9 +1129,50 @@
       const anchorMs = state.timelineMs.length
         ? state.timelineMs[Math.min(state.timeIndex, state.timelineMs.length - 1)]
         : maxMs;
+      const dayBoundaries = getDayBoundaries(minMs, maxMs);
 
       stationChartInstances.forEach((inst) => inst.destroy());
       stationChartInstances.clear();
+
+      const makeDayChangePlugin = (showLabels) => ({
+        id: showLabels ? 'dayChangeWithLabels' : 'dayChangeLinesOnly',
+        beforeDatasetsDraw(chart) {
+          const xScale = chart.scales.x;
+          const area = chart.chartArea;
+          if (!xScale || !area) return;
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.strokeStyle = state.theme === 'dark' ? 'rgba(148, 163, 184, 0.45)' : 'rgba(71, 85, 105, 0.45)';
+          ctx.lineWidth = 1.2;
+          dayBoundaries.forEach((bMs) => {
+            const xPx = xScale.getPixelForValue(bMs);
+            if (xPx < area.left || xPx > area.right) return;
+            ctx.beginPath();
+            ctx.moveTo(xPx, area.top);
+            ctx.lineTo(xPx, area.bottom);
+            ctx.stroke();
+          });
+          ctx.restore();
+        },
+        afterDraw(chart) {
+          if (!showLabels) return;
+          const xScale = chart.scales.x;
+          const area = chart.chartArea;
+          if (!xScale || !area) return;
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.fillStyle = state.theme === 'dark' ? '#e2e8f0' : '#0f172a';
+          ctx.font = '600 10px monospace';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          dayBoundaries.forEach((bMs) => {
+            const xPx = xScale.getPixelForValue(bMs);
+            if (xPx < area.left || xPx > area.right) return;
+            ctx.fillText(formatDayChangeArrow(bMs), xPx + 4, area.bottom + 4);
+          });
+          ctx.restore();
+        },
+      });
 
       const thresholdLinesPlugin = {
         id: 'thresholdLines',
@@ -1123,16 +1182,15 @@
           if (!yScale || !area) return;
 
           const thresholds = [
-            { kmh: 28, color: 'rgba(251, 191, 36, 0.65)' },
-            { kmh: 35, color: 'rgba(244, 63, 94, 0.65)' },
-            { kmh: 45, color: 'rgba(168, 85, 247, 0.7)' },
+            { kmh: 28, color: 'rgba(251, 191, 36, 0.55)' },
+            { kmh: 35, color: 'rgba(244, 63, 94, 0.55)' },
+            { kmh: 45, color: 'rgba(168, 85, 247, 0.6)' },
           ];
 
           const ctx = chart.ctx;
           ctx.save();
           ctx.lineWidth = 0.9;
           ctx.setLineDash([4, 4]);
-
           thresholds.forEach((t) => {
             const val = t.kmh * cfg.factor;
             if (val < yScale.min || val > yScale.max) return;
@@ -1143,14 +1201,14 @@
             ctx.lineTo(area.right, yPx);
             ctx.stroke();
           });
-
           ctx.restore();
         },
       };
 
       viewStations.forEach((s) => {
-        const canvas = document.getElementById(`chart-${s.id}`);
-        if (!canvas) return;
+        const windCanvas = document.getElementById(`chart-${s.id}`);
+        const dirCanvas = document.getElementById(`chart-dir-${s.id}`);
+        if (!windCanvas || !dirCanvas) return;
 
         const pts = s.points || [];
         const avgData = pts.map((p) => ({ x: p.ms, y: toUnitOrNull(p.avg) }));
@@ -1161,8 +1219,16 @@
         }));
         const activeIdx = s.activePointIndex;
 
-        const activeSliderGuidePlugin = {
-          id: `activeSliderGuide-${s.id}`,
+        const maxObservedKmh = Math.max(
+          0,
+          ...pts.map((p) => p.avg).filter(isFiniteNum),
+          ...pts.map((p) => p.gust).filter(isFiniteNum)
+        );
+        const yMaxKmh = maxObservedKmh < 70 ? 70 : maxObservedKmh * 1.15;
+        const yMaxUnit = Math.ceil((yMaxKmh * cfg.factor) / 5) * 5;
+
+        const makeGuidePlugin = (tag) => ({
+          id: `guide-${tag}-${s.id}`,
           afterDatasetsDraw(chart) {
             const xScale = chart.scales.x;
             const area = chart.chartArea;
@@ -1180,43 +1246,33 @@
             ctx.stroke();
             ctx.restore();
           },
-        };
-
-        const maxWind = Math.max(
-          120 * cfg.factor,
-          ...avgData.map((d) => d.y).filter(isFiniteNum),
-          ...gustData.map((d) => d.y).filter(isFiniteNum)
-        );
+        });
 
         const setReadout = (idx) => {
           const tEl = document.getElementById(`hoverTime-${s.id}`);
-          const aEl = document.getElementById(`hoverAvg-${s.id}`);
           const gEl = document.getElementById(`hoverGust-${s.id}`);
           const dEl = document.getElementById(`hoverDir-${s.id}`);
           if (!tEl) return;
 
           if (idx === null || idx < 0 || idx >= pts.length) {
             tEl.textContent = '–';
-            aEl.textContent = '–';
-            gEl.textContent = '–';
-            dEl.textContent = '–';
+            if (gEl) gEl.textContent = '–';
+            if (dEl) dEl.textContent = '–';
             return;
           }
           const pt = pts[idx];
           tEl.textContent = formatTimeLabel(pt.ms);
-          aEl.textContent = isFiniteNum(pt.avg) ? formatWind(pt.avg) : '–';
-          gEl.textContent = isFiniteNum(pt.gust) ? formatWind(pt.gust) : '–';
-          dEl.textContent = isFiniteNum(pt.dir) ? degToCompass(pt.dir) : '–';
+          if (gEl) gEl.textContent = isFiniteNum(pt.gust) ? formatWind(pt.gust, false) : '–';
+          if (dEl) dEl.textContent = isFiniteNum(pt.dir) ? degToCompass(pt.dir) : '–';
         };
         setReadout(activeIdx);
 
-        const chart = new Chart(canvas.getContext('2d'), {
+        const windChart = new Chart(windCanvas.getContext('2d'), {
           type: 'line',
           data: {
             datasets: [
               {
-                label: 'Windböe',
-                yAxisID: 'y',
+                label: 'Böen',
                 data: gustData,
                 borderColor: '#fb923c',
                 backgroundColor: '#fb923c',
@@ -1227,25 +1283,14 @@
                 pointHoverRadius: 3.5,
               },
               {
-                label: 'Wind-Geschwindigkeit',
-                yAxisID: 'y',
+                label: 'Wind',
                 data: avgData,
                 borderColor: '#00f5d4',
                 backgroundColor: '#00f5d4',
-                borderWidth: 1.15,
+                borderWidth: 1.25,
                 spanGaps: false,
                 tension: 0.2,
                 pointRadius: 0,
-                pointHoverRadius: 3.5,
-              },
-              {
-                label: 'Wind-Richtung',
-                yAxisID: 'yDir',
-                data: dirData,
-                showLine: false,
-                borderColor: '#facc15',
-                backgroundColor: '#facc15',
-                pointRadius: 1.6,
                 pointHoverRadius: 3.5,
               },
             ],
@@ -1256,31 +1301,83 @@
             animation: false,
             interaction: { mode: 'nearest', axis: 'x', intersect: false },
             onHover(_event, elements) {
-              if (elements && elements.length) {
-                setReadout(elements[0].index);
-              }
+              if (elements && elements.length) setReadout(elements[0].index);
             },
             plugins: {
               legend: { display: false },
               tooltip: {
                 enabled: true,
-                backgroundColor: 'rgba(9, 13, 22, 0.94)',
-                borderColor: 'rgba(148, 163, 184, 0.25)',
-                borderWidth: 1,
                 callbacks: {
                   title(items) {
-                    if (!items || !items.length) return '';
-                    const pt = pts[items[0].dataIndex];
+                    const pt = items?.[0] ? pts[items[0].dataIndex] : null;
                     return pt ? `Messzeit: ${formatTimeLabel(pt.ms)}` : '';
                   },
                   label(ctx) {
                     const pt = pts[ctx.dataIndex];
                     if (!pt) return '';
-                    if (ctx.dataset.yAxisID === 'yDir') {
-                      return isFiniteNum(pt.dir) ? `Richtung: ${degToCompass(pt.dir)}` : 'Richtung: –';
-                    }
                     const rawVal = ctx.datasetIndex === 0 ? pt.gust : pt.avg;
                     return `${ctx.dataset.label}: ${isFiniteNum(rawVal) ? formatWind(rawVal) : '–'}`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: {
+                type: 'linear',
+                min: minMs,
+                max: maxMs,
+                display: false,
+              },
+              y: {
+                min: 0,
+                max: yMaxUnit,
+                grid: { color: 'rgba(148,163,184,0.1)' },
+                ticks: {
+                  color: state.theme === 'dark' ? '#2dd4bf' : '#0f766e',
+                  maxTicksLimit: 4,
+                  font: { size: 10, family: 'monospace' },
+                },
+              },
+            },
+          },
+          plugins: [thresholdLinesPlugin, makeDayChangePlugin(false), makeGuidePlugin('wind')],
+        });
+
+        const dirChart = new Chart(dirCanvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            datasets: [
+              {
+                label: 'Richtung',
+                data: dirData,
+                showLine: false,
+                borderColor: '#facc15',
+                backgroundColor: '#facc15',
+                pointRadius: 2.0,
+                pointHoverRadius: 4,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            interaction: { mode: 'nearest', axis: 'x', intersect: false },
+            onHover(_event, elements) {
+              if (elements && elements.length) setReadout(elements[0].index);
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                enabled: true,
+                callbacks: {
+                  title(items) {
+                    const pt = items?.[0] ? pts[items[0].dataIndex] : null;
+                    return pt ? `Messzeit: ${formatTimeLabel(pt.ms)}` : '';
+                  },
+                  label(ctx) {
+                    const pt = pts[ctx.dataIndex];
+                    return pt && isFiniteNum(pt.dir) ? `Richtung: ${degToCompass(pt.dir)}` : 'Richtung: –';
                   },
                 },
               },
@@ -1294,30 +1391,20 @@
                 ticks: {
                   color: '#94a3b8',
                   maxRotation: 0,
-                  autoSkip: false,
-                  stepSize: state.rangeHours <= 6 ? 1 * 60 * 60 * 1000 : state.rangeHours <= 12 ? 2 * 60 * 60 * 1000 : state.rangeHours === 24 ? 4 * 60 * 60 * 1000 : 8 * 60 * 60 * 1000,
+                  autoSkip: true,
+                  maxTicksLimit: 6,
                   font: { size: 10, family: 'monospace' },
                   callback(val) {
-                    return formatShortTime(val);
+                    if (dayBoundaries.some((b) => Math.abs(b - val) < 15 * 60 * 1000)) return '';
+                    const d = new Date(val);
+                    return d.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' });
                   },
                 },
               },
               y: {
-                position: 'left',
-                min: 0,
-                max: Math.ceil(maxWind / 10) * 10,
-                grid: { color: 'rgba(148,163,184,0.1)' },
-                ticks: {
-                  color: state.theme === 'dark' ? '#2dd4bf' : '#0f766e',
-                  maxTicksLimit: 5,
-                  font: { size: 10, family: 'monospace' },
-                },
-              },
-              yDir: {
-                position: 'right',
                 min: 0,
                 max: 360,
-                grid: { drawOnChartArea: false },
+                grid: { color: 'rgba(148,163,184,0.08)' },
                 ticks: {
                   color: state.theme === 'dark' ? '#facc15' : '#b45309',
                   stepSize: 90,
@@ -1327,11 +1414,13 @@
               },
             },
           },
-          plugins: [thresholdLinesPlugin, activeSliderGuidePlugin],
+          plugins: [makeDayChangePlugin(true), makeGuidePlugin('dir')],
         });
 
-        canvas.addEventListener('mouseleave', () => setReadout(activeIdx));
-        stationChartInstances.set(s.id, chart);
+        windCanvas.addEventListener('mouseleave', () => setReadout(activeIdx));
+        dirCanvas.addEventListener('mouseleave', () => setReadout(activeIdx));
+        stationChartInstances.set(s.id, windChart);
+        stationChartInstances.set(`dir-${s.id}`, dirChart);
       });
     }
 
