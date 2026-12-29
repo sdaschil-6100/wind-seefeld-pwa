@@ -270,8 +270,8 @@
         <span>Webcams</span>
       </h2>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <a href="https://seefeld.panomax.com/joch" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+        <a href="https://seefeld.panomax.com/joch" data-webcam-win="webcam_joch"
+          class="webcam-popup-link flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
           <span class="inline-flex items-center gap-2">
             <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -282,8 +282,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
-        <a href="https://seefeld.panomax.com/arena365" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+        <a href="https://seefeld.panomax.com/arena365" data-webcam-win="webcam_arena365"
+          class="webcam-popup-link flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
           <span class="inline-flex items-center gap-2">
             <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -294,8 +294,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
-        <a href="https://seefeld.panomax.com/toni-seelos-schanze" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+        <a href="https://seefeld.panomax.com/toni-seelos-schanze" data-webcam-win="webcam_schanze"
+          class="webcam-popup-link flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
           <span class="inline-flex items-center gap-2">
             <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -947,11 +947,6 @@
                   </button>
                 </div>
 
-                <div class="text-xs text-slate-600 dark:text-slate-400 flex items-center justify-between gap-2 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 rounded-xl px-3 py-1.5">
-                  <span>Messzeitpunkt</span>
-                  <span class="font-mono text-slate-800 dark:text-slate-200">${s.displayTime}</span>
-                </div>
-
                 <!-- Alle 5 Werte in einer Zeile -->
                 <div class="grid grid-cols-[1fr_1fr_1.45fr_1fr_1fr] gap-1.5 text-center">
                   <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 min-w-0">
@@ -994,22 +989,22 @@
                   </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 text-[11px] text-slate-700 dark:text-slate-300 pt-1.5 border-t border-slate-200 dark:border-slate-800/70">
-                  <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2.5 h-2.5 rounded-xs bg-[#00f5d4]"></span>
-                      Wind: <strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                <div class="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-slate-700 dark:text-slate-300 pt-1.5 border-t border-slate-200 dark:border-slate-800/70">
+                  <div class="flex flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-0.5 min-w-0">
+                    <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                      <span class="w-2 h-2 rounded-xs bg-[#00f5d4]"></span>
+                      <span class="hidden sm:inline">Wind:</span><strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
                     </span>
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2.5 h-2.5 rounded-xs bg-[#fb923c]"></span>
-                      Böen: <strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                    <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                      <span class="w-2 h-2 rounded-xs bg-[#fb923c]"></span>
+                      <span class="hidden sm:inline">Böen:</span><strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
                     </span>
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2.5 h-2.5 rounded-xs bg-[#facc15]"></span>
-                      Richtung: <strong id="hoverDir-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                    <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                      <span class="w-2 h-2 rounded-xs bg-[#facc15]"></span>
+                      <span class="hidden sm:inline">Richtung:</span><strong id="hoverDir-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
                     </span>
                   </div>
-                  <strong id="hoverTime-${s.id}" class="font-mono text-slate-700 dark:text-slate-200 ml-auto">–</strong>
+                  <strong id="hoverTime-${s.id}" class="font-mono text-slate-700 dark:text-slate-200 shrink-0 whitespace-nowrap">–</strong>
                 </div>
               </div>
             </div>
@@ -1283,6 +1278,55 @@
         let hoverIdx = activeIdx;
         let syncingHover = false;
 
+        const directionArrowsPlugin = {
+          id: `directionArrows-${s.id}`,
+          afterDatasetsDraw(chart) {
+            const xScale = chart.scales.x;
+            const yScale = chart.scales.y;
+            const area = chart.chartArea;
+            if (!xScale || !yScale || !area) return;
+            const ctx = chart.ctx;
+
+            const step = Math.max(1, Math.ceil(pts.length / 36));
+            for (let i = 0; i < pts.length; i += step) {
+              const pt = pts[i];
+              if (!isFiniteNum(pt.dir)) continue;
+              const deg = ((pt.dir % 360) + 360) % 360;
+              const xPx = xScale.getPixelForValue(pt.ms);
+              const yPx = yScale.getPixelForValue(deg);
+              if (xPx < area.left || xPx > area.right || yPx < area.top || yPx > area.bottom) continue;
+
+              const isHovered = i === hoverIdx;
+              ctx.save();
+              ctx.translate(xPx, yPx);
+              ctx.rotate((deg * Math.PI) / 180);
+              ctx.strokeStyle = isHovered ? '#fef08a' : '#facc15';
+              ctx.fillStyle = isHovered ? '#fef08a' : '#facc15';
+              ctx.lineWidth = isHovered ? 2 : 1.5;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+
+              const len = isHovered ? 6 : 4.5;
+              ctx.beginPath();
+              ctx.moveTo(0, len);
+              ctx.lineTo(0, -len);
+              ctx.moveTo(-2.8, -len + 3);
+              ctx.lineTo(0, -len);
+              ctx.lineTo(2.8, -len + 3);
+              ctx.stroke();
+
+              ctx.rotate((-deg * Math.PI) / 180);
+              ctx.font = '700 8px monospace';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'bottom';
+              if (isHovered) {
+                ctx.fillText(degToCompass(deg), 0, -len - 2);
+              }
+              ctx.restore();
+            }
+          },
+        };
+
         const hoverGuidePlugin = {
           id: `hoverGuide-${s.id}`,
           afterDatasetsDraw(chart) {
@@ -1350,7 +1394,7 @@
             return;
           }
           const pt = pts[idx];
-          setElWithFlash(tEl, formatTimeLabel(pt.ms), animate);
+          setElWithFlash(tEl, formatShortTime(pt.ms), animate);
           setElWithFlash(aEl, isFiniteNum(pt.avg) ? formatWind(pt.avg) : '–', animate);
           setElWithFlash(gEl, isFiniteNum(pt.gust) ? formatWind(pt.gust) : '–', animate);
           setElWithFlash(dEl, isFiniteNum(pt.dir) ? formatDirectionWithDeg(pt.dir) : '–', animate);
@@ -1475,10 +1519,10 @@
                 label: 'Richtung',
                 data: dirData,
                 showLine: false,
-                borderColor: '#facc15',
-                backgroundColor: '#facc15',
-                pointRadius: 2.2,
-                pointHoverRadius: 4.5,
+                borderColor: 'transparent',
+                backgroundColor: 'transparent',
+                pointRadius: 0,
+                pointHoverRadius: 0,
               },
             ],
           },
@@ -1540,7 +1584,7 @@
               },
             },
           },
-          plugins: [makeDayChangePlugin(true), hoverGuidePlugin],
+          plugins: [makeDayChangePlugin(true), directionArrowsPlugin, hoverGuidePlugin],
         });
 
         const clearHover = () => {
@@ -1606,15 +1650,14 @@
       });
       applyTheme(state.theme);
 
-      document.querySelectorAll('.unit-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.unit = btn.dataset.unit;
-          document.querySelectorAll('.unit-btn').forEach((b) => {
-            b.className = b.dataset.unit === state.unit
-              ? 'unit-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sky-500 text-slate-950 shadow'
-              : 'unit-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white';
-          });
-          renderAll();
+      document.querySelectorAll('.webcam-popup-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const winName = link.dataset.webcamWin || '_blank';
+          const popup = window.open(link.href, winName, 'noopener,noreferrer,width=1280,height=820');
+          if (!popup) {
+            window.open(link.href, '_blank', 'noopener,noreferrer');
+          }
         });
       });
 
