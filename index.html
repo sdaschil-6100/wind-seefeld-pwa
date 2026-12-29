@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Wind Seefeld" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <title>Wind-Dashboard Seefelder Plateau · Zugspitze bis Seefeld</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            alpine: {
+              bg: '#090d16',
+              card: '#111827',
+              cardHover: '#162033',
+              border: '#1f2937',
+              muted: '#94a3b8',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.07), transparent 34%);
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .status-pulse {
+      animation: pulse-dot 2.2s infinite ease-in-out;
+    }
+
+    input[type="range"].time-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].time-slider::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1e293b 0%, #0ea5e9 100%);
+    }
+    input[type="range"].time-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 3px solid #38bdf8;
+      margin-top: -6px;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].time-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].time-slider::-moz-range-track {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1e293b 0%, #0ea5e9 100%);
+    }
+    input[type="range"].time-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+    }
+
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen selection:bg-sky-500/30 selection:text-sky-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
+
+    <!-- Header -->
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-800/80 pb-5">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-300 text-xs font-semibold tracking-wide uppercase">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
+            </svg>
+            Wetter-Monitoring · Nordtirol / Wetterstein
+          </div>
+          <span id="headerStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400 status-pulse"></span>
+            Nur Echtzeit
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Wind-Dashboard Seefelder Plateau
+        </h1>
+        <p class="text-sm text-slate-400">
+          Patscherkofel · Seefeld Ort · Rosshütte · Hohe Munde · Gehrenspitze · Zugspitze
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-xl bg-slate-900 border border-slate-800 p-1" role="group" aria-label="Windeinheit wählen">
+          <button type="button" data-unit="kmh" class="unit-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sky-500 text-slate-950 shadow">km/h</button>
+          <button type="button" data-unit="ms" class="unit-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white">m/s</button>
+          <button type="button" data-unit="kn" class="unit-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white">kn</button>
+        </div>
+
+        <button type="button" id="refreshBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold shadow-lg shadow-sky-500/20 transition-all active:scale-95">
+          <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Aktualisieren
+        </button>
+      </div>
+    </header>
+
+    <!-- Status-Banner -->
+    <div id="statusBanner" class="rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-start gap-2.5 text-slate-300">
+        <svg class="w-4 h-4 mt-0.5 shrink-0 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span id="statusBannerText">Initialisiere Echtzeit-Abruf…</span>
+      </div>
+      <span id="lastUpdatedLabel" class="text-xs font-mono text-slate-400 whitespace-nowrap">Messzeit: —</span>
+    </div>
+
+    <!-- KPI-Karten -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Kennzahlen">
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 flex flex-col justify-between shadow-lg">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-400">
+          <span>Stärkste Böe</span>
+          <span class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400">⚡</span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiMaxGustValue" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">—</div>
+          <div id="kpiMaxGustMeta" class="mt-1 text-xs text-slate-400">Keine Echtzeitdaten</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 flex flex-col justify-between shadow-lg">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-400">
+          <span>Höchster Mittelwind</span>
+          <span class="p-1.5 rounded-lg bg-sky-500/10 text-sky-400">≈</span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiMaxAvgValue" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">—</div>
+          <div id="kpiMaxAvgMeta" class="mt-1 text-xs text-slate-400">Keine Echtzeitdaten</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 flex flex-col justify-between shadow-lg">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-400">
+          <span>Höhenspread (Gipfel − Tal)</span>
+          <span class="p-1.5 rounded-lg bg-orange-500/10 text-orange-400">↗</span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiSpreadValue" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">—</div>
+          <div id="kpiSpreadMeta" class="mt-1 text-xs text-slate-400">Keine Echtzeitdaten</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 flex flex-col justify-between shadow-lg">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-400">
+          <span>Datenstatus</span>
+          <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">●</span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiSourceStatus" class="text-lg sm:text-xl font-bold text-white tracking-tight">—</div>
+          <div id="kpiSourceMeta" class="mt-1 text-xs text-slate-400">Keine synthetischen Fallbacks</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zeitschieber mit 24h / 48h Umschalter + einzeilige Legende darunter -->
+    <section class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 shadow-lg space-y-3" aria-label="Zeitschieber">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 id="timeSliderHeading" class="text-sm font-bold text-white">Zeitschieber: Letzte 24 Stunden (exakte Messzeiten)</h2>
+          <p class="text-xs text-slate-400">Wählt den exakten Referenzzeitpunkt über alle Stationen. Alle Diagramme teilen dieselbe Zeitachse.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-slate-950 border border-slate-800 p-0.5" role="group" aria-label="Zeitraum wählen">
+            <button type="button" data-range="24" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all bg-sky-500 text-slate-950 shadow">
+              24 h
+            </button>
+            <button type="button" data-range="48" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-300 hover:text-white">
+              48 h
+            </button>
+          </div>
+          <span id="timeSliderBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold font-mono">
+            Aktuell
+          </span>
+          <button type="button" id="timeResetBtn" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200 transition">
+            Zurück zu Aktuell
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-1 space-y-2">
+        <input id="timeSlider" type="range" min="0" max="100" value="100" step="1" class="time-slider w-full" aria-label="Zeitpunkt im gewählten Zeitraum auswählen" />
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+          <span id="timeLabelStart">—</span>
+          <span id="timeLabelMid1">—</span>
+          <span id="timeLabelMid2">—</span>
+          <span id="timeLabelEnd" class="text-sky-300 font-semibold">—</span>
+        </div>
+      </div>
+
+      <!-- Einzeilige Legende unter dem Zeitschieber -->
+      <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-300">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Farbcodierung:</span>
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          Schwach <span class="font-mono text-slate-400">&lt; 28 km/h</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          Mäßig <span class="font-mono text-slate-400">28–35 km/h</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+          Stark <span class="font-mono text-slate-400">&gt; 35–45 km/h</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+          Extrem <span class="font-mono text-slate-400">&gt; 45 km/h</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Stationen untereinander: 1/3 Info & 2/3 Diagramm -->
+    <section class="space-y-4" aria-label="Stationen mit Verlauf">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1 px-1">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white">Stationen im Überblick</h2>
+          <p class="text-xs text-slate-400">Patscherkofel · Seefeld Ort · Rosshütte · Hohe Munde · Gehrenspitze · Zugspitze</p>
+        </div>
+        <span id="stationChartRangeNote" class="text-xs font-mono text-slate-400">Zeitfenster: 24 h</span>
+      </div>
+
+      <div id="stationRowsContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- Ergänzender Stationsvergleich -->
+    <section class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 shadow-lg">
+      <div class="mb-4">
+        <h2 class="text-base font-bold text-white">Stationsvergleich: Mittelwind vs. Windspitzen</h2>
+      </div>
+      <div class="relative h-72 w-full">
+        <canvas id="elevationBarChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Proxy & JSON-Import -->
+    <section class="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg overflow-hidden">
+      <button type="button" id="configAccordionBtn" class="w-full px-4 sm:px-5 py-4 flex items-center justify-between text-left hover:bg-slate-800/40 transition">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Proxy-Konfiguration &amp; JSON-Import</h2>
+          <p class="text-xs text-slate-400">Lokale <code class="text-sky-300">winddata.json</code> importieren oder Proxy-URL hinterlegen</p>
+        </div>
+        <svg id="configChevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="configAccordionBody" class="hidden border-t border-slate-800 p-4 sm:p-5 space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="space-y-3 rounded-xl bg-slate-950/60 border border-slate-800 p-4">
+            <h3 class="text-sm font-semibold text-white">1. Konfigurierbare Proxy-URL (Optional)</h3>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="proxyUrlInput" type="url" placeholder="http://localhost:8000/winddata.json"
+                class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500" />
+              <button type="button" id="saveProxyBtn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition whitespace-nowrap">
+                Speichern &amp; Laden
+              </button>
+            </div>
+            <div id="proxyFeedback" class="text-xs text-slate-400"></div>
+          </div>
+
+          <div class="space-y-3 rounded-xl bg-slate-950/60 border border-slate-800 p-4">
+            <h3 class="text-sm font-semibold text-white">2. JSON-Datei importieren (<code class="text-sky-300">winddata.json</code>)</h3>
+            <div id="dropZone" class="rounded-xl border-2 border-dashed border-slate-700 hover:border-sky-500/70 bg-slate-900/50 p-5 text-center transition cursor-pointer">
+              <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+              <p class="text-xs text-slate-300 font-medium">
+                Datei hier ablegen oder <span class="text-sky-400 underline">auswählen</span>
+              </p>
+            </div>
+            <div id="importFeedback" class="text-xs text-slate-400"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Info-Popover-Modal ("i" Button) -->
+  <div id="stationInfoModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="stationInfoTitle">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="stationInfoTitle" class="text-base font-bold text-white">Stationsdetails</h3>
+          <p id="stationInfoSubtitle" class="text-xs text-slate-400">—</p>
+        </div>
+        <button type="button" id="closeStationInfoBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm font-bold" aria-label="Schließen">
+          ✕
+        </button>
+      </div>
+      <div id="stationInfoBody" class="p-5 space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <script>
+    const UNIT_CONFIG = {
+      kmh: { label: 'km/h', factor: 1, decimals: 0 },
+      ms:  { label: 'm/s',  factor: 1 / 3.6, decimals: 1 },
+      kn:  { label: 'kn',   factor: 1 / 1.852, decimals: 1 },
+    };
+
+    const BASE_STATIONS = [
+      { id: 'patscherkofel', name: 'Patscherkofel', elevation: 2246, source: 'GeoSphere Austria / LWD Tirol', interval: '10 min', region: 'Tuxer Alpen', geosphereId: '11126' },
+      { id: 'seefeld_ort',   name: 'Seefeld Ort',   elevation: 1180, source: 'GeoSphere Austria TAWES',         interval: '10 min', region: 'Seefelder Plateau', geosphereId: '11119' },
+      { id: 'rosshuette',    name: 'Rosshütte',     elevation: 1760, source: 'LWD Tirol / lawinen.report',      interval: '10 min', region: 'Karwendel / Seefeld', geosphereId: null },
+      { id: 'hohe_munde',    name: 'Hohe Munde',    elevation: 2662, source: 'LWD Tirol / lawinen.report',      interval: '10 min', region: 'Mieminger Kette', geosphereId: null },
+      { id: 'gehrenspitze',  name: 'Gehrenspitze',  elevation: 2367, source: 'LWD Tirol / lawinen.report',      interval: '10 min', region: 'Wetterstein / Leutasch', geosphereId: null },
+      { id: 'zugspitze',     name: 'Zugspitze',     elevation: 2962, source: 'DWD Open Data',                   interval: '10 min', region: 'Wetterstein', geosphereId: null },
+    ];
+
+    const FIXED_ORDER = BASE_STATIONS.map((s) => s.id);
+
+    const STATION_ALIASES = {
+      'zugspitze': 'zugspitze',
+      'patscherkofel': 'patscherkofel',
+      'hohe munde': 'hohe_munde',
+      'hohe munde windstation': 'hohe_munde',
+      'trau1': 'hohe_munde',
+      'hohe_munde': 'hohe_munde',
+      'gehrenspitze': 'gehrenspitze',
+      'lpui1': 'gehrenspitze',
+      'rosshütte': 'rosshuette',
+      'rosshuette': 'rosshuette',
+      'sros1': 'rosshuette',
+      'seefeld ort': 'seefeld_ort',
+      'seefeld': 'seefeld_ort',
+      'seefeld_ort': 'seefeld_ort',
+    };
+
+    let state = {
+      unit: 'kmh',
+      rangeHours: 24,
+      proxyUrl: localStorage.getItem('alpineWindProxyUrl') || '',
+      newestTimestamp: null,
+      timelineMs: [],
+      timeIndex: 0,
+      stations: createEmptyStations(),
+    };
+
+    let elevationChartInstance = null;
+    const stationChartInstances = new Map();
+    let latestViewStationsById = new Map();
+
+    function isFiniteNum(v) {
+      return typeof v === 'number' && Number.isFinite(v);
+    }
+
+    function formatElevation(meters) {
+      if (!isFiniteNum(meters)) return '—';
+      return `${Math.round(meters).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}m`;
+    }
+
+    function formatTimeLabel(isoOrMs) {
+      if (isoOrMs === null || isoOrMs === undefined || isoOrMs === '') return '—';
+      const d = isoOrMs instanceof Date ? isoOrMs : new Date(isoOrMs);
+      if (isNaN(d.getTime())) return '—';
+      return d.toLocaleString('de-AT', {
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      }) + ' Uhr';
+    }
+
+    function formatShortTime(isoOrMs) {
+      if (isoOrMs === null || isoOrMs === undefined || isoOrMs === '') return '—';
+      const d = isoOrMs instanceof Date ? isoOrMs : new Date(isoOrMs);
+      if (isNaN(d.getTime())) return '—';
+      return d.toLocaleString('de-AT', {
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+
+    function buildGlobalTimeline() {
+      const tsSet = new Set();
+      let maxMs = -Infinity;
+
+      state.stations.forEach((s) => {
+        if (s.history && Array.isArray(s.history.timesSeries)) {
+          s.history.timesSeries.forEach((t, i) => {
+            const ms = Date.parse(t);
+            if (!Number.isFinite(ms)) return;
+            const hasAnyVal =
+              isFiniteNum(s.history.avgSeries?.[i]) ||
+              isFiniteNum(s.history.gustSeries?.[i]) ||
+              isFiniteNum(s.history.dirSeries?.[i]);
+            if (hasAnyVal) {
+              tsSet.add(ms);
+              if (ms > maxMs) maxMs = ms;
+            }
+          });
+        }
+        if (s.lastMeasured) {
+          const ms = Date.parse(s.lastMeasured);
+          if (Number.isFinite(ms) && ms > maxMs) maxMs = ms;
+        }
+      });
+
+      if (!Number.isFinite(maxMs)) {
+        state.timelineMs = [];
+        state.timeIndex = 0;
+        return;
+      }
+
+      const cutoffMs = maxMs - state.rangeHours * 60 * 60 * 1000;
+      const sorted = Array.from(tsSet).filter((ms) => ms >= cutoffMs && ms <= maxMs).sort((a, b) => a - b);
+
+      state.timelineMs = sorted;
+      state.timeIndex = sorted.length > 0 ? sorted.length - 1 : 0;
+      const slider = document.getElementById('timeSlider');
+      slider.max = String(Math.max(0, sorted.length - 1));
+      slider.value = String(state.timeIndex);
+    }
+
+    function getStationPointsInRange(station) {
+      const h = station.history;
+      if (!h || !Array.isArray(h.timesSeries) || h.timesSeries.length === 0) {
+        return [];
+      }
+
+      const maxMs = state.timelineMs.length ? state.timelineMs[state.timelineMs.length - 1] : Date.parse(station.lastMeasured);
+      if (!Number.isFinite(maxMs)) return [];
+      const cutoffMs = maxMs - state.rangeHours * 60 * 60 * 1000;
+
+      const pts = [];
+      for (let i = 0; i < h.timesSeries.length; i++) {
+        const ms = Date.parse(h.timesSeries[i]);
+        if (!Number.isFinite(ms) || ms < cutoffMs || ms > maxMs) continue;
+        pts.push({
+          ms,
+          label: h.labels?.[i] || formatShortTime(ms),
+          exactTime: h.timesSeries[i],
+          avg: isFiniteNum(h.avgSeries?.[i]) ? h.avgSeries[i] : null,
+          gust: isFiniteNum(h.gustSeries?.[i]) ? h.gustSeries[i] : null,
+          dir: isFiniteNum(h.dirSeries?.[i]) ? h.dirSeries[i] : null,
+        });
+      }
+      pts.sort((a, b) => a.ms - b.ms);
+      return pts;
+    }
+
+    function computeTwoHourAverageByMs(points, anchorMs) {
+      if (!points.length || !Number.isFinite(anchorMs)) return { avg2h: null, gust2h: null };
+      const cutoffMs = anchorMs - 2 * 60 * 60 * 1000;
+      const avgVals = [];
+      const gustVals = [];
+
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        if (p.ms < cutoffMs || p.ms > anchorMs) continue;
+        if (isFiniteNum(p.avg)) avgVals.push(p.avg);
+        if (isFiniteNum(p.gust)) gustVals.push(p.gust);
+      }
+
+      return {
+        avg2h: avgVals.length ? avgVals.reduce((a, b) => a + b, 0) / avgVals.length : null,
+        gust2h: gustVals.length ? gustVals.reduce((a, b) => a + b, 0) / gustVals.length : null,
+      };
+    }
+
+    function getStationsAtSelectedTime() {
+      const anchorMs = state.timelineMs.length ? state.timelineMs[Math.min(state.timeIndex, state.timelineMs.length - 1)] : NaN;
+
+      return sortByFixedOrder(state.stations).map((s) => {
+        const pts = getStationPointsInRange(s);
+        if (!pts.length) {
+          return {
+            ...s,
+            points: [],
+            activePointIndex: -1,
+            avg2hKmh: isFiniteNum(s.avgKmh) ? s.avgKmh : null,
+            gust2hKmh: isFiniteNum(s.gustKmh) ? s.gustKmh : null,
+            displayTime: formatTimeLabel(s.lastMeasured),
+          };
+        }
+
+        let activeIdx = -1;
+        if (Number.isFinite(anchorMs)) {
+          for (let i = pts.length - 1; i >= 0; i--) {
+            if (pts[i].ms <= anchorMs) {
+              activeIdx = i;
+              break;
+            }
+          }
+        } else {
+          activeIdx = pts.length - 1;
+        }
+
+        const activePt = activeIdx >= 0 ? pts[activeIdx] : null;
+        const { avg2h, gust2h } = computeTwoHourAverageByMs(pts, Number.isFinite(anchorMs) ? anchorMs : pts[pts.length - 1].ms);
+
+        return {
+          ...s,
+          points: pts,
+          activePointIndex: activeIdx,
+          avgKmh: activePt ? activePt.avg : null,
+          gustKmh: activePt ? activePt.gust : null,
+          dirDeg: activePt ? activePt.dir : null,
+          avg2hKmh: avg2h,
+          gust2hKmh: gust2h,
+          displayTime: activePt ? formatTimeLabel(activePt.ms) : '—',
+        };
+      });
+    }
+
+    function createEmptyStations() {
+      return BASE_STATIONS.map((s) => ({
+        ...s,
+        avgKmh: null,
+        gustKmh: null,
+        dirDeg: null,
+        lastMeasured: null,
+        status: 'missing',
+        history: null,
+      }));
+    }
+
+    function sortByFixedOrder(list) {
+      return [...list].sort((a, b) => FIXED_ORDER.indexOf(a.id) - FIXED_ORDER.indexOf(b.id));
+    }
+
+    function formatWind(kmh, withUnit = true) {
+      if (!isFiniteNum(kmh)) return '—';
+      const cfg = UNIT_CONFIG[state.unit];
+      const val = (kmh * cfg.factor).toFixed(cfg.decimals).replace('.', ',');
+      return withUnit ? `${val} ${cfg.label}` : val;
+    }
+
+    function windColorMeta(kmh) {
+      if (!isFiniteNum(kmh)) return { label: '—', text: 'text-slate-500', bar: '#475569' };
+      if (kmh < 28)  return { label: 'Schwach', text: 'text-emerald-400', bar: '#34d399' };
+      if (kmh <= 35) return { label: 'Mäßig',   text: 'text-amber-400',   bar: '#fbbf24' };
+      if (kmh <= 45) return { label: 'Stark',   text: 'text-rose-400',    bar: '#f43f5e' };
+      return { label: 'Extrem', text: 'text-purple-400', bar: '#a855f7' };
+    }
+
+    function degToCompass(deg) {
+      if (!isFiniteNum(deg)) return '—';
+      const dirs = ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+      const normalized = ((deg % 360) + 360) % 360;
+      return `${dirs[Math.round(normalized / 22.5) % 16]} ${Math.round(normalized)}°`;
+    }
+
+    function renderWindArrow(deg) {
+      if (!isFiniteNum(deg)) return '<span class="text-slate-500">–</span>';
+      const normalized = ((deg % 360) + 360) % 360;
+      return `
+        <svg class="w-3.5 h-3.5 inline-block shrink-0 text-yellow-300"
+             style="transform: rotate(${normalized}deg)"
+             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+             aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-5 5m5-5l5 5" />
+        </svg>
+      `;
+    }
+
+    function degToCardinal4(deg) {
+      const n = ((Number(deg) % 360) + 360) % 360;
+      if (n >= 315 || n < 45) return 'N';
+      if (n >= 45 && n < 135) return 'E';
+      if (n >= 135 && n < 225) return 'S';
+      return 'W';
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        info: 'bg-slate-900 border-sky-500/40 text-sky-200',
+        success: 'bg-slate-900 border-emerald-500/40 text-emerald-200',
+        warn: 'bg-slate-900 border-amber-500/40 text-amber-200',
+        error: 'bg-slate-900 border-rose-500/40 text-rose-200',
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl border shadow-xl text-xs font-medium ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function normalizeStationKey(raw) {
+      const cleaned = String(raw || '').trim().toLowerCase();
+      return STATION_ALIASES[cleaned] || cleaned;
+    }
+
+    function applyImportedJson(json, statusTag = 'live', notify = true) {
+      const list = Array.isArray(json) ? json : Array.isArray(json?.stations) ? json.stations : [];
+      if (!list.length) throw new Error('Keine Stationen in winddata.json gefunden.');
+
+      const next = createEmptyStations();
+      let matched = 0;
+
+      list.forEach((item) => {
+        const key = normalizeStationKey(item.id || item.name);
+        const target = next.find((s) => s.id === key);
+        if (!target) return;
+
+        const avg = isFiniteNum(item.avgKmh) ? Math.round(item.avgKmh) : null;
+        const gust = isFiniteNum(item.gustKmh) ? Math.round(item.gustKmh) : null;
+        const dir = isFiniteNum(item.dirDeg) ? Math.round(item.dirDeg) : null;
+        const measuredTime = item.time || item.lastMeasured || item.timestamp || null;
+
+        if (avg === null || !measuredTime) return;
+
+        target.avgKmh = avg;
+        target.gustKmh = gust;
+        target.dirDeg = dir;
+        target.lastMeasured = measuredTime;
+        target.source = item.source || target.source;
+        target.interval = item.interval || target.interval;
+        target.status = item.status === 'live' ? 'live' : statusTag;
+
+        const h = item.history;
+        if (h && Array.isArray(h.timesSeries) && h.timesSeries.length > 0 && Array.isArray(h.avgSeries)) {
+          target.history = h;
+        } else {
+          target.history = null;
+        }
+        matched++;
+      });
+
+      if (matched === 0) throw new Error('Keine Station mit gültiger Echtzeit-Messung und Messzeit gefunden.');
+
+      state.stations = sortByFixedOrder(next);
+      state.newestTimestamp = json?.timestamp || null;
+      buildGlobalTimeline();
+      renderAll();
+      if (notify) showToast(`${matched} Station(en) mit exakten Messzeiten geladen.`, 'success');
+      return { matched };
+    }
+
+    async function tryFetchLocalWindData() {
+      const res = await fetch(`winddata.json?t=${Date.now()}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return applyImportedJson(await res.json(), 'live', false);
+    }
+
+    async function tryFetchProxy(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return applyImportedJson(await res.json(), 'live', false);
+    }
+
+    async function tryFetchGeoSphereLive() {
+      const url = 'https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min?parameters=FF,DD&station_ids=11119,11126';
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const features = data?.features || [];
+      const timestamps = data?.timestamps || [];
+      const next = createEmptyStations();
+      let updated = 0;
+
+      features.forEach((feat) => {
+        const stId = String(feat?.properties?.station || '');
+        const params = feat?.properties?.parameters || {};
+        const ffList = params?.FF?.data || [];
+        const ddList = params?.DD?.data || [];
+
+        let ff = null, ts = null;
+        for (let i = ffList.length - 1; i >= 0; i--) {
+          if (isFiniteNum(ffList[i]) && timestamps[i]) {
+            ff = ffList[i];
+            ts = timestamps[i];
+            break;
+          }
+        }
+        const dd = ddList.length && isFiniteNum(ddList[ddList.length - 1]) ? ddList[ddList.length - 1] : null;
+        const target = next.find((s) => s.geosphereId === stId);
+        if (target && ff !== null && ts) {
+          target.avgKmh = Math.round(ff * 3.6);
+          target.gustKmh = null;
+          target.dirDeg = dd !== null ? Math.round(dd) : null;
+          target.lastMeasured = ts;
+          target.status = 'live';
+          target.history = null;
+          updated++;
+        }
+      });
+
+      if (updated > 0) {
+        state.stations = sortByFixedOrder(next);
+        state.newestTimestamp = null;
+        buildGlobalTimeline();
+        renderAll();
+      }
+      return updated;
+    }
+
+    async function refreshData() {
+      const icon = document.getElementById('refreshIcon');
+      icon.classList.add('animate-spin');
+
+      try {
+        const { matched } = await tryFetchLocalWindData();
+        updateBanner('success', `Echtzeitdaten aus winddata.json geladen (${matched}/6 Stationen).`, 'Live (winddata.json)');
+        icon.classList.remove('animate-spin');
+        return;
+      } catch {}
+
+      if (state.proxyUrl) {
+        try {
+          const { matched } = await tryFetchProxy(state.proxyUrl);
+          updateBanner('success', `Echtzeitdaten vom Proxy geladen (${matched}/6 Stationen).`, 'Live (Proxy)');
+          icon.classList.remove('animate-spin');
+          return;
+        } catch {}
+      }
+
+      try {
+        const geoCount = await tryFetchGeoSphereLive();
+        if (geoCount > 0) {
+          updateBanner('info', `Nur GeoSphere-Echtzeitdaten verfügbar (${geoCount} Stationen). Keine Demo-Fallbacks.`, 'Teil-Live');
+          icon.classList.remove('animate-spin');
+          return;
+        }
+      } catch {}
+
+      state.stations = createEmptyStations();
+      state.newestTimestamp = null;
+      state.timelineMs = [];
+      state.timeIndex = 0;
+      updateBanner('warn', 'Keine Echtzeitdaten verfügbar (winddata.json/Proxy/API nicht erreichbar). Demo-Fallbacks sind deaktiviert.', 'Keine Daten');
+      renderAll();
+      icon.classList.remove('animate-spin');
+    }
+
+    function updateBanner(tone, text, badgeLabel) {
+      const banner = document.getElementById('statusBanner');
+      const bannerText = document.getElementById('statusBannerText');
+      const badge = document.getElementById('headerStatusBadge');
+      const map = {
+        success: ['border-emerald-500/25 bg-emerald-500/10 text-emerald-200', 'bg-emerald-400'],
+        info:    ['border-sky-500/25 bg-sky-500/10 text-sky-200', 'bg-sky-400'],
+        warn:    ['border-amber-500/25 bg-amber-500/10 text-amber-200', 'bg-amber-400'],
+      };
+      const [cls, dot] = map[tone] || ['border-slate-800 bg-slate-900/80 text-slate-300', 'bg-slate-400'];
+      banner.className = `rounded-2xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm ${cls}`;
+      bannerText.textContent = text;
+      badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium ${cls}`;
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot} status-pulse"></span>${badgeLabel}`;
+    }
+
+    function setRangeHours(hours) {
+      state.rangeHours = hours === 48 ? 48 : 24;
+      buildGlobalTimeline();
+
+      document.querySelectorAll('.range-btn').forEach((btn) => {
+        const active = Number(btn.dataset.range) === state.rangeHours;
+        btn.className = active
+          ? 'range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all bg-sky-500 text-slate-950 shadow'
+          : 'range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-300 hover:text-white';
+      });
+
+      document.getElementById('timeSliderHeading').textContent =
+        `Zeitschieber: Letzte ${state.rangeHours} Stunden (exakte Messzeiten)`;
+      document.getElementById('stationChartRangeNote').textContent = `Zeitfenster: ${state.rangeHours} h`;
+      renderAll();
+    }
+
+    function openStationInfoModal(stationId) {
+      const s = latestViewStationsById.get(stationId);
+      if (!s) return;
+
+      document.getElementById('stationInfoTitle').textContent = s.name;
+      document.getElementById('stationInfoSubtitle').textContent = `${formatElevation(s.elevation)} · ${s.region}`;
+
+      const statusText = s.status === 'live' ? 'Live (Echtzeit)' : 'Keine Daten';
+      const rows = [
+        ['Quelle', s.source],
+        ['Intervall', s.interval],
+        ['Messzeitpunkt (aktiv)', s.displayTime],
+        ['Letzte Messung (Roh)', formatTimeLabel(s.lastMeasured)],
+        ['Messpunkte im Zeitraum', `${s.points.length} (${state.rangeHours} h)`],
+        ['Windrichtung', degToCompass(s.dirDeg)],
+        ['Status', statusText],
+      ];
+
+      document.getElementById('stationInfoBody').innerHTML = rows.map(([k, v]) => `
+        <div class="flex items-start justify-between gap-4 border-b border-slate-800/80 pb-2.5 last:border-b-0 last:pb-0">
+          <span class="text-slate-400 text-xs font-medium">${k}</span>
+          <span class="text-slate-100 text-xs font-mono text-right">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('stationInfoModal').classList.remove('hidden');
+    }
+
+    function closeStationInfoModal() {
+      document.getElementById('stationInfoModal').classList.add('hidden');
+    }
+
+    function renderAll() {
+      document.getElementById('lastUpdatedLabel').textContent = `Messzeit: ${formatTimeLabel(state.newestTimestamp)}`;
+      const viewStations = getStationsAtSelectedTime();
+      latestViewStationsById = new Map(viewStations.map((s) => [s.id, s]));
+
+      renderTimeSliderMeta();
+      renderKPIs(viewStations);
+      renderStationRows(viewStations);
+      renderBarChart(viewStations);
+      renderStationCharts(viewStations);
+    }
+
+    function renderTimeSliderMeta() {
+      const list = state.timelineMs;
+      const badge = document.getElementById('timeSliderBadge');
+      const resetBtn = document.getElementById('timeResetBtn');
+
+      if (list.length > 0) {
+        const lastIdx = list.length - 1;
+        document.getElementById('timeLabelStart').textContent = formatShortTime(list[0]);
+        document.getElementById('timeLabelMid1').textContent = formatShortTime(list[Math.floor(list.length / 3)]);
+        document.getElementById('timeLabelMid2').textContent = formatShortTime(list[Math.floor((list.length * 2) / 3)]);
+        document.getElementById('timeLabelEnd').textContent = formatShortTime(list[lastIdx]);
+
+        if (state.timeIndex >= lastIdx) {
+          badge.textContent = 'Aktuell';
+          resetBtn.classList.add('hidden');
+        } else {
+          badge.textContent = formatShortTime(list[state.timeIndex]);
+          resetBtn.classList.remove('hidden');
+        }
+      } else {
+        document.getElementById('timeLabelStart').textContent = '—';
+        document.getElementById('timeLabelMid1').textContent = '—';
+        document.getElementById('timeLabelMid2').textContent = '—';
+        document.getElementById('timeLabelEnd').textContent = '—';
+        badge.textContent = 'Aktuell';
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    function renderKPIs(viewStations) {
+      const withGust = viewStations.filter((s) => isFiniteNum(s.gustKmh)).sort((a, b) => b.gustKmh - a.gustKmh);
+      const withAvg  = viewStations.filter((s) => isFiniteNum(s.avgKmh)).sort((a, b) => b.avgKmh - a.avgKmh);
+      const valley = viewStations.find((s) => s.id === 'seefeld_ort');
+
+      if (withGust.length) {
+        const maxG = withGust[0];
+        document.getElementById('kpiMaxGustValue').innerHTML = `<span class="${windColorMeta(maxG.gustKmh).text}">${formatWind(maxG.gustKmh)}</span>`;
+        document.getElementById('kpiMaxGustMeta').textContent = `${maxG.name} · ${degToCompass(maxG.dirDeg)}`;
+      } else {
+        document.getElementById('kpiMaxGustValue').textContent = '—';
+        document.getElementById('kpiMaxGustMeta').textContent = 'Keine Echtzeitdaten';
+      }
+
+      if (withAvg.length) {
+        const maxA = withAvg[0];
+        document.getElementById('kpiMaxAvgValue').textContent = formatWind(maxA.avgKmh);
+        document.getElementById('kpiMaxAvgMeta').textContent = `${maxA.name} (${formatElevation(maxA.elevation)})`;
+      } else {
+        document.getElementById('kpiMaxAvgValue').textContent = '—';
+        document.getElementById('kpiMaxAvgMeta').textContent = 'Keine Echtzeitdaten';
+      }
+
+      if (withGust.length && valley && isFiniteNum(valley.gustKmh)) {
+        const spread = withGust[0].gustKmh - valley.gustKmh;
+        document.getElementById('kpiSpreadValue').textContent = `${spread >= 0 ? '+' : ''}${formatWind(spread)}`;
+        document.getElementById('kpiSpreadMeta').textContent = `Gegenüber ${valley.name}`;
+      } else {
+        document.getElementById('kpiSpreadValue').textContent = '—';
+        document.getElementById('kpiSpreadMeta').textContent = 'Keine Echtzeitdaten';
+      }
+
+      const liveCount = state.stations.filter((s) => s.status === 'live').length;
+      document.getElementById('kpiSourceStatus').textContent = `${liveCount}/6 Live`;
+      document.getElementById('kpiSourceMeta').textContent = `Einheit: ${UNIT_CONFIG[state.unit].label} · ${state.rangeHours} h`;
+    }
+
+    function renderStationRows(viewStations) {
+      const container = document.getElementById('stationRowsContainer');
+      const unitLabel = UNIT_CONFIG[state.unit].label;
+
+      container.innerHTML = viewStations.map((s) => {
+        const avgMeta    = windColorMeta(s.avgKmh);
+        const gustMeta   = windColorMeta(s.gustKmh);
+        const avg2hMeta  = windColorMeta(s.avg2hKmh);
+        const gust2hMeta = windColorMeta(s.gust2hKmh);
+        const statusDot  = s.status === 'live' ? 'bg-emerald-400' : 'bg-slate-500';
+        const statusTitle = s.status === 'live' ? 'Live' : 'Keine Daten';
+
+        return `
+          <article class="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <!-- Linkes 1/3 (4 von 12 Spalten) -->
+              <div class="lg:col-span-4 p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col justify-center gap-3 bg-slate-950/35">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3 class="text-base sm:text-lg font-bold text-white">${s.name}</h3>
+                      <span class="w-2 h-2 rounded-full ${statusDot}" title="${statusTitle}"></span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-mono">${formatElevation(s.elevation)} · ${s.region}</p>
+                  </div>
+                  <button type="button" data-info-station="${s.id}"
+                    class="station-info-btn shrink-0 w-7 h-7 rounded-full bg-slate-800 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-400/50 text-sky-300 text-xs font-bold flex items-center justify-center transition"
+                    aria-label="Stationsinfo für ${s.name} öffnen" title="Quelle, Intervall, Messzeit & Messpunkte">
+                    i
+                  </button>
+                </div>
+
+                <div class="text-xs text-slate-400 flex items-center justify-between gap-2 bg-slate-900/80 border border-slate-800/80 rounded-xl px-3 py-1.5">
+                  <span>Messzeitpunkt</span>
+                  <span class="font-mono text-slate-200">${s.displayTime}</span>
+                </div>
+
+                <!-- Letzter Messwert: Wind, Böen, Richtung mit Pfeil -->
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">Wind</div>
+                    <div class="mt-0.5 text-sm font-extrabold ${avgMeta.text}">${formatWind(s.avgKmh)}</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">Böen</div>
+                    <div class="mt-0.5 text-sm font-extrabold ${gustMeta.text}">${formatWind(s.gustKmh)}</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">Richtung</div>
+                    <div class="mt-0.5 text-xs sm:text-sm font-bold font-mono text-yellow-300 flex items-center gap-1.5">
+                      ${renderWindArrow(s.dirDeg)}
+                      <span>${degToCompass(s.dirDeg)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2h Durchschnittswerte -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="rounded-xl bg-slate-900 border border-slate-800 p-3">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">2h Ø Wind</div>
+                    <div class="mt-1 text-lg font-extrabold ${avg2hMeta.text}">${formatWind(s.avg2hKmh)}</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-900 border border-slate-800 p-3">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">2h Ø Böen</div>
+                    <div class="mt-1 text-lg font-extrabold ${gust2hMeta.text}">${formatWind(s.gust2hKmh)}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rechtes 2/3 (8 von 12 Spalten): Diagramm -->
+              <div class="lg:col-span-8 p-3 sm:p-4 bg-[#070b12] flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between text-[11px] px-1">
+                  <span class="text-emerald-300 font-medium">Wind-Geschwindigkeit (${unitLabel})</span>
+                  <span class="text-yellow-400 font-medium">Wind-Richtung</span>
+                </div>
+
+                <div class="relative h-44 sm:h-48 w-full">
+                  <canvas id="chart-${s.id}"></canvas>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] text-slate-300 pt-1 border-t border-slate-800/70">
+                  <span class="font-mono text-slate-400">Messzeit: <strong id="hoverTime-${s.id}" class="text-slate-200">–</strong></span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-xs bg-[#00f5d4]"></span>
+                    Wind-Geschwindigkeit: <strong id="hoverAvg-${s.id}" class="font-mono text-white">–</strong>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-xs bg-[#fb923c]"></span>
+                    Windböe: <strong id="hoverGust-${s.id}" class="font-mono text-white">–</strong>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-xs bg-[#facc15]"></span>
+                    Wind-Richtung: <strong id="hoverDir-${s.id}" class="font-mono text-white">–</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.station-info-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openStationInfoModal(btn.dataset.infoStation));
+      });
+    }
+
+    function createAxisCodingGradient(chart, factor, alpha = 0.92) {
+      const xScale = chart?.scales?.x;
+      const area = chart?.chartArea;
+      if (!xScale || !area) return `rgba(52, 211, 153, ${alpha})`;
+
+      const x0 = xScale.getPixelForValue(xScale.min);
+      const x1 = xScale.getPixelForValue(xScale.max);
+      if (!Number.isFinite(x0) || !Number.isFinite(x1) || x1 <= x0) {
+        return `rgba(52, 211, 153, ${alpha})`;
+      }
+
+      const grad = chart.ctx.createLinearGradient(x0, 0, x1, 0);
+      const rgba = (r, g, b) => `rgba(${r}, ${g}, ${b}, ${alpha})`;
+
+      const toStop = (kmh) => {
+        const px = xScale.getPixelForValue(kmh * factor);
+        return Math.max(0, Math.min(1, (px - x0) / (x1 - x0)));
+      };
+
+      const s28 = toStop(28);
+      const s35 = toStop(35);
+      const s45 = toStop(45);
+
+      grad.addColorStop(0,   rgba(52, 211, 153));
+      grad.addColorStop(s28, rgba(52, 211, 153));
+      grad.addColorStop(s28, rgba(251, 191, 36));
+      grad.addColorStop(s35, rgba(251, 191, 36));
+      grad.addColorStop(s35, rgba(244, 63, 94));
+      grad.addColorStop(s45, rgba(244, 63, 94));
+      grad.addColorStop(s45, rgba(168, 85, 247));
+      grad.addColorStop(1,   rgba(168, 85, 247));
+
+      return grad;
+    }
+
+    function renderBarChart(viewStations) {
+      const cfg = UNIT_CONFIG[state.unit];
+      const toUnitOrNull = (v) => (isFiniteNum(v) ? Number((v * cfg.factor).toFixed(cfg.decimals)) : null);
+      const avgValues = viewStations.map((s) => toUnitOrNull(s.avgKmh));
+      const gustValues = viewStations.map((s) => toUnitOrNull(s.gustKmh));
+
+      const barCtx = document.getElementById('elevationBarChart').getContext('2d');
+      if (elevationChartInstance) elevationChartInstance.destroy();
+
+      elevationChartInstance = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels: viewStations.map((s) => `${s.name} (${formatElevation(s.elevation)})`),
+          datasets: [
+            {
+              label: `Mittelwind (${cfg.label})`,
+              data: avgValues,
+              backgroundColor(context) {
+                const { chart, dataIndex } = context;
+                if (!isFiniteNum(avgValues[dataIndex])) return 'rgba(71, 85, 105, 0.45)';
+                return createAxisCodingGradient(chart, cfg.factor, 0.95);
+              },
+              borderWidth: 0,
+              borderRadius: 6,
+            },
+            {
+              label: `Windspitze / Böe (${cfg.label})`,
+              data: gustValues,
+              backgroundColor(context) {
+                const { chart, dataIndex } = context;
+                if (!isFiniteNum(gustValues[dataIndex])) return 'rgba(71, 85, 105, 0.3)';
+                return createAxisCodingGradient(chart, cfg.factor, 0.58);
+              },
+              borderColor: 'rgba(244, 63, 94, 0.9)',
+              borderWidth: 1.2,
+              borderRadius: 6,
+            },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                color: '#ffffff',
+                font: { size: 11, weight: '600' },
+                generateLabels(chart) {
+                  return [
+                    { text: `Mittelwind (${cfg.label})`, fillStyle: 'rgba(52, 211, 153, 0.95)', strokeStyle: 'transparent', lineWidth: 0, fontColor: '#ffffff', hidden: !chart.isDatasetVisible(0), datasetIndex: 0 },
+                    { text: `Windspitze / Böe (${cfg.label})`, fillStyle: 'rgba(251, 191, 36, 0.58)', strokeStyle: 'rgba(244, 63, 94, 0.9)', lineWidth: 1.2, fontColor: '#ffffff', hidden: !chart.isDatasetVisible(1), datasetIndex: 1 },
+                  ];
+                },
+              },
+              onClick(_e, legendItem, legend) {
+                const idx = legendItem.datasetIndex;
+                const chart = legend.chart;
+                chart.setDatasetVisibility(idx, !chart.isDatasetVisible(idx));
+                chart.update();
+              },
+            },
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#94a3b8' } },
+            y: { grid: { display: false }, ticks: { color: '#e2e8f0' } },
+          },
+        },
+      });
+    }
+
+    function renderStationCharts(viewStations) {
+      const cfg = UNIT_CONFIG[state.unit];
+      const toUnitOrNull = (v) => (isFiniteNum(v) ? Number((v * cfg.factor).toFixed(cfg.decimals)) : null);
+
+      const maxMs = state.timelineMs.length ? state.timelineMs[state.timelineMs.length - 1] : Date.now();
+      const minMs = maxMs - state.rangeHours * 60 * 60 * 1000;
+      const anchorMs = state.timelineMs.length
+        ? state.timelineMs[Math.min(state.timeIndex, state.timelineMs.length - 1)]
+        : maxMs;
+
+      stationChartInstances.forEach((inst) => inst.destroy());
+      stationChartInstances.clear();
+
+      const thresholdLinesPlugin = {
+        id: 'thresholdLines',
+        beforeDatasetsDraw(chart) {
+          const yScale = chart.scales.y;
+          const area = chart.chartArea;
+          if (!yScale || !area) return;
+
+          const thresholds = [
+            { kmh: 28, color: 'rgba(251, 191, 36, 0.65)' },
+            { kmh: 35, color: 'rgba(244, 63, 94, 0.65)' },
+            { kmh: 45, color: 'rgba(168, 85, 247, 0.7)' },
+          ];
+
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.lineWidth = 0.9;
+          ctx.setLineDash([4, 4]);
+
+          thresholds.forEach((t) => {
+            const val = t.kmh * cfg.factor;
+            if (val < yScale.min || val > yScale.max) return;
+            const yPx = yScale.getPixelForValue(val);
+            ctx.beginPath();
+            ctx.strokeStyle = t.color;
+            ctx.moveTo(area.left, yPx);
+            ctx.lineTo(area.right, yPx);
+            ctx.stroke();
+          });
+
+          ctx.restore();
+        },
+      };
+
+      viewStations.forEach((s) => {
+        const canvas = document.getElementById(`chart-${s.id}`);
+        if (!canvas) return;
+
+        const pts = s.points || [];
+        const avgData = pts.map((p) => ({ x: p.ms, y: toUnitOrNull(p.avg) }));
+        const gustData = pts.map((p) => ({ x: p.ms, y: toUnitOrNull(p.gust) }));
+        const dirData = pts.map((p) => ({
+          x: p.ms,
+          y: isFiniteNum(p.dir) ? ((p.dir % 360) + 360) % 360 : null,
+        }));
+        const activeIdx = s.activePointIndex;
+
+        const activeSliderGuidePlugin = {
+          id: `activeSliderGuide-${s.id}`,
+          afterDatasetsDraw(chart) {
+            const xScale = chart.scales.x;
+            const area = chart.chartArea;
+            if (!xScale || !area || !Number.isFinite(anchorMs)) return;
+            const xPx = xScale.getPixelForValue(anchorMs);
+            if (xPx < area.left || xPx > area.right) return;
+            const ctx = chart.ctx;
+            ctx.save();
+            ctx.beginPath();
+            ctx.setLineDash([2, 2]);
+            ctx.strokeStyle = 'rgba(248, 250, 252, 0.55)';
+            ctx.lineWidth = 1;
+            ctx.moveTo(xPx, area.top);
+            ctx.lineTo(xPx, area.bottom);
+            ctx.stroke();
+            ctx.restore();
+          },
+        };
+
+        const maxWind = Math.max(
+          120 * cfg.factor,
+          ...avgData.map((d) => d.y).filter(isFiniteNum),
+          ...gustData.map((d) => d.y).filter(isFiniteNum)
+        );
+
+        const setReadout = (idx) => {
+          const tEl = document.getElementById(`hoverTime-${s.id}`);
+          const aEl = document.getElementById(`hoverAvg-${s.id}`);
+          const gEl = document.getElementById(`hoverGust-${s.id}`);
+          const dEl = document.getElementById(`hoverDir-${s.id}`);
+          if (!tEl) return;
+
+          if (idx === null || idx < 0 || idx >= pts.length) {
+            tEl.textContent = '–';
+            aEl.textContent = '–';
+            gEl.textContent = '–';
+            dEl.textContent = '–';
+            return;
+          }
+          const pt = pts[idx];
+          tEl.textContent = formatTimeLabel(pt.ms);
+          aEl.textContent = isFiniteNum(pt.avg) ? formatWind(pt.avg) : '–';
+          gEl.textContent = isFiniteNum(pt.gust) ? formatWind(pt.gust) : '–';
+          dEl.textContent = isFiniteNum(pt.dir) ? degToCompass(pt.dir) : '–';
+        };
+        setReadout(activeIdx);
+
+        const chart = new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            datasets: [
+              {
+                label: 'Windböe',
+                yAxisID: 'y',
+                data: gustData,
+                borderColor: '#fb923c',
+                backgroundColor: '#fb923c',
+                borderWidth: 1.0,
+                spanGaps: false,
+                tension: 0.2,
+                pointRadius: 0,
+                pointHoverRadius: 3.5,
+              },
+              {
+                label: 'Wind-Geschwindigkeit',
+                yAxisID: 'y',
+                data: avgData,
+                borderColor: '#00f5d4',
+                backgroundColor: '#00f5d4',
+                borderWidth: 1.15,
+                spanGaps: false,
+                tension: 0.2,
+                pointRadius: 0,
+                pointHoverRadius: 3.5,
+              },
+              {
+                label: 'Wind-Richtung',
+                yAxisID: 'yDir',
+                data: dirData,
+                showLine: false,
+                borderColor: '#facc15',
+                backgroundColor: '#facc15',
+                pointRadius: 1.6,
+                pointHoverRadius: 3.5,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            interaction: { mode: 'nearest', axis: 'x', intersect: false },
+            onHover(_event, elements) {
+              if (elements && elements.length) {
+                setReadout(elements[0].index);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                enabled: true,
+                backgroundColor: 'rgba(9, 13, 22, 0.94)',
+                borderColor: 'rgba(148, 163, 184, 0.25)',
+                borderWidth: 1,
+                callbacks: {
+                  title(items) {
+                    if (!items || !items.length) return '';
+                    const pt = pts[items[0].dataIndex];
+                    return pt ? `Messzeit: ${formatTimeLabel(pt.ms)}` : '';
+                  },
+                  label(ctx) {
+                    const pt = pts[ctx.dataIndex];
+                    if (!pt) return '';
+                    if (ctx.dataset.yAxisID === 'yDir') {
+                      return isFiniteNum(pt.dir) ? `Richtung: ${degToCompass(pt.dir)}` : 'Richtung: –';
+                    }
+                    const rawVal = ctx.datasetIndex === 0 ? pt.gust : pt.avg;
+                    return `${ctx.dataset.label}: ${isFiniteNum(rawVal) ? formatWind(rawVal) : '–'}`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: {
+                type: 'linear',
+                min: minMs,
+                max: maxMs,
+                grid: { color: 'rgba(148,163,184,0.08)' },
+                ticks: {
+                  color: '#94a3b8',
+                  maxRotation: 0,
+                  autoSkip: false,
+                  stepSize: state.rangeHours === 24 ? 4 * 60 * 60 * 1000 : 8 * 60 * 60 * 1000,
+                  font: { size: 10, family: 'monospace' },
+                  callback(val) {
+                    return formatShortTime(val);
+                  },
+                },
+              },
+              y: {
+                position: 'left',
+                min: 0,
+                max: Math.ceil(maxWind / 10) * 10,
+                grid: { color: 'rgba(148,163,184,0.1)' },
+                ticks: {
+                  color: '#2dd4bf',
+                  maxTicksLimit: 5,
+                  font: { size: 10, family: 'monospace' },
+                },
+              },
+              yDir: {
+                position: 'right',
+                min: 0,
+                max: 360,
+                grid: { drawOnChartArea: false },
+                ticks: {
+                  color: '#facc15',
+                  stepSize: 90,
+                  font: { size: 10, family: 'monospace' },
+                  callback: (v) => degToCardinal4(v),
+                },
+              },
+            },
+          },
+          plugins: [thresholdLinesPlugin, activeSliderGuidePlugin],
+        });
+
+        canvas.addEventListener('mouseleave', () => setReadout(activeIdx));
+        stationChartInstances.set(s.id, chart);
+      });
+    }
+
+    function initEvents() {
+      const timeSlider = document.getElementById('timeSlider');
+      timeSlider.addEventListener('input', (e) => {
+        state.timeIndex = Number(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById('timeResetBtn').addEventListener('click', () => {
+        const lastIdx = Math.max(0, state.timelineMs.length - 1);
+        state.timeIndex = lastIdx;
+        timeSlider.value = String(lastIdx);
+        renderAll();
+      });
+
+      document.querySelectorAll('.range-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setRangeHours(Number(btn.dataset.range)));
+      });
+
+      document.querySelectorAll('.unit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.unit = btn.dataset.unit;
+          document.querySelectorAll('.unit-btn').forEach((b) => {
+            b.className = b.dataset.unit === state.unit
+              ? 'unit-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sky-500 text-slate-950 shadow'
+              : 'unit-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white';
+          });
+          renderAll();
+        });
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', refreshData);
+
+      document.getElementById('closeStationInfoBtn').addEventListener('click', closeStationInfoModal);
+      document.getElementById('stationInfoModal').addEventListener('click', (e) => {
+        if (e.target.id === 'stationInfoModal') closeStationInfoModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeStationInfoModal();
+      });
+
+      document.getElementById('configAccordionBtn').addEventListener('click', () => {
+        document.getElementById('configAccordionBody').classList.toggle('hidden');
+        document.getElementById('configChevron').classList.toggle('rotate-180');
+      });
+
+      const proxyInput = document.getElementById('proxyUrlInput');
+      proxyInput.value = state.proxyUrl;
+      document.getElementById('saveProxyBtn').addEventListener('click', () => {
+        state.proxyUrl = proxyInput.value.trim();
+        localStorage.setItem('alpineWindProxyUrl', state.proxyUrl);
+        document.getElementById('proxyFeedback').textContent = state.proxyUrl ? `Gespeichert: ${state.proxyUrl}` : 'Proxy entfernt.';
+        refreshData();
+      });
+
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('jsonFileInput');
+      dropZone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const { matched } = applyImportedJson(JSON.parse(reader.result), 'live', true);
+            document.getElementById('importFeedback').textContent = `Importiert: ${file.name} (${matched} Stationen).`;
+          } catch (err) {
+            document.getElementById('importFeedback').textContent = `Fehler: ${err.message}`;
+            showToast(err.message, 'error');
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initEvents();
+      refreshData();
+    });
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service Worker Registrierung fehlgeschlagen:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
