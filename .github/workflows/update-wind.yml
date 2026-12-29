@@ -47,9 +47,3 @@ jobs:
             git pull --rebase --autostash origin main
             git push
           fi
-```[cite: 5]
-
-### Hinweise zum Einbau
-* **Stündliche Steuerung:** Der `if:`-Check sorgt dafür, dass `fetch_austrocontrol.py` nur beim manuellen Start (`workflow_dispatch`) oder um `:00` läuft und nicht bei jedem 10-Minuten-Lauf.
-* **Secrets im Repo:** `AUSTROCONTROL_USER` und `AUSTROCONTROL_PASS` unter **Settings → Secrets and variables → Actions** hinterlegen.
-* **Commit-Logik:** `forecast.json` wird nur mit committet, falls das Skript die Datei erzeugt/aktualisiert hat (sonst bleibt der 10-Minuten-Flow unverändert)[cite: 5].
