@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="de" class="dark">
 <head>
+  <script>
+    (function() {
+      const saved = localStorage.getItem('alpineWindTheme');
+      const theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+      const root = document.documentElement;
+      if (theme === 'dark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#090d16" />
@@ -39,13 +51,35 @@
     };
   </script>
 
-  <style>
-    body {
-      background-color: #090d16;
-      color: #f1f5f9;
-      background-image:
+    <style>
+    :root {
+      --bg-color: #f8fafc;
+      --text-color: #0f172a;
+      --bg-gradient:
+        radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.06), transparent 36%);
+      --slider-track: linear-gradient(90deg, #cbd5e1 0%, #0284c7 100%);
+      --slider-thumb-bg: #ffffff;
+    }
+    html.dark {
+      --bg-color: #090d16;
+      --text-color: #f1f5f9;
+      --bg-gradient:
         radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 36%),
         radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.07), transparent 34%);
+      --slider-track: linear-gradient(90deg, #1e293b 0%, #0ea5e9 100%);
+      --slider-thumb-bg: #f8fafc;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      background-image: var(--bg-gradient);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     @keyframes pulse-dot {
@@ -61,22 +95,23 @@
       appearance: none;
       background: transparent;
       cursor: pointer;
+      touch-action: pan-x;
     }
     input[type="range"].time-slider::-webkit-slider-runnable-track {
       height: 8px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #1e293b 0%, #0ea5e9 100%);
+      background: var(--slider-track);
     }
     input[type="range"].time-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       border-radius: 999px;
-      background: #f8fafc;
+      background: var(--slider-thumb-bg);
       border: 3px solid #38bdf8;
-      margin-top: -6px;
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+      margin-top: -8px;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
       transition: transform 0.15s ease;
     }
     input[type="range"].time-slider::-webkit-slider-thumb:hover {
@@ -85,22 +120,27 @@
     input[type="range"].time-slider::-moz-range-track {
       height: 8px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #1e293b 0%, #0ea5e9 100%);
+      background: var(--slider-track);
     }
     input[type="range"].time-slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       border-radius: 999px;
-      background: #f8fafc;
+      background: var(--slider-thumb-bg);
       border: 3px solid #38bdf8;
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
     }
 
-    body {
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
+    @media (min-width: 640px) {
+      input[type="range"].time-slider::-webkit-slider-thumb {
+        width: 20px;
+        height: 20px;
+        margin-top: -6px;
+      }
+      input[type="range"].time-slider::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+      }
     }
   </style>
 </head>
@@ -108,7 +148,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
 
     <!-- Header -->
-    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-800/80 pb-5">
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-200 dark:border-slate-800/80 pb-5">
       <div class="space-y-1.5">
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-300 text-xs font-semibold tracking-wide uppercase">
@@ -117,102 +157,63 @@
             </svg>
             Wetter-Monitoring · Nordtirol / Wetterstein
           </div>
-          <span id="headerStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium">
+          <span id="headerStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium">
             <span class="w-1.5 h-1.5 rounded-full bg-slate-400 status-pulse"></span>
             Nur Echtzeit
           </span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Wind-Dashboard Seefelder Plateau
         </h1>
-        <p class="text-sm text-slate-400">
+        <p class="text-sm text-slate-600 dark:text-slate-400">
           Patscherkofel · Seefeld Ort · Rosshütte · Hohe Munde · Gehrenspitze · Zugspitze
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <div class="inline-flex rounded-xl bg-slate-900 border border-slate-800 p-1" role="group" aria-label="Windeinheit wählen">
-          <button type="button" data-unit="kmh" class="unit-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sky-500 text-slate-950 shadow">km/h</button>
-          <button type="button" data-unit="ms" class="unit-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white">m/s</button>
-          <button type="button" data-unit="kn" class="unit-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white">kn</button>
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto justify-between lg:justify-end">
+        <div class="inline-flex rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 shadow-xs" role="group" aria-label="Design wechseln">
+          <button type="button" id="themeLightBtn" data-theme="light" aria-label="Helles Design" title="Helles Design"
+            class="theme-btn w-9 h-8 rounded-lg flex items-center justify-center transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+          </button>
+          <button type="button" id="themeDarkBtn" data-theme="dark" aria-label="Dunkles Design" title="Dunkles Design"
+            class="theme-btn w-9 h-8 rounded-lg flex items-center justify-center transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
         </div>
 
-        <button type="button" id="refreshBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold shadow-lg shadow-sky-500/20 transition-all active:scale-95">
+        <div class="inline-flex rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 shadow-xs" role="group" aria-label="Windeinheit wählen">
+          <button type="button" data-unit="kmh" class="unit-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sky-500 text-slate-950 shadow">km/h</button>
+          <button type="button" data-unit="ms" class="unit-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">m/s</button>
+          <button type="button" data-unit="kn" class="unit-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">kn</button>
+        </div>
+
+        <button type="button" id="refreshBtn" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold shadow-lg shadow-sky-500/20 transition-all active:scale-95">
           <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          Aktualisieren
+          <span class="hidden sm:inline">Aktualisieren</span>
         </button>
       </div>
     </header>
 
-    <!-- Status-Banner -->
-    <div id="statusBanner" class="rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
-      <div class="flex items-start gap-2.5 text-slate-300">
-        <svg class="w-4 h-4 mt-0.5 shrink-0 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <span id="statusBannerText">Initialisiere Echtzeit-Abruf…</span>
-      </div>
-      <span id="lastUpdatedLabel" class="text-xs font-mono text-slate-400 whitespace-nowrap">Messzeit: —</span>
+<span id="lastUpdatedLabel" class="text-xs font-mono text-slate-400 whitespace-nowrap">Messzeit: —</span>
     </div>
 
-    <!-- KPI-Karten -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Kennzahlen">
-      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 flex flex-col justify-between shadow-lg">
-        <div class="flex items-center justify-between text-xs font-medium text-slate-400">
-          <span>Stärkste Böe</span>
-          <span class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400">⚡</span>
-        </div>
-        <div class="mt-3">
-          <div id="kpiMaxGustValue" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">—</div>
-          <div id="kpiMaxGustMeta" class="mt-1 text-xs text-slate-400">Keine Echtzeitdaten</div>
-        </div>
-      </div>
-
-      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 flex flex-col justify-between shadow-lg">
-        <div class="flex items-center justify-between text-xs font-medium text-slate-400">
-          <span>Höchster Mittelwind</span>
-          <span class="p-1.5 rounded-lg bg-sky-500/10 text-sky-400">≈</span>
-        </div>
-        <div class="mt-3">
-          <div id="kpiMaxAvgValue" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">—</div>
-          <div id="kpiMaxAvgMeta" class="mt-1 text-xs text-slate-400">Keine Echtzeitdaten</div>
-        </div>
-      </div>
-
-      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 flex flex-col justify-between shadow-lg">
-        <div class="flex items-center justify-between text-xs font-medium text-slate-400">
-          <span>Höhenspread (Gipfel − Tal)</span>
-          <span class="p-1.5 rounded-lg bg-orange-500/10 text-orange-400">↗</span>
-        </div>
-        <div class="mt-3">
-          <div id="kpiSpreadValue" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">—</div>
-          <div id="kpiSpreadMeta" class="mt-1 text-xs text-slate-400">Keine Echtzeitdaten</div>
-        </div>
-      </div>
-
-      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 flex flex-col justify-between shadow-lg">
-        <div class="flex items-center justify-between text-xs font-medium text-slate-400">
-          <span>Datenstatus</span>
-          <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">●</span>
-        </div>
-        <div class="mt-3">
-          <div id="kpiSourceStatus" class="text-lg sm:text-xl font-bold text-white tracking-tight">—</div>
-          <div id="kpiSourceMeta" class="mt-1 text-xs text-slate-400">Keine synthetischen Fallbacks</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Zeitschieber mit 24h / 48h Umschalter + einzeilige Legende darunter -->
-    <section class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 shadow-lg space-y-3" aria-label="Zeitschieber">
+<!-- Zeitschieber mit 24h / 48h Umschalter + einzeilige Legende darunter -->
+    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Zeitschieber">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h2 id="timeSliderHeading" class="text-sm font-bold text-white">Zeitschieber: Letzte 24 Stunden (exakte Messzeiten)</h2>
+          <h2 id="timeSliderHeading" class="text-sm font-bold text-slate-900 dark:text-white">Zeitschieber: Letzte 24 Stunden (exakte Messzeiten)</h2>
           <p class="text-xs text-slate-400">Wählt den exakten Referenzzeitpunkt über alle Stationen. Alle Diagramme teilen dieselbe Zeitachse.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-xl bg-slate-950 border border-slate-800 p-0.5" role="group" aria-label="Zeitraum wählen">
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-0.5" role="group" aria-label="Zeitraum wählen">
             <button type="button" data-range="24" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all bg-sky-500 text-slate-950 shadow">
               24 h
             </button>
@@ -220,7 +221,7 @@
               48 h
             </button>
           </div>
-          <span id="timeSliderBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold font-mono">
+          <span id="timeSliderBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold font-mono">
             Aktuell
           </span>
           <button type="button" id="timeResetBtn" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200 transition">
@@ -235,12 +236,12 @@
           <span id="timeLabelStart">—</span>
           <span id="timeLabelMid1">—</span>
           <span id="timeLabelMid2">—</span>
-          <span id="timeLabelEnd" class="text-sky-300 font-semibold">—</span>
+          <span id="timeLabelEnd" class="text-sky-600 dark:text-sky-300 font-semibold">—</span>
         </div>
       </div>
 
       <!-- Einzeilige Legende unter dem Zeitschieber -->
-      <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-300">
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-700 dark:text-slate-300">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Farbcodierung:</span>
         <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -265,7 +266,7 @@
     <section class="space-y-4" aria-label="Stationen mit Verlauf">
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1 px-1">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-white">Stationen im Überblick</h2>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Stationen im Überblick</h2>
           <p class="text-xs text-slate-400">Patscherkofel · Seefeld Ort · Rosshütte · Hohe Munde · Gehrenspitze · Zugspitze</p>
         </div>
         <span id="stationChartRangeNote" class="text-xs font-mono text-slate-400">Zeitfenster: 24 h</span>
@@ -275,9 +276,9 @@
     </section>
 
     <!-- Ergänzender Stationsvergleich -->
-    <section class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-5 shadow-lg">
+    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm dark:shadow-lg">
       <div class="mb-4">
-        <h2 class="text-base font-bold text-white">Stationsvergleich: Mittelwind vs. Windspitzen</h2>
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">Stationsvergleich: Mittelwind vs. Windspitzen</h2>
       </div>
       <div class="relative h-72 w-full">
         <canvas id="elevationBarChart"></canvas>
@@ -285,10 +286,10 @@
     </section>
 
     <!-- Proxy & JSON-Import -->
-    <section class="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg overflow-hidden">
-      <button type="button" id="configAccordionBtn" class="w-full px-4 sm:px-5 py-4 flex items-center justify-between text-left hover:bg-slate-800/40 transition">
+    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-lg overflow-hidden">
+      <button type="button" id="configAccordionBtn" class="w-full px-4 sm:px-5 py-4 flex items-center justify-between text-left hover:bg-slate-100 dark:hover:bg-slate-800/40 transition">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-white">Proxy-Konfiguration &amp; JSON-Import</h2>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Proxy-Konfiguration &amp; JSON-Import</h2>
           <p class="text-xs text-slate-400">Lokale <code class="text-sky-300">winddata.json</code> importieren oder Proxy-URL hinterlegen</p>
         </div>
         <svg id="configChevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -296,13 +297,13 @@
         </svg>
       </button>
 
-      <div id="configAccordionBody" class="hidden border-t border-slate-800 p-4 sm:p-5 space-y-5">
+      <div id="configAccordionBody" class="hidden border-t border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="space-y-3 rounded-xl bg-slate-950/60 border border-slate-800 p-4">
-            <h3 class="text-sm font-semibold text-white">1. Konfigurierbare Proxy-URL (Optional)</h3>
+          <div class="space-y-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">1. Konfigurierbare Proxy-URL (Optional)</h3>
             <div class="flex flex-col sm:flex-row gap-2">
               <input id="proxyUrlInput" type="url" placeholder="http://localhost:8000/winddata.json"
-                class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500" />
+                class="flex-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500" />
               <button type="button" id="saveProxyBtn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition whitespace-nowrap">
                 Speichern &amp; Laden
               </button>
@@ -310,11 +311,11 @@
             <div id="proxyFeedback" class="text-xs text-slate-400"></div>
           </div>
 
-          <div class="space-y-3 rounded-xl bg-slate-950/60 border border-slate-800 p-4">
-            <h3 class="text-sm font-semibold text-white">2. JSON-Datei importieren (<code class="text-sky-300">winddata.json</code>)</h3>
-            <div id="dropZone" class="rounded-xl border-2 border-dashed border-slate-700 hover:border-sky-500/70 bg-slate-900/50 p-5 text-center transition cursor-pointer">
+          <div class="space-y-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">2. JSON-Datei importieren (<code class="text-sky-300">winddata.json</code>)</h3>
+            <div id="dropZone" class="rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-sky-500/70 bg-white dark:bg-slate-900/50 p-5 text-center transition cursor-pointer">
               <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
-              <p class="text-xs text-slate-300 font-medium">
+              <p class="text-xs text-slate-700 dark:text-slate-300 font-medium">
                 Datei hier ablegen oder <span class="text-sky-400 underline">auswählen</span>
               </p>
             </div>
@@ -327,10 +328,10 @@
 
   <!-- Info-Popover-Modal ("i" Button) -->
   <div id="stationInfoModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="stationInfoTitle">
-    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
         <div>
-          <h3 id="stationInfoTitle" class="text-base font-bold text-white">Stationsdetails</h3>
+          <h3 id="stationInfoTitle" class="text-base font-bold text-slate-900 dark:text-white">Stationsdetails</h3>
           <p id="stationInfoSubtitle" class="text-xs text-slate-400">—</p>
         </div>
         <button type="button" id="closeStationInfoBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm font-bold" aria-label="Schließen">
@@ -379,6 +380,7 @@
     };
 
     let state = {
+      theme: (localStorage.getItem('alpineWindTheme') === 'light' ? 'light' : 'dark'),
       unit: 'kmh',
       rangeHours: 24,
       proxyUrl: localStorage.getItem('alpineWindProxyUrl') || '',
@@ -788,10 +790,10 @@
         warn:    ['border-amber-500/25 bg-amber-500/10 text-amber-200', 'bg-amber-400'],
       };
       const [cls, dot] = map[tone] || ['border-slate-800 bg-slate-900/80 text-slate-300', 'bg-slate-400'];
-      banner.className = `rounded-2xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm ${cls}`;
-      bannerText.textContent = text;
-      badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium ${cls}`;
-      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot} status-pulse"></span>${badgeLabel}`;
+      if (banner) banner.className = `rounded-2xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm ${cls}`;
+      if (bannerText) bannerText.textContent = text;
+      if (badge) badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium ${cls}`;
+      if (badge) badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot} status-pulse"></span>${badgeLabel}`;
     }
 
     function setRangeHours(hours) {
@@ -885,6 +887,7 @@
     }
 
     function renderKPIs(viewStations) {
+      if (!document.getElementById('kpiMaxGustValue')) return;
       const withGust = viewStations.filter((s) => isFiniteNum(s.gustKmh)).sort((a, b) => b.gustKmh - a.gustKmh);
       const withAvg  = viewStations.filter((s) => isFiniteNum(s.avgKmh)).sort((a, b) => b.avgKmh - a.avgKmh);
       const valley = viewStations.find((s) => s.id === 'seefeld_ort');
@@ -934,14 +937,14 @@
         const statusTitle = s.status === 'live' ? 'Live' : 'Keine Daten';
 
         return `
-          <article class="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg overflow-hidden">
+          <article class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-lg overflow-hidden">
             <div class="grid grid-cols-1 lg:grid-cols-12">
               <!-- Linkes 1/3 (4 von 12 Spalten) -->
-              <div class="lg:col-span-4 p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col justify-center gap-3 bg-slate-950/35">
+              <div class="lg:col-span-4 p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 flex flex-col justify-center gap-3 bg-slate-50/80 dark:bg-slate-950/35">
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <div class="flex items-center gap-2">
-                      <h3 class="text-base sm:text-lg font-bold text-white">${s.name}</h3>
+                      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${s.name}</h3>
                       <span class="w-2 h-2 rounded-full ${statusDot}" title="${statusTitle}"></span>
                     </div>
                     <p class="text-xs text-slate-400 font-mono">${formatElevation(s.elevation)} · ${s.region}</p>
@@ -953,22 +956,22 @@
                   </button>
                 </div>
 
-                <div class="text-xs text-slate-400 flex items-center justify-between gap-2 bg-slate-900/80 border border-slate-800/80 rounded-xl px-3 py-1.5">
+                <div class="text-xs text-slate-600 dark:text-slate-400 flex items-center justify-between gap-2 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 rounded-xl px-3 py-1.5">
                   <span>Messzeitpunkt</span>
-                  <span class="font-mono text-slate-200">${s.displayTime}</span>
+                  <span class="font-mono text-slate-800 dark:text-slate-200">${s.displayTime}</span>
                 </div>
 
                 <!-- Letzter Messwert: Wind, Böen, Richtung mit Pfeil -->
                 <div class="grid grid-cols-3 gap-2">
-                  <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+                  <div class="rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2.5">
                     <div class="text-[10px] uppercase tracking-wider text-slate-400">Wind</div>
                     <div class="mt-0.5 text-sm font-extrabold ${avgMeta.text}">${formatWind(s.avgKmh)}</div>
                   </div>
-                  <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+                  <div class="rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2.5">
                     <div class="text-[10px] uppercase tracking-wider text-slate-400">Böen</div>
                     <div class="mt-0.5 text-sm font-extrabold ${gustMeta.text}">${formatWind(s.gustKmh)}</div>
                   </div>
-                  <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+                  <div class="rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2.5">
                     <div class="text-[10px] uppercase tracking-wider text-slate-400">Richtung</div>
                     <div class="mt-0.5 text-xs sm:text-sm font-bold font-mono text-yellow-300 flex items-center gap-1.5">
                       ${renderWindArrow(s.dirDeg)}
@@ -979,11 +982,11 @@
 
                 <!-- 2h Durchschnittswerte -->
                 <div class="grid grid-cols-2 gap-2.5">
-                  <div class="rounded-xl bg-slate-900 border border-slate-800 p-3">
+                  <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
                     <div class="text-[10px] uppercase tracking-wider text-slate-400">2h Ø Wind</div>
                     <div class="mt-1 text-lg font-extrabold ${avg2hMeta.text}">${formatWind(s.avg2hKmh)}</div>
                   </div>
-                  <div class="rounded-xl bg-slate-900 border border-slate-800 p-3">
+                  <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
                     <div class="text-[10px] uppercase tracking-wider text-slate-400">2h Ø Böen</div>
                     <div class="mt-1 text-lg font-extrabold ${gust2hMeta.text}">${formatWind(s.gust2hKmh)}</div>
                   </div>
@@ -991,29 +994,29 @@
               </div>
 
               <!-- Rechtes 2/3 (8 von 12 Spalten): Diagramm -->
-              <div class="lg:col-span-8 p-3 sm:p-4 bg-[#070b12] flex flex-col justify-between gap-2">
+              <div class="lg:col-span-8 p-3 sm:p-4 bg-slate-50 dark:bg-[#070b12] flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between text-[11px] px-1">
-                  <span class="text-emerald-300 font-medium">Wind-Geschwindigkeit (${unitLabel})</span>
-                  <span class="text-yellow-400 font-medium">Wind-Richtung</span>
+                  <span class="text-emerald-700 dark:text-emerald-300 font-medium">Wind-Geschwindigkeit (${unitLabel})</span>
+                  <span class="text-amber-600 dark:text-yellow-400 font-medium">Wind-Richtung</span>
                 </div>
 
                 <div class="relative h-44 sm:h-48 w-full">
                   <canvas id="chart-${s.id}"></canvas>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] text-slate-300 pt-1 border-t border-slate-800/70">
+                <div class="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-1 text-[11px] text-slate-700 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-slate-800/70">
                   <span class="font-mono text-slate-400">Messzeit: <strong id="hoverTime-${s.id}" class="text-slate-200">–</strong></span>
                   <span class="inline-flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-xs bg-[#00f5d4]"></span>
-                    Wind-Geschwindigkeit: <strong id="hoverAvg-${s.id}" class="font-mono text-white">–</strong>
+                    Wind-Geschwindigkeit: <strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
                   </span>
                   <span class="inline-flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-xs bg-[#fb923c]"></span>
-                    Windböe: <strong id="hoverGust-${s.id}" class="font-mono text-white">–</strong>
+                    Windböe: <strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
                   </span>
                   <span class="inline-flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-xs bg-[#facc15]"></span>
-                    Wind-Richtung: <strong id="hoverDir-${s.id}" class="font-mono text-white">–</strong>
+                    Wind-Richtung: <strong id="hoverDir-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
                   </span>
                 </div>
               </div>
@@ -1108,12 +1111,13 @@
           plugins: {
             legend: {
               labels: {
-                color: '#ffffff',
+                color: state.theme === 'dark' ? '#ffffff' : '#0f172a',
                 font: { size: 11, weight: '600' },
                 generateLabels(chart) {
+                  const fc = state.theme === 'dark' ? '#ffffff' : '#0f172a';
                   return [
-                    { text: `Mittelwind (${cfg.label})`, fillStyle: 'rgba(52, 211, 153, 0.95)', strokeStyle: 'transparent', lineWidth: 0, fontColor: '#ffffff', hidden: !chart.isDatasetVisible(0), datasetIndex: 0 },
-                    { text: `Windspitze / Böe (${cfg.label})`, fillStyle: 'rgba(251, 191, 36, 0.58)', strokeStyle: 'rgba(244, 63, 94, 0.9)', lineWidth: 1.2, fontColor: '#ffffff', hidden: !chart.isDatasetVisible(1), datasetIndex: 1 },
+                    { text: `Mittelwind (${cfg.label})`, fillStyle: 'rgba(52, 211, 153, 0.95)', strokeStyle: 'transparent', lineWidth: 0, fontColor: fc, hidden: !chart.isDatasetVisible(0), datasetIndex: 0 },
+                    { text: `Windspitze / Böe (${cfg.label})`, fillStyle: 'rgba(251, 191, 36, 0.58)', strokeStyle: 'rgba(244, 63, 94, 0.9)', lineWidth: 1.2, fontColor: fc, hidden: !chart.isDatasetVisible(1), datasetIndex: 1 },
                   ];
                 },
               },
@@ -1127,7 +1131,7 @@
           },
           scales: {
             x: { beginAtZero: true, grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#94a3b8' } },
-            y: { grid: { display: false }, ticks: { color: '#e2e8f0' } },
+            y: { grid: { display: false }, ticks: { color: state.theme === 'dark' ? '#e2e8f0' : '#1e293b' } },
           },
         },
       });
@@ -1339,7 +1343,7 @@
                 max: Math.ceil(maxWind / 10) * 10,
                 grid: { color: 'rgba(148,163,184,0.1)' },
                 ticks: {
-                  color: '#2dd4bf',
+                  color: state.theme === 'dark' ? '#2dd4bf' : '#0f766e',
                   maxTicksLimit: 5,
                   font: { size: 10, family: 'monospace' },
                 },
@@ -1350,7 +1354,7 @@
                 max: 360,
                 grid: { drawOnChartArea: false },
                 ticks: {
-                  color: '#facc15',
+                  color: state.theme === 'dark' ? '#facc15' : '#b45309',
                   stepSize: 90,
                   font: { size: 10, family: 'monospace' },
                   callback: (v) => degToCardinal4(v),
@@ -1363,6 +1367,26 @@
 
         canvas.addEventListener('mouseleave', () => setReadout(activeIdx));
         stationChartInstances.set(s.id, chart);
+      });
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'light' ? 'light' : 'dark';
+      localStorage.setItem('alpineWindTheme', state.theme);
+      const root = document.documentElement;
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#090d16' : '#f8fafc');
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        const active = btn.dataset.theme === state.theme;
+        btn.className = active
+          ? 'theme-btn w-9 h-8 rounded-lg flex items-center justify-center transition-all bg-sky-500 text-slate-950 shadow'
+          : 'theme-btn w-9 h-8 rounded-lg flex items-center justify-center transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white';
       });
     }
 
@@ -1383,6 +1407,14 @@
       document.querySelectorAll('.range-btn').forEach((btn) => {
         btn.addEventListener('click', () => setRangeHours(Number(btn.dataset.range)));
       });
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.theme);
+          renderAll();
+        });
+      });
+      applyTheme(state.theme);
 
       document.querySelectorAll('.unit-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
