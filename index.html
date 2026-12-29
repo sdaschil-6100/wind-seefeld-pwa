@@ -145,10 +145,10 @@
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen selection:bg-sky-500/30 selection:text-sky-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 space-y-5">
 
     <!-- Header -->
-    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-200 dark:border-slate-800/80 pb-5">
+    <header class="sticky top-0 z-40 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 pt-3 pb-3.5 bg-slate-50/95 dark:bg-[#090d16]/95 backdrop-blur-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-200 dark:border-slate-800/80">
       <div class="space-y-1.5">
 <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Wind Seefelder Plateau
@@ -190,8 +190,7 @@
     <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Zeitschieber">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h2 id="timeSliderHeading" class="text-sm font-bold text-slate-900 dark:text-white">Zeitschieber: Letzte 6 Stunden (exakte Messzeiten)</h2>
-          <p class="text-xs text-slate-400">Wählt den exakten Referenzzeitpunkt über alle Stationen. Alle Diagramme teilen dieselbe Zeitachse.</p>
+          <h2 id="timeSliderHeading" class="text-sm font-bold text-slate-900 dark:text-white">Zeitschieber alle Stationen</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-0.5" role="group" aria-label="Zeitraum wählen">
@@ -228,22 +227,23 @@
       </div>
 
       <!-- Einzeilige Legende unter dem Zeitschieber -->
-      <div class="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-700 dark:text-slate-300">
-        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          <span class="font-mono text-slate-600 dark:text-slate-400">&lt; 28 km/h</span>
+      <div id="colorLegend" class="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center gap-x-3 sm:gap-x-4 text-xs font-mono text-slate-600 dark:text-slate-400 overflow-x-auto whitespace-nowrap">
+        <span id="legendUnit" class="font-semibold text-slate-800 dark:text-slate-200">[km/h]</span>
+        <span class="inline-flex items-center gap-1 whitespace-nowrap">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="legVal1">&lt;28</span>
         </span>
-        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          <span class="font-mono text-slate-600 dark:text-slate-400">28–35 km/h</span>
+        <span class="inline-flex items-center gap-1 whitespace-nowrap">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+          <span id="legVal2">28–35</span>
         </span>
-        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-          <span class="font-mono text-slate-600 dark:text-slate-400">&gt; 35–45 km/h</span>
+        <span class="inline-flex items-center gap-1 whitespace-nowrap">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+          <span id="legVal3">35–45</span>
         </span>
-        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
-          <span class="font-mono text-slate-600 dark:text-slate-400">&gt; 45 km/h</span>
+        <span class="inline-flex items-center gap-1 whitespace-nowrap">
+          <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>
+          <span id="legVal4">&gt;45</span>
         </span>
       </div>
     </section>
@@ -252,54 +252,31 @@
     <section class="space-y-4" aria-label="Stationen mit Verlauf">
 <div id="stationRowsContainer" class="space-y-4"></div>
     </section>
-
-    <!-- Ergänzender Stationsvergleich -->
-    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm dark:shadow-lg">
-      <div class="mb-4">
-        <h2 class="text-base font-bold text-slate-900 dark:text-white">Stationsvergleich: Mittelwind vs. Windspitzen</h2>
-      </div>
-      <div class="relative h-72 w-full">
-        <canvas id="elevationBarChart"></canvas>
-      </div>
-    </section>
-
-    <!-- Proxy & JSON-Import -->
-    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-lg overflow-hidden">
-      <button type="button" id="configAccordionBtn" class="w-full px-4 sm:px-5 py-4 flex items-center justify-between text-left hover:bg-slate-100 dark:hover:bg-slate-800/40 transition">
-        <div>
-          <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Proxy-Konfiguration &amp; JSON-Import</h2>
-          <p class="text-xs text-slate-400">Lokale <code class="text-sky-300">winddata.json</code> importieren oder Proxy-URL hinterlegen</p>
-        </div>
-        <svg id="configChevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-
-      <div id="configAccordionBody" class="hidden border-t border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-5">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="space-y-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
-            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">1. Konfigurierbare Proxy-URL (Optional)</h3>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="proxyUrlInput" type="url" placeholder="http://localhost:8000/winddata.json"
-                class="flex-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500" />
-              <button type="button" id="saveProxyBtn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition whitespace-nowrap">
-                Speichern &amp; Laden
-              </button>
-            </div>
-            <div id="proxyFeedback" class="text-xs text-slate-400"></div>
-          </div>
-
-          <div class="space-y-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
-            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">2. JSON-Datei importieren (<code class="text-sky-300">winddata.json</code>)</h3>
-            <div id="dropZone" class="rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-sky-500/70 bg-white dark:bg-slate-900/50 p-5 text-center transition cursor-pointer">
-              <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
-              <p class="text-xs text-slate-700 dark:text-slate-300 font-medium">
-                Datei hier ablegen oder <span class="text-sky-400 underline">auswählen</span>
-              </p>
-            </div>
-            <div id="importFeedback" class="text-xs text-slate-400"></div>
-          </div>
-        </div>
+    <!-- Webcams -->
+    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Webcams">
+      <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Webcams</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <a href="https://seefeld.panomax.com/joch" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-sky-500/10 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition">
+          <span>Seefelder Joch</span>
+          <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+        <a href="https://seefeld.panomax.com/arena365" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-sky-500/10 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition">
+          <span>Arena 365</span>
+          <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+        <a href="https://seefeld.panomax.com/toni-seelos-schanze" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-sky-500/10 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition">
+          <span>Toni-Seelos-Schanze</span>
+          <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
       </div>
     </section>
   </div>
@@ -785,8 +762,7 @@
           : 'range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-300 hover:text-white';
       });
 
-      document.getElementById('timeSliderHeading').textContent =
-        `Zeitschieber: Letzte ${state.rangeHours} Stunden (exakte Messzeiten)`;
+      // Heading bleibt fix: "Zeitschieber alle Stationen" 
       const rangeNote = document.getElementById('stationChartRangeNote'); if (rangeNote) rangeNote.textContent = `Zeitfenster: ${state.rangeHours} h`;
       renderAll();
     }
@@ -829,6 +805,7 @@
       latestViewStationsById = new Map(viewStations.map((s) => [s.id, s]));
 
       renderTimeSliderMeta();
+      renderLegend();
       renderKPIs(viewStations);
       renderStationRows(viewStations);
       renderBarChart(viewStations);
@@ -943,11 +920,11 @@
                 <div class="grid grid-cols-5 gap-1.5">
                   <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 min-w-0">
                     <div class="text-[9px] uppercase tracking-wider text-slate-400 truncate">Wind</div>
-                    <div class="mt-0.5 text-xs font-extrabold ${avgMeta.text} truncate">${formatWind(s.avgKmh)}</div>
+                    <div class="mt-0.5 text-xs font-extrabold ${avgMeta.text} truncate">${formatWind(s.avgKmh, false)}</div>
                   </div>
                   <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 min-w-0">
                     <div class="text-[9px] uppercase tracking-wider text-slate-400 truncate">Böen</div>
-                    <div class="mt-0.5 text-xs font-extrabold ${gustMeta.text} truncate">${formatWind(s.gustKmh)}</div>
+                    <div class="mt-0.5 text-xs font-extrabold ${gustMeta.text} truncate">${formatWind(s.gustKmh, false)}</div>
                   </div>
                   <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 min-w-0">
                     <div class="text-[9px] uppercase tracking-wider text-slate-400 truncate">Richt.</div>
@@ -958,11 +935,11 @@
                   </div>
                   <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 min-w-0">
                     <div class="text-[9px] uppercase tracking-wider text-slate-400 truncate">2h Ø</div>
-                    <div class="mt-0.5 text-xs font-extrabold ${avg2hMeta.text} truncate">${formatWind(s.avg2hKmh)}</div>
+                    <div class="mt-0.5 text-xs font-extrabold ${avg2hMeta.text} truncate">${formatWind(s.avg2hKmh, false)}</div>
                   </div>
                   <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 min-w-0">
                     <div class="text-[9px] uppercase tracking-wider text-slate-400 truncate">2h Ø Bö</div>
-                    <div class="mt-0.5 text-xs font-extrabold ${gust2hMeta.text} truncate">${formatWind(s.gust2hKmh)}</div>
+                    <div class="mt-0.5 text-xs font-extrabold ${gust2hMeta.text} truncate">${formatWind(s.gust2hKmh, false)}</div>
                   </div>
                 </div>
               </div>
@@ -1039,13 +1016,27 @@
       return grad;
     }
 
+    function renderLegend() {
+      const cfg = UNIT_CONFIG[state.unit];
+      const uEl = document.getElementById('legendUnit');
+      if (!uEl) return;
+      const fmt = (kmh) => (kmh * cfg.factor).toFixed(cfg.decimals).replace('.', ',');
+      uEl.textContent = `[${cfg.label}]`;
+      document.getElementById('legVal1').textContent = `<${fmt(28)}`;
+      document.getElementById('legVal2').textContent = `${fmt(28)}–${fmt(35)}`;
+      document.getElementById('legVal3').textContent = `${fmt(35)}–${fmt(45)}`;
+      document.getElementById('legVal4').textContent = `>${fmt(45)}`;
+    }
+
     function renderBarChart(viewStations) {
+      const barCanvas = document.getElementById('elevationBarChart');
+      if (!barCanvas) return;
       const cfg = UNIT_CONFIG[state.unit];
       const toUnitOrNull = (v) => (isFiniteNum(v) ? Number((v * cfg.factor).toFixed(cfg.decimals)) : null);
       const avgValues = viewStations.map((s) => toUnitOrNull(s.avgKmh));
       const gustValues = viewStations.map((s) => toUnitOrNull(s.gustKmh));
 
-      const barCtx = document.getElementById('elevationBarChart').getContext('2d');
+      const barCtx = barCanvas.getContext('2d');
       if (elevationChartInstance) elevationChartInstance.destroy();
 
       elevationChartInstance = new Chart(barCtx, {
@@ -1412,38 +1403,7 @@
         if (e.key === 'Escape') closeStationInfoModal();
       });
 
-      document.getElementById('configAccordionBtn').addEventListener('click', () => {
-        document.getElementById('configAccordionBody').classList.toggle('hidden');
-        document.getElementById('configChevron').classList.toggle('rotate-180');
-      });
-
-      const proxyInput = document.getElementById('proxyUrlInput');
-      proxyInput.value = state.proxyUrl;
-      document.getElementById('saveProxyBtn').addEventListener('click', () => {
-        state.proxyUrl = proxyInput.value.trim();
-        localStorage.setItem('alpineWindProxyUrl', state.proxyUrl);
-        document.getElementById('proxyFeedback').textContent = state.proxyUrl ? `Gespeichert: ${state.proxyUrl}` : 'Proxy entfernt.';
-        refreshData();
-      });
-
-      const dropZone = document.getElementById('dropZone');
-      const fileInput = document.getElementById('jsonFileInput');
-      dropZone.addEventListener('click', () => fileInput.click());
-      fileInput.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const { matched } = applyImportedJson(JSON.parse(reader.result), 'live', true);
-            document.getElementById('importFeedback').textContent = `Importiert: ${file.name} (${matched} Stationen).`;
-          } catch (err) {
-            document.getElementById('importFeedback').textContent = `Fehler: ${err.message}`;
-            showToast(err.message, 'error');
-          }
-        };
-        reader.readAsText(file);
-      });
+      // Proxy-Konfiguration & JSON-Import entfernt
     }
 
     window.addEventListener('DOMContentLoaded', () => {
