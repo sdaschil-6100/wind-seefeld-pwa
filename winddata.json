@@ -4,17 +4,15 @@
     {
       "id": "zugspitze",
       "name": "Zugspitze",
-      "avgKmh": 48,
-      "gustKmh": 64,
+      "avgKmh": 46,
+      "gustKmh": 60,
       "dirDeg": 250,
-      "time": "2026-12-30T07:50:00+00:00",
+      "time": "2026-12-30T08:20:00+00:00",
       "source": "DWD Open Data",
       "interval": "10 min",
       "status": "live",
       "history": {
         "labels": [
-          "Mo 08:45",
-          "Mo 09:00",
           "Mo 09:15",
           "Mo 09:30",
           "Mo 09:45",
@@ -205,11 +203,11 @@
           "Mi 08:00",
           "Mi 08:15",
           "Mi 08:30",
-          "Mi 08:45"
+          "Mi 08:45",
+          "Mi 09:00",
+          "Mi 09:15"
         ],
         "avgSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -400,11 +398,11 @@
           48,
           50,
           48,
-          49
+          49,
+          49,
+          48
         ],
         "gustSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -595,11 +593,11 @@
           69,
           65,
           69,
+          63,
+          63,
           63
         ],
         "dirSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -790,11 +788,11 @@
           250,
           250,
           250,
+          250,
+          250,
           250
         ],
         "timesSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -985,7 +983,9 @@
           "2026-12-30T07:00:00+00:00",
           "2026-12-30T07:10:00+00:00",
           "2026-12-30T07:30:00+00:00",
-          "2026-12-30T07:40:00+00:00"
+          "2026-12-30T07:40:00+00:00",
+          "2026-12-30T08:00:00+00:00",
+          "2026-12-30T08:10:00+00:00"
         ]
       }
     },
@@ -994,8 +994,8 @@
       "name": "Hohe Munde",
       "avgKmh": 13,
       "gustKmh": 37,
-      "dirDeg": 189,
-      "time": "2026-12-30T08:30:00+00:00",
+      "dirDeg": 187,
+      "time": "2026-12-30T08:40:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
@@ -1388,7 +1388,7 @@
           12,
           13,
           14,
-          13
+          14
         ],
         "gustSeries": [
           71,
@@ -1583,7 +1583,7 @@
           24,
           23,
           31,
-          37
+          26
         ],
         "dirSeries": [
           254,
@@ -1778,7 +1778,7 @@
           176,
           177,
           176,
-          189
+          175
         ],
         "timesSeries": [
           "2026-12-28T08:30:00+00:00",
@@ -1980,10 +1980,10 @@
     {
       "id": "gehrenspitze",
       "name": "Gehrenspitze",
-      "avgKmh": 22,
+      "avgKmh": 21,
       "gustKmh": 34,
       "dirDeg": 211,
-      "time": "2026-12-30T08:30:00+00:00",
+      "time": "2026-12-30T08:40:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
@@ -2376,7 +2376,7 @@
           24,
           23,
           23,
-          22
+          19
         ],
         "gustSeries": [
           52,
@@ -2571,7 +2571,7 @@
           34,
           30,
           28,
-          34
+          32
         ],
         "dirSeries": [
           251,
@@ -2766,7 +2766,7 @@
           213,
           216,
           212,
-          211
+          209
         ],
         "timesSeries": [
           "2026-12-28T08:30:00+00:00",
@@ -3956,10 +3956,10 @@
     {
       "id": "rosshuette",
       "name": "Rosshütte",
-      "avgKmh": 14,
+      "avgKmh": 15,
       "gustKmh": 28,
-      "dirDeg": 206,
-      "time": "2026-12-30T08:30:00+00:00",
+      "dirDeg": 207,
+      "time": "2026-12-30T08:40:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
@@ -4352,7 +4352,7 @@
           14,
           15,
           15,
-          14
+          15
         ],
         "gustSeries": [
           34,
@@ -4547,7 +4547,7 @@
           23,
           22,
           22,
-          28
+          24
         ],
         "dirSeries": [
           206,
@@ -4742,7 +4742,7 @@
           204,
           205,
           206,
-          206
+          204
         ],
         "timesSeries": [
           "2026-12-28T08:30:00+00:00",
