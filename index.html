@@ -157,7 +157,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 space-y-5">
 
     <!-- Header -->
-    <header class="sticky top-0 z-40 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 pt-3 pb-3.5 bg-slate-50/95 dark:bg-[#090d16]/95 backdrop-blur-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-200 dark:border-slate-800/80">
+    <header class="sticky top-0 z-40 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 pt-3 pb-3.5 bg-slate-50/95 dark:bg-[#090d16]/95 backdrop-blur-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-300 dark:border-slate-600">
       <div class="space-y-1.5">
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Wind Seefelder Plateau
@@ -165,7 +165,7 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto justify-between lg:justify-end">
-        <div class="inline-flex rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 shadow-xs" role="group" aria-label="Design wechseln">
+        <div class="inline-flex rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 p-1 shadow-xs" role="group" aria-label="Design wechseln">
           <button type="button" id="themeLightBtn" data-theme="light" aria-label="Helles Design" title="Helles Design"
             class="theme-btn w-9 h-8 rounded-lg flex items-center justify-center transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -181,12 +181,12 @@
           </button>
         </div>
 
-        <div class="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1.5 shadow-xs">
+        <div class="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 px-2.5 py-1.5 shadow-xs">
           <span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 shadow">km/h</span>
-          <span id="timeSliderBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold font-mono">
+          <span id="timeSliderBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 text-xs font-semibold font-mono">
             Aktuell
           </span>
-          <button type="button" id="timeResetBtn" class="hidden px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200 transition">
+          <button type="button" id="timeResetBtn" class="hidden px-2 py-0.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-[11px] font-semibold text-slate-900 dark:text-slate-200 transition">
             Zurück
           </button>
         </div>
@@ -201,13 +201,13 @@
     </header>
 
     <!-- Zeitschieber mit 6/12/24/48h Umschalter + einzeilige Legende darunter -->
-    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Zeitschieber">
+    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Zeitschieber">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <h2 id="timeSliderHeading" class="text-sm font-bold text-slate-900 dark:text-white">Zeitschieber alle Stationen</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-0.5" role="group" aria-label="Zeitraum wählen">
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-600 p-0.5" role="group" aria-label="Zeitraum wählen">
             <button type="button" data-range="6" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all bg-sky-500 text-slate-950 shadow">
               6 h
             </button>
@@ -226,7 +226,7 @@
 
       <div class="pt-1 space-y-2">
         <input id="timeSlider" type="range" min="0" max="100" value="100" step="1" class="time-slider w-full" aria-label="Zeitpunkt im gewählten Zeitraum auswählen" />
-        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
           <span id="timeLabelStart">—</span>
           <span id="timeLabelMid1">—</span>
           <span id="timeLabelMid2">—</span>
@@ -235,7 +235,7 @@
       </div>
 
       <!-- Einzeilige Legende unter dem Zeitschieber -->
-      <div id="colorLegend" class="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center gap-x-3 sm:gap-x-4 text-xs font-mono text-slate-600 dark:text-slate-400 overflow-x-auto whitespace-nowrap">
+      <div id="colorLegend" class="pt-3 border-t border-slate-300 dark:border-slate-600 flex items-center gap-x-3 sm:gap-x-4 text-xs font-mono text-slate-600 dark:text-slate-400 overflow-x-auto whitespace-nowrap">
         <span id="legendUnit" class="font-semibold text-slate-800 dark:text-slate-200">[km/h]</span>
         <span class="inline-flex items-center gap-1 whitespace-nowrap">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
@@ -256,13 +256,13 @@
       </div>
     </section>
 
-    <!-- Stationen untereinander: 1/3 Info & 2/3 Diagramm -->
+    <!-- Stationen untereinander (standardmäßig alle zugeklappt) -->
     <section class="space-y-4" aria-label="Stationen mit Verlauf">
       <div id="stationRowsContainer" class="space-y-4"></div>
     </section>
 
     <!-- Webcams -->
-    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Webcams">
+    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Webcams">
       <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
         <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -271,153 +271,94 @@
       </h2>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         <a href="https://seefeld.panomax.com/joch" data-webcam-win="webcam_joch"
-          class="webcam-popup-link flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+          class="webcam-popup-link flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition">
           <span class="inline-flex items-center gap-2">
-            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
             <span>Seefelder Joch</span>
           </span>
-          <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
         <a href="https://seefeld.panomax.com/arena365" data-webcam-win="webcam_arena365"
-          class="webcam-popup-link flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+          class="webcam-popup-link flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition">
           <span class="inline-flex items-center gap-2">
-            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
             <span>Arena 365</span>
           </span>
-          <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
         <a href="https://seefeld.panomax.com/toni-seelos-schanze" data-webcam-win="webcam_schanze"
-          class="webcam-popup-link flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-sky-400/60 text-xs sm:text-sm font-semibold text-white transition">
+          class="webcam-popup-link flex items-center justify-between gap-2 px-3.5 py-3.5 min-h-[54px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition">
           <span class="inline-flex items-center gap-2">
-            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
             <span>Toni-Seelos-Schanze</span>
           </span>
-          <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
       </div>
     </section>
 
-    <!-- Prognose -->
-    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-4" aria-label="Prognose">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
-          </svg>
-          <span>Prognose</span>
-        </h2>
-        <a href="https://www.windy.com/47.329/11.187?47.290,11.186,11,p:cities" target="_blank" rel="noopener noreferrer"
-          class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1">
-          <span>Windy Vollansicht</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+    <!-- Prognose (nur reine Links, ohne grafische Darstellungen) -->
+    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Prognose">
+      <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+        <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+        </svg>
+        <span>Prognose</span>
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <a href="https://www.windy.com/47.329/11.187?radar,47.272,11.187,11,p:cities,m:eX1agtO" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-2 px-3.5 py-3 min-h-[48px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition">
+          <span>Windy Seefeld</span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
-      </div>
-
-      <!-- Direkte Abbildung des Wetterradars & Vorhersage von Windy für Seefeld -->
-      <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
-        <iframe
-          title="Windy Vorhersage & Radar Seefeld / Tirol"
-          src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricWind=km/h&metricTemp=%C2%B0C&radarRange=-1&overlay=radar&product=ecmwf&level=surface&lat=47.27&lon=11.19&detailLat=47.27&detailLon=11.19&detail=true&message=true&zoom=10"
-          class="w-full h-[27rem] sm:h-[36rem] border-0 block"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
-      </div>
-
-      <!-- Aufklappbare Prognose-Quellen -->
-      <div class="space-y-2.5">
-        <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 overflow-hidden">
-          <summary class="cursor-pointer list-none px-4 py-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white select-none">
-            <span>Austrocontrol Prognose</span>
-            <span class="flex items-center gap-2">
-              <span id="acForecastMeta" class="text-[11px] font-mono text-slate-400"></span>
-              <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
-            </span>
-          </summary>
-          <div class="px-4 pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 space-y-3 text-xs text-slate-600 dark:text-slate-300">
-            <div id="acForecastContent" class="whitespace-pre-wrap leading-relaxed font-sans text-xs sm:text-[13px] text-slate-800 dark:text-slate-200">
-              Lade Austrocontrol-Prognose (forecast.json) …
-            </div>
-            <a href="https://www.austrocontrol.at/flugwetter/index.php?id=550&lang=de" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition">
-              <span>Austrocontrol Flugwetter öffnen</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
-              </svg>
-            </a>
-          </div>
-        </details>
-
-        <details open class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 overflow-hidden">
-          <summary class="cursor-pointer list-none px-4 py-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white select-none">
-            <span>ORF Prognose Tirol</span>
-            <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
-          </summary>
-          <div class="px-4 pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-            <iframe
-              title="ORF Prognose Tirol"
-              src="https://wetter.orf.at/tirol/prognose"
-              class="w-full h-[27rem] sm:h-[36rem] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
-              loading="lazy"
-            ></iframe>
-            <a href="https://wetter.orf.at/tirol/prognose" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">
-              <span>ORF Wetter Tirol öffnen</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
-              </svg>
-            </a>
-          </div>
-        </details>
-
-        <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 overflow-hidden">
-          <summary class="cursor-pointer list-none px-4 py-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white select-none">
-            <span>XC Therm Windprognose</span>
-            <span class="text-xs font-mono text-slate-400 group-open:rotate-180 transition-transform">▾</span>
-          </summary>
-          <div class="px-4 pb-4 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-            <iframe
-              title="XC Therm Windprognose"
-              src="https://xctherm.com/icon"
-              class="w-full h-[27rem] sm:h-[36rem] rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950"
-              loading="lazy"
-            ></iframe>
-            <a href="https://xctherm.com/icon" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">
-              <span>XC Therm in neuem Tab öffnen</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
-              </svg>
-            </a>
-          </div>
-        </details>
+        <a href="https://www.austrocontrol.at/flugwetter/index.php?id=550&lang=de" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-2 px-3.5 py-3 min-h-[48px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition">
+          <span>Austrocontrol Flugwetter</span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+        <a href="https://wetter.orf.at/tirol/prognose" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-2 px-3.5 py-3 min-h-[48px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition">
+          <span>ORF Prognose Tirol</span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+        <a href="https://xctherm.com/icon" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-2 px-3.5 py-3 min-h-[48px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition">
+          <span>XC Therm Windprognose</span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
       </div>
     </section>
   </div>
 
   <!-- Info-Popover-Modal ("i" Button) -->
   <div id="stationInfoModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="stationInfoTitle">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-300 dark:border-slate-600 flex items-center justify-between gap-3">
         <div>
           <h3 id="stationInfoTitle" class="text-base font-bold text-slate-900 dark:text-white">Stationsdetails</h3>
-          <p id="stationInfoSubtitle" class="text-xs text-slate-400">—</p>
+          <p id="stationInfoSubtitle" class="text-xs text-slate-600 dark:text-slate-400">—</p>
         </div>
-        <button type="button" id="closeStationInfoBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm font-bold" aria-label="Schließen">
+        <button type="button" id="closeStationInfoBtn" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-300 flex items-center justify-center text-sm font-bold" aria-label="Schließen">
           ✕
         </button>
       </div>
@@ -667,10 +608,10 @@
 
     function windColorMeta(kmh) {
       if (!isFiniteNum(kmh)) return { label: '—', text: 'text-slate-500', bar: '#475569' };
-      if (kmh < 28)  return { label: 'Schwach', text: 'text-emerald-400', bar: '#34d399' };
-      if (kmh <= 35) return { label: 'Mäßig',   text: 'text-amber-400',   bar: '#fbbf24' };
-      if (kmh <= 45) return { label: 'Stark',   text: 'text-rose-400',    bar: '#f43f5e' };
-      return { label: 'Extrem', text: 'text-purple-400', bar: '#a855f7' };
+      if (kmh < 28)  return { label: 'Schwach', text: 'text-emerald-600 dark:text-emerald-400', bar: '#34d399' };
+      if (kmh <= 35) return { label: 'Mäßig',   text: 'text-amber-600 dark:text-amber-400',   bar: '#fbbf24' };
+      if (kmh <= 45) return { label: 'Stark',   text: 'text-rose-600 dark:text-rose-400',    bar: '#f43f5e' };
+      return { label: 'Extrem', text: 'text-purple-600 dark:text-purple-400', bar: '#a855f7' };
     }
 
     function degToCompass(deg) {
@@ -688,7 +629,7 @@
       if (!isFiniteNum(deg)) return '<span class="text-slate-500">–</span>';
       const arrowDeg = windDegToArrowDeg(deg);
       return `
-        <svg class="w-3.5 h-3.5 inline-block shrink-0 text-yellow-300"
+        <svg class="w-3.5 h-3.5 inline-block shrink-0 text-amber-600 dark:text-yellow-300"
              style="transform: rotate(${arrowDeg}deg)"
              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
              aria-hidden="true">
@@ -783,32 +724,6 @@
       return applyImportedJson(await res.json(), 'live', false);
     }
 
-    async function loadAustrocontrolForecast() {
-      const contentEl = document.getElementById('acForecastContent');
-      const metaEl = document.getElementById('acForecastMeta');
-      if (!contentEl) return;
-
-      try {
-        const res = await fetch(`forecast.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const text = (data?.text || data?.forecast || '').trim();
-        const updated = data?.updated || data?.timestamp || null;
-
-        if (text) {
-          contentEl.textContent = text;
-        } else {
-          contentEl.textContent = 'Noch kein Prognosetext in forecast.json vorhanden.';
-        }
-        if (metaEl) {
-          metaEl.textContent = updated ? formatShortTime(updated) : '';
-        }
-      } catch {
-        contentEl.textContent = 'Keine lokal abgerufene Prognose (forecast.json) verfügbar. Nutze den Direktlink darunter.';
-        if (metaEl) metaEl.textContent = '';
-      }
-    }
-
     async function tryFetchProxy(url) {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -864,8 +779,6 @@
     async function refreshData() {
       const icon = document.getElementById('refreshIcon');
       icon.classList.add('animate-spin');
-
-      loadAustrocontrolForecast();
 
       try {
         const { matched } = await tryFetchLocalWindData();
@@ -925,7 +838,7 @@
         const active = Number(btn.dataset.range) === state.rangeHours;
         btn.className = active
           ? 'range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all bg-sky-500 text-slate-950 shadow'
-          : 'range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-300 hover:text-white';
+          : 'range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white';
       });
 
       const rangeNote = document.getElementById('stationChartRangeNote');
@@ -952,9 +865,9 @@
       ];
 
       document.getElementById('stationInfoBody').innerHTML = rows.map(([k, v]) => `
-        <div class="flex items-start justify-between gap-4 border-b border-slate-800/80 pb-2.5 last:border-b-0 last:pb-0">
-          <span class="text-slate-400 text-xs font-medium">${k}</span>
-          <span class="text-slate-100 text-xs font-mono text-right">${v}</span>
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-2.5 last:border-b-0 last:pb-0">
+          <span class="text-slate-900 dark:text-slate-400 text-xs font-semibold">${k}</span>
+          <span class="text-slate-700 dark:text-slate-100 text-xs font-mono text-right">${v}</span>
         </div>
       `).join('');
 
@@ -1059,92 +972,98 @@
         const statusTitle = s.status === 'live' ? 'Live' : 'Keine Daten';
 
         return `
-          <article class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-lg overflow-hidden">
-            <div class="grid grid-cols-1 lg:grid-cols-12">
-              <!-- Linkes 1/3 (4 von 12 Spalten) -->
-              <div class="lg:col-span-4 p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 flex flex-col justify-center gap-3 bg-slate-50/80 dark:bg-slate-950/35">
+          <details class="group rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 shadow-sm dark:shadow-lg overflow-hidden">
+            <summary class="cursor-pointer list-none p-4 sm:p-5 bg-slate-50/80 dark:bg-slate-950/35 select-none">
+              <div class="flex flex-col gap-3">
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <div class="flex items-center gap-2">
                       <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${s.name}</h3>
                       <span class="w-2 h-2 rounded-full ${statusDot}" title="${statusTitle}"></span>
                     </div>
-                    <p class="text-xs text-slate-400 font-mono">${formatElevation(s.elevation)} · ${s.region}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 font-mono">${formatElevation(s.elevation)} · ${s.region}</p>
                   </div>
-                  <button type="button" data-info-station="${s.id}"
-                    class="station-info-btn shrink-0 w-7 h-7 rounded-full bg-slate-800 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-400/50 text-sky-300 text-xs font-bold flex items-center justify-center transition"
-                    aria-label="Stationsinfo für ${s.name} öffnen" title="Quelle, Intervall, Messzeit & Messpunkte">
-                    i
-                  </button>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" data-info-station="${s.id}"
+                      class="station-info-btn shrink-0 w-7 h-7 rounded-full bg-slate-100 hover:bg-sky-100 dark:bg-slate-800 dark:hover:bg-sky-500/20 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-sky-700 dark:text-sky-300 text-xs font-bold flex items-center justify-center transition"
+                      aria-label="Stationsinfo für ${s.name} öffnen" title="Quelle, Intervall, Messzeit & Messpunkte">
+                      i
+                    </button>
+                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+                  </div>
                 </div>
 
-                <!-- Alle 5 Werte in einer Zeile -->
+                <!-- Messwerte bleiben auch zugeklappt sichtbar -->
                 <div class="grid grid-cols-[1fr_1fr_1.45fr_1fr_1fr] gap-1.5 text-center">
-                  <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 min-w-0">
-                    <div class="text-[9px] uppercase tracking-wider text-slate-400 truncate">Wind</div>
+                  <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 p-2 min-w-0">
+                    <div class="text-[9px] uppercase tracking-wider text-slate-600 dark:text-slate-400 truncate">Wind</div>
                     <div class="mt-0.5 text-xs font-extrabold ${avgMeta.text} truncate">${formatWind(s.avgKmh, false)}</div>
                   </div>
-                  <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 min-w-0">
-                    <div class="text-[9px] uppercase tracking-wider text-slate-400 truncate">Böen</div>
+                  <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 p-2 min-w-0">
+                    <div class="text-[9px] uppercase tracking-wider text-slate-600 dark:text-slate-400 truncate">Böen</div>
                     <div class="mt-0.5 text-xs font-extrabold ${gustMeta.text} truncate">${formatWind(s.gustKmh, false)}</div>
                   </div>
-                  <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 min-w-0">
-                    <div class="text-[9px] uppercase tracking-wider text-slate-400 truncate">Richtung</div>
+                  <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 p-2 min-w-0">
+                    <div class="text-[9px] uppercase tracking-wider text-slate-600 dark:text-slate-400 truncate">Richtung</div>
                     <div class="mt-0.5 text-xs font-bold font-mono text-amber-600 dark:text-yellow-300 flex items-center justify-center gap-1 truncate">
                       ${renderWindArrow(s.dirDeg)}
                       <span class="truncate">${degToCompass(s.dirDeg)}</span>
                     </div>
                   </div>
-                  <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 min-w-0">
-                    <div class="text-[9px] uppercase tracking-wider text-slate-400 truncate">2h Ø</div>
+                  <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 p-2 min-w-0">
+                    <div class="text-[9px] uppercase tracking-wider text-slate-600 dark:text-slate-400 truncate">2h Ø</div>
                     <div class="mt-0.5 text-xs font-extrabold ${avg2hMeta.text} truncate">${formatWind(s.avg2hKmh, false)}</div>
                   </div>
-                  <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-2 min-w-0">
-                    <div class="text-[9px] uppercase tracking-wider text-slate-400 truncate">2h Ø Bö</div>
+                  <div class="rounded-lg bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 p-2 min-w-0">
+                    <div class="text-[9px] uppercase tracking-wider text-slate-600 dark:text-slate-400 truncate">2h Ø Bö</div>
                     <div class="mt-0.5 text-xs font-extrabold ${gust2hMeta.text} truncate">${formatWind(s.gust2hKmh, false)}</div>
                   </div>
                 </div>
               </div>
+            </summary>
 
-              <!-- Rechtes 2/3 (8 von 12 Spalten): Gestapelte Diagramme -->
-              <div class="lg:col-span-8 p-3 sm:p-4 bg-slate-50 dark:bg-[#070b12] flex flex-col justify-between gap-2">
-                <div class="space-y-1.5">
-                  <div class="flex items-center justify-between text-[11px] px-1">
-                    <span class="text-emerald-700 dark:text-emerald-300 font-medium">Wind (${unitLabel})</span>
-                  </div>
-                  <div class="relative h-28 sm:h-32 w-full">
-                    <canvas id="chart-${s.id}"></canvas>
-                  </div>
-                  <div class="relative h-20 sm:h-24 w-full pt-1 border-t border-slate-200/70 dark:border-slate-800/70">
-                    <canvas id="chart-dir-${s.id}"></canvas>
-                  </div>
+            <!-- Unterer Bereich mit Diagramm (standardmäßig zugeklappt) -->
+            <div class="p-3 sm:p-4 bg-slate-50 dark:bg-[#070b12] border-t border-slate-300 dark:border-slate-600 flex flex-col justify-between gap-2">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] px-1">
+                  <span class="text-emerald-700 dark:text-emerald-300 font-medium">Wind (${unitLabel})</span>
                 </div>
-
-                <div class="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-slate-700 dark:text-slate-300 pt-1.5 border-t border-slate-200 dark:border-slate-800/70">
-                  <div class="flex flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-0.5 min-w-0">
-                    <span class="inline-flex items-center gap-1 whitespace-nowrap">
-                      <span class="w-2 h-2 rounded-xs bg-[#00f5d4]"></span>
-                      <span class="hidden sm:inline">Wind:</span><strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
-                    </span>
-                    <span class="inline-flex items-center gap-1 whitespace-nowrap">
-                      <span class="w-2 h-2 rounded-xs bg-[#fb923c]"></span>
-                      <span class="hidden sm:inline">Böen:</span><strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
-                    </span>
-                    <span class="inline-flex items-center gap-1 whitespace-nowrap">
-                      <span class="w-2 h-2 rounded-xs bg-[#facc15]"></span>
-                      <span class="hidden sm:inline">Richtung:</span><strong id="hoverDir-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
-                    </span>
-                  </div>
-                  <strong id="hoverTime-${s.id}" class="font-mono text-slate-700 dark:text-slate-200 shrink-0 whitespace-nowrap">–</strong>
+                <div class="relative h-28 sm:h-32 w-full">
+                  <canvas id="chart-${s.id}"></canvas>
+                </div>
+                <div class="relative h-20 sm:h-24 w-full pt-1 border-t border-slate-300/80 dark:border-slate-700">
+                  <canvas id="chart-dir-${s.id}"></canvas>
                 </div>
               </div>
+
+              <div class="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-slate-700 dark:text-slate-300 pt-1.5 border-t border-slate-300 dark:border-slate-700">
+                <div class="flex flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-0.5 min-w-0">
+                  <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                    <span class="w-2 h-2 rounded-xs bg-[#00f5d4]"></span>
+                    <span class="hidden sm:inline">Wind:</span><strong id="hoverAvg-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                  </span>
+                  <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                    <span class="w-2 h-2 rounded-xs bg-[#fb923c]"></span>
+                    <span class="hidden sm:inline">Böen:</span><strong id="hoverGust-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                  </span>
+                  <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                    <span class="w-2 h-2 rounded-xs bg-[#facc15]"></span>
+                    <span class="hidden sm:inline">Richtung:</span><strong id="hoverDir-${s.id}" class="font-mono text-slate-900 dark:text-white">–</strong>
+                  </span>
+                </div>
+                <strong id="hoverTime-${s.id}" class="font-mono text-slate-700 dark:text-slate-200 shrink-0 whitespace-nowrap">–</strong>
+              </div>
             </div>
-          </article>
+          </details>
         `;
       }).join('');
 
       container.querySelectorAll('.station-info-btn').forEach((btn) => {
-        btn.addEventListener('click', () => openStationInfoModal(btn.dataset.infoStation));
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openStationInfoModal(btn.dataset.infoStation);
+        });
       });
     }
 
