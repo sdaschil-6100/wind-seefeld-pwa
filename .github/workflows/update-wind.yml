@@ -3,7 +3,6 @@ name: Update Wind Data
 on:
   schedule:
     - cron: "*/10 * * * *" # alle 10 Minuten (UTC)
-    - cron: "0 * * * *"    # alle 60 Minuten (Austrocontrol Prognose)
   workflow_dispatch:       # manueller Start per Button
 
 permissions:
@@ -27,23 +26,15 @@ jobs:
       - name: Fetch wind data
         run: python scripts/fetch_wind.py
 
-      - name: Fetch Austrocontrol forecast (hourly)
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 * * * *'
-        env:
-          AC_USER: ${{ secrets.AUSTROCONTROL_USER }}
-          AC_PASS: ${{ secrets.AUSTROCONTROL_PASS }}
-        run: python scripts/fetch_austrocontrol.py
-
-      - name: Commit updated winddata.json and forecast.json
+      - name: Commit updated winddata.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add winddata.json
-          if [ -f forecast.json ]; then git add forecast.json; fi
           if git diff --staged --quiet; then
-            echo "Keine Änderung an winddata.json oder forecast.json"
+            echo "Keine Änderung an winddata.json"
           else
-            git commit -m "chore: update winddata.json and forecast.json"
+            git commit -m "chore: update winddata.json"
             git pull --rebase --autostash origin main
             git push
           fi
