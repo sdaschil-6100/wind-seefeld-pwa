@@ -259,7 +259,7 @@
       </div>
     </section>
 
-    <!-- Stationen untereinander (standardmäßig alle zugeklappt) -->
+    <!-- Stationen untereinander (Zustand wird gespeichert) -->
     <section class="space-y-4" aria-label="Stationen mit Verlauf">
       <div id="stationRowsContainer" class="space-y-4"></div>
     </section>
@@ -320,7 +320,7 @@
         </svg>
         <span>Prognose</span>
       </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
         <a href="https://www.windy.com/47.329/11.187?radar,47.272,11.187,11,p:cities,m:eX1agtO" target="_blank" rel="noopener noreferrer"
           class="flex items-center justify-between gap-2 px-3.5 py-3 min-h-[48px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition">
           <span>Windy Seefeld</span>
@@ -349,6 +349,13 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
           </svg>
         </a>
+        <a href="https://meteo-parapente.com/v5/#/47.3411,11.2395,11" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between gap-2 px-3.5 py-3 min-h-[48px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition">
+          <span>Meteo parapente</span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
       </div>
     </section>
   </div>
@@ -372,6 +379,11 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
   <script>
+    const OPEN_STATIONS_KEY = 'alpineWindOpenStations';
+    const AUTO_REFRESH_MS = 5 * 60 * 1000;
+    let autoRefreshTimer = null;
+    let lastRefreshMs = 0;
+
     const UNIT_CONFIG = {
       kmh: { label: 'km/h', factor: 1, decimals: 0 },
       ms:  { label: 'm/s',  factor: 1 / 3.6, decimals: 1 },
@@ -420,6 +432,47 @@
     let elevationChartInstance = null;
     const stationChartInstances = new Map();
     let latestViewStationsById = new Map();
+
+    function getSavedOpenStations() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(OPEN_STATIONS_KEY) || '[]');
+        return Array.isArray(raw) ? new Set(raw) : new Set();
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveOpenStations() {
+      const openIds = Array.from(
+        document.querySelectorAll('#stationRowsContainer details[data-station-id][open]')
+      ).map((el) => el.dataset.stationId);
+      localStorage.setItem(OPEN_STATIONS_KEY, JSON.stringify(openIds));
+    }
+
+    function restoreOpenStations() {
+      const openSet = getSavedOpenStations();
+      document.querySelectorAll('#stationRowsContainer details[data-station-id]').forEach((el) => {
+        el.open = openSet.has(el.dataset.stationId);
+        el.addEventListener('toggle', saveOpenStations);
+      });
+    }
+
+    function startAutoRefresh() {
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      autoRefreshTimer = setInterval(() => {
+        if (!document.hidden) {
+          lastRefreshMs = Date.now();
+          refreshData();
+        }
+      }, AUTO_REFRESH_MS);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && Date.now() - lastRefreshMs >= AUTO_REFRESH_MS) {
+          lastRefreshMs = Date.now();
+          refreshData();
+        }
+      });
+    }
 
     function isFiniteNum(v) {
       return typeof v === 'number' && Number.isFinite(v);
@@ -780,6 +833,7 @@
     }
 
     async function refreshData() {
+      lastRefreshMs = Date.now();
       const icon = document.getElementById('refreshIcon');
       icon.classList.add('animate-spin');
 
@@ -975,7 +1029,7 @@
         const statusTitle = s.status === 'live' ? 'Live' : 'Keine Daten';
 
         return `
-          <details class="group rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 shadow-sm dark:shadow-lg overflow-hidden">
+          <details data-station-id="${s.id}" class="group rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 shadow-sm dark:shadow-lg overflow-hidden">
             <summary class="cursor-pointer list-none p-4 sm:p-5 bg-slate-50/80 dark:bg-slate-950/35 select-none">
               <div class="flex flex-col gap-3">
                 <div class="flex items-start justify-between gap-2">
@@ -1031,7 +1085,7 @@
               </div>
             </summary>
 
-            <!-- Unterer Bereich mit Diagramm (standardmäßig zugeklappt) -->
+            <!-- Unterer Bereich mit Diagramm -->
             <div class="p-3 sm:p-4 bg-slate-50 dark:bg-[#070b12] border-t border-slate-300 dark:border-slate-600 flex flex-col justify-between gap-2">
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-[11px] px-1">
@@ -1066,6 +1120,8 @@
           </details>
         `;
       }).join('');
+
+      restoreOpenStations();
 
       container.querySelectorAll('.station-info-btn').forEach((btn) => {
         btn.addEventListener('click', (e) => {
@@ -1735,6 +1791,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       initEvents();
       refreshData();
+      startAutoRefresh();
     });
   </script>
 
