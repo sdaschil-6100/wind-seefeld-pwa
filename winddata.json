@@ -992,9 +992,9 @@
     {
       "id": "hohe_munde",
       "name": "Hohe Munde",
-      "avgKmh": 16,
-      "gustKmh": 28,
-      "dirDeg": 166,
+      "avgKmh": 13,
+      "gustKmh": 37,
+      "dirDeg": 188,
       "time": "2026-12-30T00:20:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
@@ -1387,7 +1387,7 @@
           11,
           12,
           16,
-          13,
+          14,
           14
         ],
         "gustSeries": [
@@ -1582,7 +1582,7 @@
           23,
           34,
           29,
-          36,
+          25,
           37
         ],
         "dirSeries": [
@@ -1777,7 +1777,7 @@
           184,
           169,
           186,
-          192,
+          188,
           133
         ],
         "timesSeries": [
@@ -1980,9 +1980,9 @@
     {
       "id": "gehrenspitze",
       "name": "Gehrenspitze",
-      "avgKmh": 31,
-      "gustKmh": 39,
-      "dirDeg": 228,
+      "avgKmh": 27,
+      "gustKmh": 41,
+      "dirDeg": 229,
       "time": "2026-12-30T00:20:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
@@ -2376,7 +2376,7 @@
           28,
           28,
           29,
-          26
+          32
         ],
         "gustSeries": [
           53,
@@ -2571,7 +2571,7 @@
           36,
           35,
           41,
-          41
+          40
         ],
         "dirSeries": [
           230,
@@ -2766,7 +2766,7 @@
           227,
           229,
           229,
-          229
+          227
         ],
         "timesSeries": [
           "2026-12-28T00:10:00+00:00",
@@ -3956,9 +3956,9 @@
     {
       "id": "rosshuette",
       "name": "Rosshütte",
-      "avgKmh": 9,
+      "avgKmh": 2,
       "gustKmh": 15,
-      "dirDeg": 192,
+      "dirDeg": 151,
       "time": "2026-12-30T00:20:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
@@ -4352,7 +4352,7 @@
           7,
           6,
           7,
-          2
+          7
         ],
         "gustSeries": [
           31,
@@ -4742,7 +4742,7 @@
           183,
           220,
           197,
-          136
+          193
         ],
         "timesSeries": [
           "2026-12-28T00:10:00+00:00",
