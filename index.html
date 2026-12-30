@@ -1766,14 +1766,25 @@
       });
       applyTheme(state.theme);
 
+      let externalPopupLock = false;
+      function openExternalAppWindow(url, winName) {
+        if (externalPopupLock) return;
+        externalPopupLock = true;
+        setTimeout(() => { externalPopupLock = false; }, 350);
+
+        const features = 'popup=yes,width=1280,height=820,noopener,noreferrer';
+        try {
+          window.open(url, winName || '_blank', features);
+        } catch {
+          // Kein zweiter window.open-Fallback, um Doppel-Fenster zu vermeiden
+        }
+      }
+
       document.querySelectorAll('.app-popup-link').forEach((link) => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
-          const winName = link.dataset.popupWin || '_blank';
-          const popup = window.open(link.href, winName, 'popup=yes,noopener,noreferrer,width=1280,height=820');
-          if (!popup) {
-            window.open(link.href, '_blank', 'noopener,noreferrer');
-          }
+          e.stopPropagation();
+          openExternalAppWindow(link.href, link.dataset.popupWin);
         });
       });
 
