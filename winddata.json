@@ -1,20 +1,18 @@
 {
-  "timestamp": "2026-12-30T00:00:00+00:00",
+  "timestamp": "2026-12-30T00:10:00+00:00",
   "stations": [
     {
       "id": "zugspitze",
       "name": "Zugspitze",
-      "avgKmh": 49,
-      "gustKmh": 81,
-      "dirDeg": 260,
-      "time": "2026-12-29T23:20:00+00:00",
+      "avgKmh": 38,
+      "gustKmh": 68,
+      "dirDeg": 270,
+      "time": "2026-12-29T23:50:00+00:00",
       "source": "DWD Open Data",
       "interval": "10 min",
       "status": "live",
       "history": {
         "labels": [
-          "Mo 00:15",
-          "Mo 00:30",
           "Mo 00:45",
           "Mo 01:00",
           "Mo 01:15",
@@ -205,11 +203,11 @@
           "Di 23:30",
           "Di 23:45",
           "Mi 00:00",
-          "Mi 00:15"
+          "Mi 00:15",
+          "Mi 00:30",
+          "Mi 00:45"
         ],
         "avgSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -400,11 +398,11 @@
           56,
           59,
           53,
-          49
+          49,
+          48,
+          42
         ],
         "gustSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -595,7 +593,9 @@
           77,
           94,
           79,
-          77
+          77,
+          72,
+          73
         ],
         "dirSeries": [
           null,
@@ -695,8 +695,6 @@
           null,
           null,
           null,
-          null,
-          null,
           280,
           280,
           280,
@@ -790,11 +788,11 @@
           260,
           260,
           260,
-          260
+          260,
+          270,
+          270
         ],
         "timesSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -985,7 +983,9 @@
           "2026-12-29T22:30:00+00:00",
           "2026-12-29T22:40:00+00:00",
           "2026-12-29T23:00:00+00:00",
-          "2026-12-29T23:10:00+00:00"
+          "2026-12-29T23:10:00+00:00",
+          "2026-12-29T23:30:00+00:00",
+          "2026-12-29T23:40:00+00:00"
         ]
       }
     },
@@ -1983,7 +1983,7 @@
       "avgKmh": 26,
       "gustKmh": 41,
       "dirDeg": 229,
-      "time": "2026-12-30T00:00:00+00:00",
+      "time": "2026-12-30T00:10:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
@@ -2376,7 +2376,7 @@
           28,
           28,
           28,
-          26
+          29
         ],
         "gustSeries": [
           51,
@@ -2968,10 +2968,10 @@
     {
       "id": "patscherkofel",
       "name": "Patscherkofel",
-      "avgKmh": 20,
+      "avgKmh": 21,
       "gustKmh": 26,
-      "dirDeg": 174,
-      "time": "2026-12-30T00:00:00+00:00",
+      "dirDeg": 173,
+      "time": "2026-12-30T00:10:00+00:00",
       "source": "GeoSphere Austria TAWES",
       "interval": "10 min",
       "status": "live",
@@ -3958,8 +3958,8 @@
       "name": "Rosshütte",
       "avgKmh": 2,
       "gustKmh": 12,
-      "dirDeg": 124,
-      "time": "2026-12-30T00:00:00+00:00",
+      "dirDeg": 136,
+      "time": "2026-12-30T00:10:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
@@ -4352,7 +4352,7 @@
           3,
           7,
           6,
-          2
+          7
         ],
         "gustSeries": [
           26,
@@ -4547,7 +4547,7 @@
           7,
           11,
           11,
-          12
+          11
         ],
         "dirSeries": [
           216,
@@ -4742,7 +4742,7 @@
           176,
           183,
           220,
-          124
+          197
         ],
         "timesSeries": [
           "2026-12-28T00:00:00+00:00",
@@ -4944,10 +4944,10 @@
     {
       "id": "seefeld_ort",
       "name": "Seefeld Ort",
-      "avgKmh": 3,
-      "gustKmh": 5,
-      "dirDeg": 217,
-      "time": "2026-12-30T00:00:00+00:00",
+      "avgKmh": 1,
+      "gustKmh": 3,
+      "dirDeg": 240,
+      "time": "2026-12-30T00:10:00+00:00",
       "source": "GeoSphere Austria TAWES",
       "interval": "10 min",
       "status": "live",
