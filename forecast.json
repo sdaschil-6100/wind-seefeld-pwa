@@ -1,7 +1,7 @@
 {
   "source": "Austrocontrol Flugwetter (id=550)",
   "url": "https://www.austrocontrol.at/flugwetter/index.php?id=550&lang=de",
-  "updated": "2026-12-30T01:31:19.010775+00:00",
+  "updated": "2026-12-30T01:40:51.050230+00:00",
   "status": "error",
   "text": "",
   "error": "HTTPError: HTTP Error 401: Unauthorized"
