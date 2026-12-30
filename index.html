@@ -151,6 +151,9 @@
       border-radius: 4px;
       padding: 0 3px;
     }
+
+    details[open] .toggle-label-more { display: none; }
+    details:not([open]) .toggle-label-less { display: none; }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen selection:bg-sky-500/30 selection:text-sky-200">
@@ -989,7 +992,13 @@
                       aria-label="Stationsinfo für ${s.name} öffnen" title="Quelle, Intervall, Messzeit & Messpunkte">
                       i
                     </button>
-                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 dark:bg-sky-500/20 border border-sky-500/50 text-sky-700 dark:text-sky-300 text-xs font-bold tracking-wide transition group-hover:bg-sky-500/25">
+                      <span class="toggle-label-more">mehr</span>
+                      <span class="toggle-label-less">weniger</span>
+                      <svg class="w-4 h-4 stroke-[2.6] group-open:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </span>
                   </div>
                 </div>
 
