@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T03:30:00+00:00",
+  "timestamp": "2026-12-30T03:40:00+00:00",
   "stations": [
     {
       "id": "zugspitze",
@@ -2969,9 +2969,9 @@
       "id": "patscherkofel",
       "name": "Patscherkofel",
       "avgKmh": 15,
-      "gustKmh": 19,
-      "dirDeg": 305,
-      "time": "2026-12-30T03:30:00+00:00",
+      "gustKmh": 18,
+      "dirDeg": 297,
+      "time": "2026-12-30T03:40:00+00:00",
       "source": "GeoSphere Austria TAWES",
       "interval": "10 min",
       "status": "live",
