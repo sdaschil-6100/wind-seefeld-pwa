@@ -184,14 +184,11 @@
           </button>
         </div>
 
-        <div class="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 px-2.5 py-1.5 shadow-xs">
+        <div class="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 px-2.5 py-1.5 shadow-xs">
           <span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 shadow">km/h</span>
-          <span id="timeSliderBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 text-xs font-semibold font-mono">
-            Aktuell
+          <span id="headerLastUpdate" class="text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">
+            Update: —
           </span>
-          <button type="button" id="timeResetBtn" class="hidden px-2 py-0.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-[11px] font-semibold text-slate-900 dark:text-slate-200 transition">
-            Zurück
-          </button>
         </div>
 
         <button type="button" id="refreshBtn" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold shadow-lg shadow-sky-500/20 transition-all active:scale-95">
@@ -203,11 +200,11 @@
       </div>
     </header>
 
-    <!-- Zeitschieber mit 6/12/24/48h Umschalter + einzeilige Legende darunter -->
-    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Zeitschieber">
+    <!-- Zeitraum-Schieber mit 6/12/24/48h Umschalter + einzeilige Legende darunter -->
+    <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Zeitraum">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h2 id="timeSliderHeading" class="text-sm font-bold text-slate-900 dark:text-white">Zeitschieber alle Stationen</h2>
+          <h2 id="timeSliderHeading" class="text-sm font-bold text-slate-900 dark:text-white">Zeitraum</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-600 p-0.5" role="group" aria-label="Zeitraum wählen">
@@ -231,8 +228,7 @@
         <input id="timeSlider" type="range" min="0" max="100" value="100" step="1" class="time-slider w-full" aria-label="Zeitpunkt im gewählten Zeitraum auswählen" />
         <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
           <span id="timeLabelStart">—</span>
-          <span id="timeLabelMid1">—</span>
-          <span id="timeLabelMid2">—</span>
+          <span id="timeSliderSelectedTime" class="px-2 py-0.5 rounded-md bg-sky-500/15 dark:bg-sky-500/20 border border-sky-500/40 text-sky-700 dark:text-sky-300 font-semibold">—</span>
           <span id="timeLabelEnd" class="text-sky-600 dark:text-sky-300 font-semibold">—</span>
         </div>
       </div>
@@ -505,6 +501,19 @@
         hour: '2-digit',
         minute: '2-digit',
       });
+    }
+
+    function getLatestDataUpdateMs() {
+      let maxMs = state.newestTimestamp ? Date.parse(state.newestTimestamp) : NaN;
+      if (!Number.isFinite(maxMs)) maxMs = -Infinity;
+
+      state.stations.forEach((s) => {
+        if (s.lastMeasured) {
+          const ms = Date.parse(s.lastMeasured);
+          if (Number.isFinite(ms) && ms > maxMs) maxMs = ms;
+        }
+      });
+      return Number.isFinite(maxMs) ? maxMs : null;
     }
 
     function buildGlobalTimeline() {
@@ -941,6 +950,7 @@
       const viewStations = getStationsAtSelectedTime();
       latestViewStationsById = new Map(viewStations.map((s) => [s.id, s]));
 
+      renderHeaderUpdateTime();
       renderTimeSliderMeta();
       renderLegend();
       renderKPIs(viewStations);
@@ -949,32 +959,27 @@
       renderStationCharts(viewStations);
     }
 
+    function renderHeaderUpdateTime() {
+      const el = document.getElementById('headerLastUpdate');
+      if (!el) return;
+      const latestMs = getLatestDataUpdateMs();
+      el.textContent = latestMs ? formatTimeLabel(latestMs) : '—';
+    }
+
     function renderTimeSliderMeta() {
       const list = state.timelineMs;
-      const badge = document.getElementById('timeSliderBadge');
-      const resetBtn = document.getElementById('timeResetBtn');
+      const selectedEl = document.getElementById('timeSliderSelectedTime');
 
       if (list.length > 0) {
+        const clampedIdx = Math.max(0, Math.min(state.timeIndex, list.length - 1));
         const lastIdx = list.length - 1;
         document.getElementById('timeLabelStart').textContent = formatShortTime(list[0]);
-        document.getElementById('timeLabelMid1').textContent = formatShortTime(list[Math.floor(list.length / 3)]);
-        document.getElementById('timeLabelMid2').textContent = formatShortTime(list[Math.floor((list.length * 2) / 3)]);
         document.getElementById('timeLabelEnd').textContent = formatShortTime(list[lastIdx]);
-
-        if (state.timeIndex >= lastIdx) {
-          badge.textContent = 'Aktuell';
-          resetBtn.classList.add('hidden');
-        } else {
-          badge.textContent = formatShortTime(list[state.timeIndex]);
-          resetBtn.classList.remove('hidden');
-        }
+        if (selectedEl) selectedEl.textContent = formatTimeLabel(list[clampedIdx]);
       } else {
         document.getElementById('timeLabelStart').textContent = '—';
-        document.getElementById('timeLabelMid1').textContent = '—';
-        document.getElementById('timeLabelMid2').textContent = '—';
         document.getElementById('timeLabelEnd').textContent = '—';
-        badge.textContent = 'Aktuell';
-        resetBtn.classList.add('hidden');
+        if (selectedEl) selectedEl.textContent = '—';
       }
     }
 
@@ -1744,13 +1749,6 @@
       const timeSlider = document.getElementById('timeSlider');
       timeSlider.addEventListener('input', (e) => {
         state.timeIndex = Number(e.target.value);
-        renderAll();
-      });
-
-      document.getElementById('timeResetBtn').addEventListener('click', () => {
-        const lastIdx = Math.max(0, state.timelineMs.length - 1);
-        state.timeIndex = lastIdx;
-        timeSlider.value = String(lastIdx);
         renderAll();
       });
 
