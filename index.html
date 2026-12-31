@@ -161,8 +161,13 @@
 
     <!-- Header -->
     <header class="sticky top-0 z-40 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 pt-3 pb-3.5 bg-slate-50/95 dark:bg-[#090d16]/95 backdrop-blur-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-300 dark:border-slate-600">
-      <div class="space-y-1.5">
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          src="./wind_app_animation.gif"
+          alt="Wind Animation"
+          class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover border border-slate-300 dark:border-slate-600 shrink-0 shadow-xs"
+        />
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
           Wind Seefelder Plateau
         </h1>
       </div>
@@ -202,26 +207,24 @@
 
     <!-- Zeitraum-Schieber mit 6/12/24/48h Umschalter + einzeilige Legende darunter -->
     <section class="rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-600 p-4 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Zeitraum">
-      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-        <div class="space-y-1">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2.5">
           <h2 id="timeSliderHeading" class="text-sm font-bold text-slate-900 dark:text-white">Zeitraum</h2>
-          <div id="timeSliderSelectedTime" class="inline-block px-2 py-0.5 rounded-md bg-sky-500/15 dark:bg-sky-500/20 border border-sky-500/40 text-sky-700 dark:text-sky-300 text-xs font-mono font-semibold">—</div>
+          <span id="timeSliderSelectedTime" class="inline-block px-2 py-0.5 rounded-md bg-sky-500/15 dark:bg-sky-500/20 border border-sky-500/40 text-sky-700 dark:text-sky-300 text-xs font-mono font-semibold">—</span>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-600 p-0.5" role="group" aria-label="Zeitraum wählen">
-            <button type="button" data-range="6" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all bg-sky-500 text-slate-950 shadow">
-              6 h
-            </button>
-            <button type="button" data-range="12" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
-              12 h
-            </button>
-            <button type="button" data-range="24" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
-              24 h
-            </button>
-            <button type="button" data-range="48" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
-              48 h
-            </button>
-          </div>
+        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-600 p-0.5" role="group" aria-label="Zeitraum wählen">
+          <button type="button" data-range="6" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all bg-sky-500 text-slate-950 shadow">
+            6 h
+          </button>
+          <button type="button" data-range="12" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
+            12 h
+          </button>
+          <button type="button" data-range="24" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
+            24 h
+          </button>
+          <button type="button" data-range="48" class="range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
+            48 h
+          </button>
         </div>
       </div>
 
@@ -892,8 +895,10 @@
       const [cls, dot] = map[tone] || ['border-slate-800 bg-slate-900/80 text-slate-300', 'bg-slate-400'];
       if (banner) banner.className = `rounded-2xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm ${cls}`;
       if (bannerText) bannerText.textContent = text;
-      if (badge) badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium ${cls}`;
-      if (badge) badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot} status-pulse"></span>${badgeLabel}`;
+      if (badge) {
+        badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium ${cls}`;
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot} status-pulse"></span>${badgeLabel}`;
+      }
     }
 
     function setRangeHours(hours) {
