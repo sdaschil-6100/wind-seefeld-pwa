@@ -992,16 +992,15 @@
     {
       "id": "hohe_munde",
       "name": "Hohe Munde",
-      "avgKmh": 23,
+      "avgKmh": 24,
       "gustKmh": 57,
-      "dirDeg": 192,
-      "time": "2027-01-01T16:20:00+00:00",
+      "dirDeg": 191,
+      "time": "2027-01-01T16:30:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
       "history": {
         "labels": [
-          "Mi 17:15",
           "Mi 17:30",
           "Mi 17:45",
           "Mi 18:00",
@@ -1193,7 +1192,8 @@
           "Fr 16:30",
           "Fr 16:45",
           "Fr 17:00",
-          "Fr 17:15"
+          "Fr 17:15",
+          "Fr 17:30"
         ],
         "avgSeries": [
           null,
@@ -1388,7 +1388,7 @@
           null,
           null,
           null,
-          23
+          24
         ],
         "gustSeries": [
           null,
@@ -1778,7 +1778,7 @@
           null,
           null,
           null,
-          192
+          191
         ],
         "timesSeries": [
           null,
@@ -1973,7 +1973,7 @@
           null,
           null,
           null,
-          "2027-01-01T16:20:00+00:00"
+          "2027-01-01T16:30:00+00:00"
         ]
       }
     },
@@ -1981,15 +1981,14 @@
       "id": "gehrenspitze",
       "name": "Gehrenspitze",
       "avgKmh": 8,
-      "gustKmh": 36,
-      "dirDeg": 189,
-      "time": "2027-01-01T16:20:00+00:00",
+      "gustKmh": 27,
+      "dirDeg": 191,
+      "time": "2027-01-01T16:30:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
       "history": {
         "labels": [
-          "Mi 17:15",
           "Mi 17:30",
           "Mi 17:45",
           "Mi 18:00",
@@ -2181,7 +2180,8 @@
           "Fr 16:30",
           "Fr 16:45",
           "Fr 17:00",
-          "Fr 17:15"
+          "Fr 17:15",
+          "Fr 17:30"
         ],
         "avgSeries": [
           null,
@@ -2571,7 +2571,7 @@
           null,
           null,
           null,
-          36
+          27
         ],
         "dirSeries": [
           null,
@@ -2766,7 +2766,7 @@
           null,
           null,
           null,
-          189
+          191
         ],
         "timesSeries": [
           null,
@@ -2961,7 +2961,7 @@
           null,
           null,
           null,
-          "2027-01-01T16:20:00+00:00"
+          "2027-01-01T16:30:00+00:00"
         ]
       }
     },
@@ -3958,14 +3958,13 @@
       "name": "Rosshütte",
       "avgKmh": 5,
       "gustKmh": 43,
-      "dirDeg": 188,
-      "time": "2027-01-01T16:20:00+00:00",
+      "dirDeg": 184,
+      "time": "2027-01-01T16:30:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
       "history": {
         "labels": [
-          "Mi 17:15",
           "Mi 17:30",
           "Mi 17:45",
           "Mi 18:00",
@@ -4157,7 +4156,8 @@
           "Fr 16:30",
           "Fr 16:45",
           "Fr 17:00",
-          "Fr 17:15"
+          "Fr 17:15",
+          "Fr 17:30"
         ],
         "avgSeries": [
           null,
@@ -4742,7 +4742,7 @@
           null,
           null,
           null,
-          188
+          184
         ],
         "timesSeries": [
           null,
@@ -4937,23 +4937,22 @@
           null,
           null,
           null,
-          "2027-01-01T16:20:00+00:00"
+          "2027-01-01T16:30:00+00:00"
         ]
       }
     },
     {
       "id": "seefeld_ort",
       "name": "Seefeld Ort",
-      "avgKmh": 20,
-      "gustKmh": 32,
-      "dirDeg": 238,
-      "time": "2027-01-01T16:20:00+00:00",
+      "avgKmh": 17,
+      "gustKmh": 28,
+      "dirDeg": 221,
+      "time": "2027-01-01T16:30:00+00:00",
       "source": "GeoSphere Austria TAWES",
       "interval": "10 min",
       "status": "live",
       "history": {
         "labels": [
-          "Mi 17:15",
           "Mi 17:30",
           "Mi 17:45",
           "Mi 18:00",
@@ -5145,10 +5144,10 @@
           "Fr 16:30",
           "Fr 16:45",
           "Fr 17:00",
-          "Fr 17:15"
+          "Fr 17:15",
+          "Fr 17:30"
         ],
         "avgSeries": [
-          3,
           2,
           2,
           1,
@@ -5340,10 +5339,10 @@
           16,
           17,
           16,
-          14
+          14,
+          17
         ],
         "gustSeries": [
-          7,
           8,
           6,
           5,
@@ -5535,10 +5534,10 @@
           27,
           25,
           28,
-          26
+          26,
+          28
         ],
         "dirSeries": [
-          245,
           254,
           246,
           303,
@@ -5730,10 +5729,10 @@
           226,
           211,
           224,
-          215
+          215,
+          221
         ],
         "timesSeries": [
-          "2026-12-30T16:10:00+00:00",
           "2026-12-30T16:30:00+00:00",
           "2026-12-30T16:40:00+00:00",
           "2026-12-30T17:00:00+00:00",
@@ -5925,7 +5924,8 @@
           "2027-01-01T15:30:00+00:00",
           "2027-01-01T15:40:00+00:00",
           "2027-01-01T16:00:00+00:00",
-          "2027-01-01T16:10:00+00:00"
+          "2027-01-01T16:10:00+00:00",
+          "2027-01-01T16:30:00+00:00"
         ]
       }
     }
