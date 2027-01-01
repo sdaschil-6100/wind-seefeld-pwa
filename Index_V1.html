@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <script>
+    (function() {
+      const saved = localStorage.getItem('alpineWindTheme');
+      const theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+      const root = document.documentElement;
+      if (theme === 'dark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Wind Seefeld" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <title>Wind Seefelder Plateau · Zugspitze bis Seefeld</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            alpine: {
+              bg: '#090d16',
+              card: '#111827',
+              cardHover: '#162033',
+              border: '#1f2937',
+              muted: '#94a3b8',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-color: #f1f5f9;
+      --text-color: #0f172a;
+      --bg-gradient:
+        radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.09), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.06), transparent 36%);
+      --slider-track: linear-gradient(90deg, #cbd5e1 0%, #0284c7 100%);
+      --slider-thumb-bg: #ffffff;
+    }
+    html.dark {
+      --bg-color: #090d16;
+      --text-color: #f1f5f9;
+      --bg-gradient:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.07), transparent 34%);
+      --slider-track: linear-gradient(90deg, #1e293b 0%, #0ea5e9 100%);
+      --slider-thumb-bg: #f8fafc;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      background-image: var(--bg-gradient);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .status-pulse {
+      animation: pulse-dot 2.2s infinite ease-in-out;
+    }
+
+    input[type="range"].time-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+      touch-action: pan-x;
+      height: 36px;
+    }
+    input[type="range"].time-slider::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--slider-track);
+    }
+    input[type="range"].time-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--slider-thumb-bg);
+      border: 3px solid #38bdf8;
+      margin-top: -9px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 0 0 5px rgba(56, 189, 248, 0.22);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].time-slider::-webkit-slider-thumb:active {
+      transform: scale(1.12);
+    }
+    input[type="range"].time-slider::-moz-range-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--slider-track);
+    }
+    input[type="range"].time-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--slider-thumb-bg);
+      border: 3px solid #38bdf8;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 0 0 5px rgba(56, 189, 248, 0.22);
+    }
+
+    @media (min-width: 640px) {
+      input[type="range"].time-slider {
+        height: 28px;
+      }
+      input[type="range"].time-slider::-webkit-slider-runnable-track {
+        height: 8px;
+      }
+      input[type="range"].time-slider::-webkit-slider-thumb {
+        width: 22px;
+        height: 22px;
+        margin-top: -7px;
+      }
+      input[type="range"].time-slider::-moz-range-track {
+        height: 8px;
+      }
+      input[type="range"].time-slider::-moz-range-thumb {
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    @keyframes value-flash {
+      0% { background-color: rgba(56, 189, 248, 0.35); color: #ffffff; transform: scale(1.04); }
+      100% { background-color: transparent; transform: scale(1); }
+    }
+    .value-flash {
+      animation: value-flash 0.42s ease-out;
+      border-radius: 4px;
+      padding: 0 3px;
+    }
+
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .toggle-label-more { display: none; }
+    details:not([open]) .toggle-label-less { display: none; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen selection:bg-sky-500/30 selection:text-sky-200">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-8 space-y-4 sm:space-y-5">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 -mx-3 sm:-mx-6 lg:-mx-8 px-3 sm:px-6 lg:px-8 pt-2.5 pb-3 bg-slate-100/95 dark:bg-[#090d16]/95 backdrop-blur-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-b border-slate-300/80 dark:border-slate-700/80">
+      <div class="flex items-center justify-between gap-3 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            src="./wind_app_animation.gif?v=2"
+            alt="Wind Animation"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-slate-300 dark:border-slate-600 shrink-0 shadow-xs"
+          />
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+            Wind Seefelder Plateau
+          </h1>
+        </div>
+
+        <!-- Theme Switcher direkt rechts auf Mobile -->
+        <div class="inline-flex sm:hidden rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 p-0.5 shadow-xs shrink-0" role="group" aria-label="Design wechseln">
+          <button type="button" data-theme="light" aria-label="Helles Design" title="Helles Design"
+            class="theme-btn w-8 h-8 rounded-lg flex items-center justify-center transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+          </button>
+          <button type="button" data-theme="dark" aria-label="Dunkles Design" title="Dunkles Design"
+            class="theme-btn w-8 h-8 rounded-lg flex items-center justify-center transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-2">
+        <div class="hidden sm:inline-flex rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 p-1 shadow-xs" role="group" aria-label="Design wechseln">
+          <button type="button" id="themeLightBtn" data-theme="light" aria-label="Helles Design" title="Helles Design"
+            class="theme-btn w-9 h-8 rounded-lg flex items-center justify-center transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+          </button>
+          <button type="button" id="themeDarkBtn" data-theme="dark" aria-label="Dunkles Design" title="Dunkles Design"
+            class="theme-btn w-9 h-8 rounded-lg flex items-center justify-center transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 px-2.5 py-2 shadow-xs min-w-0">
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-500 text-slate-950 shrink-0">km/h</span>
+          <span id="headerLastUpdate" class="text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 tabular-nums truncate">
+            Update: —
+          </span>
+        </div>
+
+        <button type="button" id="refreshBtn" class="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 min-h-[38px] rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold shadow-md shadow-sky-500/20 transition-all active:scale-95 shrink-0">
+          <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Aktualisieren</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Zeitraum-Schieber mit 6/12/24/48h Umschalter + Legende -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900/95 border border-slate-300/90 dark:border-slate-700 p-3.5 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Zeitraum">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <h2 id="timeSliderHeading" class="text-sm font-bold text-slate-900 dark:text-white">Zeitraum</h2>
+          <span id="timeSliderSelectedTime" class="inline-block px-2.5 py-0.5 rounded-lg bg-sky-500/15 dark:bg-sky-500/20 border border-sky-500/40 text-sky-700 dark:text-sky-300 text-xs font-mono font-bold tabular-nums whitespace-nowrap">—</span>
+        </div>
+
+        <div class="inline-flex w-full sm:w-auto rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 p-1 gap-0.5" role="group" aria-label="Zeitraum wählen">
+          <button type="button" data-range="6" class="range-btn flex-1 sm:flex-none px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold transition-all bg-sky-500 text-slate-950 shadow">
+            6 h
+          </button>
+          <button type="button" data-range="12" class="range-btn flex-1 sm:flex-none px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
+            12 h
+          </button>
+          <button type="button" data-range="24" class="range-btn flex-1 sm:flex-none px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
+            24 h
+          </button>
+          <button type="button" data-range="48" class="range-btn flex-1 sm:flex-none px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
+            48 h
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-0.5 space-y-1">
+        <input id="timeSlider" type="range" min="0" max="100" value="100" step="1" class="time-slider w-full" aria-label="Zeitpunkt im gewählten Zeitraum auswählen" />
+        <div class="flex items-center justify-between text-[11px] sm:text-xs font-mono text-slate-600 dark:text-slate-400 tabular-nums">
+          <span id="timeLabelStart">—</span>
+          <span id="timeLabelEnd" class="text-sky-600 dark:text-sky-300 font-bold">—</span>
+        </div>
+      </div>
+
+      <!-- Klare Legende -->
+      <div id="colorLegend" class="pt-3 border-t border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-slate-700 dark:text-slate-300">
+        <span id="legendUnit" class="font-bold text-slate-900 dark:text-white">[km/h]</span>
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span class="w-3 h-3 rounded-full bg-emerald-400 shrink-0 shadow-xs"></span>
+          <span id="legVal1">&lt;28</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span class="w-3 h-3 rounded-full bg-yellow-400 shrink-0 shadow-xs"></span>
+          <span id="legVal2">28–35</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span class="w-3 h-3 rounded-full bg-orange-400 shrink-0 shadow-xs"></span>
+          <span id="legVal3">35–45</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span class="w-3 h-3 rounded-full bg-red-600 shrink-0 shadow-xs"></span>
+          <span id="legVal4">&gt;45</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Stationen untereinander (Zustand wird gespeichert) -->
+    <section class="space-y-3 sm:space-y-4" aria-label="Stationen mit Verlauf">
+      <div id="stationRowsContainer" class="space-y-3 sm:space-y-4"></div>
+    </section>
+
+    <!-- Webcams -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900/95 border border-slate-300/90 dark:border-slate-700 p-3.5 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Webcams">
+      <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+        <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span>Webcams</span>
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <a href="https://seefeld.panomax.com/joch" data-popup-win="webcam_joch"
+          class="app-popup-link flex items-center justify-between gap-2 px-4 py-3.5 min-h-[54px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-sm font-semibold text-slate-900 dark:text-white transition active:scale-[0.98]">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Seefelder Joch</span>
+          </span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+        <a href="https://seefeld.panomax.com/arena365" data-popup-win="webcam_arena365"
+          class="app-popup-link flex items-center justify-between gap-2 px-4 py-3.5 min-h-[54px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-sm font-semibold text-slate-900 dark:text-white transition active:scale-[0.98]">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Arena 365</span>
+          </span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+        <a href="https://seefeld.panomax.com/toni-seelos-schanze" data-popup-win="webcam_schanze"
+          class="app-popup-link flex items-center justify-between gap-2 px-4 py-3.5 min-h-[54px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-sm font-semibold text-slate-900 dark:text-white transition active:scale-[0.98]">
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Toni-Seelos-Schanze</span>
+          </span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Prognose -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900/95 border border-slate-300/90 dark:border-slate-700 p-3.5 sm:p-5 shadow-sm dark:shadow-lg space-y-3" aria-label="Prognose">
+      <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+        <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+        </svg>
+        <span>Prognose</span>
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <a href="https://www.windy.com/47.329/11.187?radar,47.272,11.187,11,p:cities,m:eX1agtO" data-popup-win="prognose_windy"
+          class="app-popup-link flex items-center justify-between gap-2 px-4 py-3 min-h-[50px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-sm font-semibold text-slate-900 dark:text-white transition active:scale-[0.98]">
+          <span>Windy Seefeld</span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+        <a href="https://www.austrocontrol.at/flugwetter/index.php?id=550&lang=de" data-popup-win="prognose_austrocontrol"
+          class="app-popup-link flex items-center justify-between gap-2 px-4 py-3 min-h-[50px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-sm font-semibold text-slate-900 dark:text-white transition active:scale-[0.98]">
+          <span>Austrocontrol Flugwetter</span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+        <a href="https://wetter.orf.at/tirol/prognose" data-popup-win="prognose_orf"
+          class="app-popup-link flex items-center justify-between gap-2 px-4 py-3 min-h-[50px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-sm font-semibold text-slate-900 dark:text-white transition active:scale-[0.98]">
+          <span>ORF Prognose Tirol</span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+        <a href="https://xctherm.com/icon" data-popup-win="prognose_xctherm"
+          class="app-popup-link flex items-center justify-between gap-2 px-4 py-3 min-h-[50px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-sm font-semibold text-slate-900 dark:text-white transition active:scale-[0.98]">
+          <span>XC Therm Windprognose</span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+        <a href="https://meteo-parapente.com/v5/#/47.3411,11.2395,11" data-popup-win="prognose_meteoparapente"
+          class="app-popup-link flex items-center justify-between gap-2 px-4 py-3 min-h-[50px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-sm font-semibold text-slate-900 dark:text-white transition active:scale-[0.98]">
+          <span>Meteo parapente</span>
+          <svg class="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 7v12h12" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Info-Popover-Modal ("i" Button) -->
+  <div id="stationInfoModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="stationInfoTitle">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="stationInfoTitle" class="text-base font-bold text-slate-900 dark:text-white">Stationsdetails</h3>
+          <p id="stationInfoSubtitle" class="text-xs text-slate-600 dark:text-slate-400">—</p>
+        </div>
+        <button type="button" id="closeStationInfoBtn" class="w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-200 flex items-center justify-center text-base font-bold" aria-label="Schließen">
+          ✕
+        </button>
+      </div>
+      <div id="stationInfoBody" class="p-5 space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <script>
+    const OPEN_STATIONS_KEY = 'alpineWindOpenStations';
+    const AUTO_REFRESH_MS = 5 * 60 * 1000;
+    let autoRefreshTimer = null;
+    let lastRefreshMs = 0;
+
+    const UNIT_CONFIG = {
+      kmh: { label: 'km/h', factor: 1, decimals: 0 },
+      ms:  { label: 'm/s',  factor: 1 / 3.6, decimals: 1 },
+      kn:  { label: 'kn',   factor: 1 / 1.852, decimals: 1 },
+    };
+
+    const BASE_STATIONS = [
+      { id: 'patscherkofel', name: 'Patscherkofel', elevation: 2246, source: 'GeoSphere Austria / LWD Tirol', interval: '10 min', region: 'Tuxer Alpen', geosphereId: '11126' },
+      { id: 'seefeld_ort',   name: 'Seefeld Ort',   elevation: 1180, source: 'GeoSphere Austria TAWES',         interval: '10 min', region: 'Seefelder Plateau', geosphereId: '11119' },
+      { id: 'rosshuette',    name: 'Rosshütte',     elevation: 1760, source: 'LWD Tirol / lawinen.report',      interval: '10 min', region: 'Karwendel / Seefeld', geosphereId: null },
+      { id: 'hohe_munde',    name: 'Hohe Munde',    elevation: 2662, source: 'LWD Tirol / lawinen.report',      interval: '10 min', region: 'Mieminger Kette', geosphereId: null },
+      { id: 'gehrenspitze',  name: 'Gehrenspitze',  elevation: 2367, source: 'LWD Tirol / lawinen.report',      interval: '10 min', region: 'Wetterstein / Leutasch', geosphereId: null },
+      { id: 'zugspitze',     name: 'Zugspitze',     elevation: 2962, source: 'DWD Open Data',                   interval: '10 min', region: 'Wetterstein', geosphereId: null },
+    ];
+
+    const FIXED_ORDER = BASE_STATIONS.map((s) => s.id);
+
+    const STATION_ALIASES = {
+      'zugspitze': 'zugspitze',
+      'patscherkofel': 'patscherkofel',
+      'hohe munde': 'hohe_munde',
+      'hohe munde windstation': 'hohe_munde',
+      'trau1': 'hohe_munde',
+      'hohe_munde': 'hohe_munde',
+      'gehrenspitze': 'gehrenspitze',
+      'lpui1': 'gehrenspitze',
+      'rosshütte': 'rosshuette',
+      'rosshuette': 'rosshuette',
+      'sros1': 'rosshuette',
+      'seefeld ort': 'seefeld_ort',
+      'seefeld': 'seefeld_ort',
+      'seefeld_ort': 'seefeld_ort',
+    };
+
+    let state = {
+      theme: (localStorage.getItem('alpineWindTheme') === 'light' ? 'light' : 'dark'),
+      unit: 'kmh',
+      rangeHours: 6,
+      proxyUrl: localStorage.getItem('alpineWindProxyUrl') || '',
+      newestTimestamp: null,
+      timelineMs: [],
+      timeIndex: 0,
+      stations: createEmptyStations(),
+    };
+
+    let elevationChartInstance = null;
+    const stationChartInstances = new Map();
+    let latestViewStationsById = new Map();
+
+    function getSavedOpenStations() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(OPEN_STATIONS_KEY) || '[]');
+        return Array.isArray(raw) ? new Set(raw) : new Set();
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveOpenStations() {
+      const openIds = Array.from(
+        document.querySelectorAll('#stationRowsContainer details[data-station-id][open]')
+      ).map((el) => el.dataset.stationId);
+      localStorage.setItem(OPEN_STATIONS_KEY, JSON.stringify(openIds));
+    }
+
+    function restoreOpenStations() {
+      const openSet = getSavedOpenStations();
+      document.querySelectorAll('#stationRowsContainer details[data-station-id]').forEach((el) => {
+        el.open = openSet.has(el.dataset.stationId);
+        el.addEventListener('toggle', saveOpenStations);
+      });
+    }
+
+    function startAutoRefresh() {
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      autoRefreshTimer = setInterval(() => {
+        if (!document.hidden) {
+          lastRefreshMs = Date.now();
+          refreshData();
+        }
+      }, AUTO_REFRESH_MS);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && Date.now() - lastRefreshMs >= AUTO_REFRESH_MS) {
+          lastRefreshMs = Date.now();
+          refreshData();
+        }
+      });
+    }
+
+    function isFiniteNum(v) {
+      return typeof v === 'number' && Number.isFinite(v);
+    }
+
+    function formatElevation(meters) {
+      if (!isFiniteNum(meters)) return '—';
+      return `${Math.round(meters).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}m`;
+    }
+
+    function formatTimeLabel(isoOrMs) {
+      if (isoOrMs === null || isoOrMs === undefined || isoOrMs === '') return '—';
+      const d = isoOrMs instanceof Date ? isoOrMs : new Date(isoOrMs);
+      if (isNaN(d.getTime())) return '—';
+      return d.toLocaleString('de-AT', {
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      }) + ' Uhr';
+    }
+
+    function formatShortTime(isoOrMs) {
+      if (isoOrMs === null || isoOrMs === undefined || isoOrMs === '') return '—';
+      const d = isoOrMs instanceof Date ? isoOrMs : new Date(isoOrMs);
+      if (isNaN(d.getTime())) return '—';
+      return d.toLocaleString('de-AT', {
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+
+    function getLatestDataUpdateMs() {
+      let maxMs = state.newestTimestamp ? Date.parse(state.newestTimestamp) : NaN;
+      if (!Number.isFinite(maxMs)) maxMs = -Infinity;
+
+      state.stations.forEach((s) => {
+        if (s.lastMeasured) {
+          const ms = Date.parse(s.lastMeasured);
+          if (Number.isFinite(ms) && ms > maxMs) maxMs = ms;
+        }
+      });
+      return Number.isFinite(maxMs) ? maxMs : null;
+    }
+
+    function buildGlobalTimeline() {
+      const tsSet = new Set();
+      let maxMs = -Infinity;
+
+      state.stations.forEach((s) => {
+        if (s.history && Array.isArray(s.history.timesSeries)) {
+          s.history.timesSeries.forEach((t, i) => {
+            const ms = Date.parse(t);
+            if (!Number.isFinite(ms)) return;
+            const hasAnyVal =
+              isFiniteNum(s.history.avgSeries?.[i]) ||
+              isFiniteNum(s.history.gustSeries?.[i]) ||
+              isFiniteNum(s.history.dirSeries?.[i]);
+            if (hasAnyVal) {
+              tsSet.add(ms);
+              if (ms > maxMs) maxMs = ms;
+            }
+          });
+        }
+        if (s.lastMeasured) {
+          const ms = Date.parse(s.lastMeasured);
+          if (Number.isFinite(ms) && ms > maxMs) maxMs = ms;
+        }
+      });
+
+      if (!Number.isFinite(maxMs)) {
+        state.timelineMs = [];
+        state.timeIndex = 0;
+        return;
+      }
+
+      const cutoffMs = maxMs - state.rangeHours * 60 * 60 * 1000;
+      const sorted = Array.from(tsSet).filter((ms) => ms >= cutoffMs && ms <= maxMs).sort((a, b) => a - b);
+
+      state.timelineMs = sorted;
+      state.timeIndex = sorted.length > 0 ? sorted.length - 1 : 0;
+      const slider = document.getElementById('timeSlider');
+      slider.max = String(Math.max(0, sorted.length - 1));
+      slider.value = String(state.timeIndex);
+    }
+
+    function getStationPointsInRange(station) {
+      const h = station.history;
+      if (!h || !Array.isArray(h.timesSeries) || h.timesSeries.length === 0) {
+        return [];
+      }
+
+      const maxMs = state.timelineMs.length ? state.timelineMs[state.timelineMs.length - 1] : Date.parse(station.lastMeasured);
+      if (!Number.isFinite(maxMs)) return [];
+      const cutoffMs = maxMs - state.rangeHours * 60 * 60 * 1000;
+
+      const pts = [];
+      for (let i = 0; i < h.timesSeries.length; i++) {
+        const ms = Date.parse(h.timesSeries[i]);
+        if (!Number.isFinite(ms) || ms < cutoffMs || ms > maxMs) continue;
+        pts.push({
+          ms,
+          label: h.labels?.[i] || formatShortTime(ms),
+          exactTime: h.timesSeries[i],
+          avg: isFiniteNum(h.avgSeries?.[i]) ? h.avgSeries[i] : null,
+          gust: isFiniteNum(h.gustSeries?.[i]) ? h.gustSeries[i] : null,
+          dir: isFiniteNum(h.dirSeries?.[i]) ? h.dirSeries[i] : null,
+        });
+      }
+      pts.sort((a, b) => a.ms - b.ms);
+      return pts;
+    }
+
+    function computeTwoHourAverageByMs(points, anchorMs) {
+      if (!points.length || !Number.isFinite(anchorMs)) return { avg2h: null, gust2h: null };
+      const cutoffMs = anchorMs - 2 * 60 * 60 * 1000;
+      const avgVals = [];
+      const gustVals = [];
+
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        if (p.ms < cutoffMs || p.ms > anchorMs) continue;
+        if (isFiniteNum(p.avg)) avgVals.push(p.avg);
+        if (isFiniteNum(p.gust)) gustVals.push(p.gust);
+      }
+
+      return {
+        avg2h: avgVals.length ? avgVals.reduce((a, b) => a + b, 0) / avgVals.length : null,
+        gust2h: gustVals.length ? gustVals.reduce((a, b) => a + b, 0) / gustVals.length : null,
+      };
+    }
+
+    function getStationsAtSelectedTime() {
+      const anchorMs = state.timelineMs.length ? state.timelineMs[Math.min(state.timeIndex, state.timelineMs.length - 1)] : NaN;
+
+      return sortByFixedOrder(state.stations).map((s) => {
+        const pts = getStationPointsInRange(s);
+        if (!pts.length) {
+          return {
+            ...s,
+            points: [],
+            activePointIndex: -1,
+            avg2hKmh: isFiniteNum(s.avgKmh) ? s.avgKmh : null,
+            gust2hKmh: isFiniteNum(s.gustKmh) ? s.gustKmh : null,
+            displayTime: formatTimeLabel(s.lastMeasured),
+          };
+        }
+
+        let activeIdx = -1;
+        if (Number.isFinite(anchorMs)) {
+          for (let i = pts.length - 1; i >= 0; i--) {
+            if (pts[i].ms <= anchorMs) {
+              activeIdx = i;
+              break;
+            }
+          }
+        } else {
+          activeIdx = pts.length - 1;
+        }
+
+        const activePt = activeIdx >= 0 ? pts[activeIdx] : null;
+        const { avg2h, gust2h } = computeTwoHourAverageByMs(pts, Number.isFinite(anchorMs) ? anchorMs : pts[pts.length - 1].ms);
+
+        return {
+          ...s,
+          points: pts,
+          activePointIndex: activeIdx,
+          avgKmh: activePt ? activePt.avg : null,
+          gustKmh: activePt ? activePt.gust : null,
+          dirDeg: activePt ? activePt.dir : null,
+          avg2hKmh: avg2h,
+          gust2hKmh: gust2h,
+          displayTime: activePt ? formatTimeLabel(activePt.ms) : '—',
+        };
+      });
+    }
+
+    function createEmptyStations() {
+      return BASE_STATIONS.map((s) => ({
+        ...s,
+        avgKmh: null,
+        gustKmh: null,
+        dirDeg: null,
+        lastMeasured: null,
+        status: 'missing',
+        history: null,
+      }));
+    }
+
+    function sortByFixedOrder(list) {
+      return [...list].sort((a, b) => FIXED_ORDER.indexOf(a.id) - FIXED_ORDER.indexOf(b.id));
+    }
+
+    function formatWind(kmh, withUnit = true) {
+      if (!isFiniteNum(kmh)) return '—';
+      const cfg = UNIT_CONFIG[state.unit];
+      const val = (kmh * cfg.factor).toFixed(cfg.decimals).replace('.', ',');
+      return withUnit ? `${val} ${cfg.label}` : val;
+    }
+
+    // Farbcodierung: <28 grün, 28–35 gelb, 35–45 orange, >45 signalrot
+    function windColorMeta(kmh) {
+      if (!isFiniteNum(kmh)) return { label: '—', text: 'text-slate-500', bar: '#475569' };
+      if (kmh < 28)  return { label: 'Schwach', text: 'text-emerald-600 dark:text-emerald-400', bar: '#34d399' };
+      if (kmh <= 35) return { label: 'Mäßig',   text: 'text-yellow-600 dark:text-yellow-400',   bar: '#facc15' };
+      if (kmh <= 45) return { label: 'Stark',   text: 'text-orange-600 dark:text-orange-400',   bar: '#fb923c' };
+      return { label: 'Extrem', text: 'text-red-600 dark:text-red-500', bar: '#dc2626' };
+    }
+
+    function degToCompass(deg) {
+      if (!isFiniteNum(deg)) return '—';
+      const dirs = ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+      const normalized = ((deg % 360) + 360) % 360;
+      return dirs[Math.round(normalized / 22.5) % 16];
+    }
+
+    function windDegToArrowDeg(deg) {
+      return (((Number(deg) + 180) % 360) + 360) % 360;
+    }
+
+    function renderWindArrow(deg) {
+      if (!isFiniteNum(deg)) return '<span class="text-slate-500">–</span>';
+      const arrowDeg = windDegToArrowDeg(deg);
+      return `
+        <svg class="w-4 h-4 inline-block shrink-0 text-amber-600 dark:text-yellow-300"
+             style="transform: rotate(${arrowDeg}deg)"
+             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+             aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-5 5m5-5l5 5" />
+        </svg>
+      `;
+    }
+
+    function degToCardinal4(deg) {
+      const n = ((Number(deg) % 360) + 360) % 360;
+      if (n >= 315 || n < 45) return 'N';
+      if (n >= 45 && n < 135) return 'O';
+      if (n >= 135 && n < 225) return 'S';
+      return 'W';
+    }
+
+    function formatDirectionWithDeg(deg) {
+      if (!isFiniteNum(deg)) return '–';
+      const n = ((Math.round(deg) % 360) + 360) % 360;
+      return `${n}° ${degToCompass(n)}`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        info: 'bg-slate-900 border-sky-500/40 text-sky-200',
+        success: 'bg-slate-900 border-emerald-500/40 text-emerald-200',
+        warn: 'bg-slate-900 border-amber-500/40 text-amber-200',
+        error: 'bg-slate-900 border-red-600/50 text-red-200',
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl border shadow-xl text-xs font-medium ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function normalizeStationKey(raw) {
+      const cleaned = String(raw || '').trim().toLowerCase();
+      return STATION_ALIASES[cleaned] || cleaned;
+    }
+
+    function applyImportedJson(json, statusTag = 'live', notify = true) {
+      const list = Array.isArray(json) ? json : Array.isArray(json?.stations) ? json.stations : [];
+      if (!list.length) throw new Error('Keine Stationen in winddata.json gefunden.');
+
+      const next = createEmptyStations();
+      let matched = 0;
+
+      list.forEach((item) => {
+        const key = normalizeStationKey(item.id || item.name);
+        const target = next.find((s) => s.id === key);
+        if (!target) return;
+
+        const avg = isFiniteNum(item.avgKmh) ? Math.round(item.avgKmh) : null;
+        const gust = isFiniteNum(item.gustKmh) ? Math.round(item.gustKmh) : null;
+        const dir = isFiniteNum(item.dirDeg) ? Math.round(item.dirDeg) : null;
+        const measuredTime = item.time || item.lastMeasured || item.timestamp || null;
+
+        if (avg === null || !measuredTime) return;
+
+        target.avgKmh = avg;
+        target.gustKmh = gust;
+        target.dirDeg = dir;
+        target.lastMeasured = measuredTime;
+        target.source = item.source || target.source;
+        target.interval = item.interval || target.interval;
+        target.status = item.status === 'live' ? 'live' : statusTag;
+
+        const h = item.history;
+        if (h && Array.isArray(h.timesSeries) && h.timesSeries.length > 0 && Array.isArray(h.avgSeries)) {
+          target.history = h;
+        } else {
+          target.history = null;
+        }
+        matched++;
+      });
+
+      if (matched === 0) throw new Error('Keine Station mit gültiger Echtzeit-Messung und Messzeit gefunden.');
+
+      state.stations = sortByFixedOrder(next);
+      state.newestTimestamp = json?.timestamp || null;
+      buildGlobalTimeline();
+      renderAll();
+      if (notify) showToast(`${matched} Station(en) mit exakten Messzeiten geladen.`, 'success');
+      return { matched };
+    }
+
+    async function tryFetchLocalWindData() {
+      const res = await fetch(`winddata.json?t=${Date.now()}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return applyImportedJson(await res.json(), 'live', false);
+    }
+
+    async function tryFetchProxy(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return applyImportedJson(await res.json(), 'live', false);
+    }
+
+    async function tryFetchGeoSphereLive() {
+      const url = 'https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min?parameters=FF,DD&station_ids=11119,11126';
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const features = data?.features || [];
+      const timestamps = data?.timestamps || [];
+      const next = createEmptyStations();
+      let updated = 0;
+
+      features.forEach((feat) => {
+        const stId = String(feat?.properties?.station || '');
+        const params = feat?.properties?.parameters || {};
+        const ffList = params?.FF?.data || [];
+        const ddList = params?.DD?.data || [];
+
+        let ff = null, ts = null;
+        for (let i = ffList.length - 1; i >= 0; i--) {
+          if (isFiniteNum(ffList[i]) && timestamps[i]) {
+            ff = ffList[i];
+            ts = timestamps[i];
+            break;
+          }
+        }
+        const dd = ddList.length && isFiniteNum(ddList[ddList.length - 1]) ? ddList[ddList.length - 1] : null;
+        const target = next.find((s) => s.geosphereId === stId);
+        if (target && ff !== null && ts) {
+          target.avgKmh = Math.round(ff * 3.6);
+          target.gustKmh = null;
+          target.dirDeg = dd !== null ? Math.round(dd) : null;
+          target.lastMeasured = ts;
+          target.status = 'live';
+          target.history = null;
+          updated++;
+        }
+      });
+
+      if (updated > 0) {
+        state.stations = sortByFixedOrder(next);
+        state.newestTimestamp = null;
+        buildGlobalTimeline();
+        renderAll();
+      }
+      return updated;
+    }
+
+    async function refreshData() {
+      lastRefreshMs = Date.now();
+      const icon = document.getElementById('refreshIcon');
+      icon.classList.add('animate-spin');
+
+      try {
+        const { matched } = await tryFetchLocalWindData();
+        updateBanner('success', `Echtzeitdaten aus winddata.json geladen (${matched}/6 Stationen).`, 'Live (winddata.json)');
+        icon.classList.remove('animate-spin');
+        return;
+      } catch {}
+
+      if (state.proxyUrl) {
+        try {
+          const { matched } = await tryFetchProxy(state.proxyUrl);
+          updateBanner('success', `Echtzeitdaten vom Proxy geladen (${matched}/6 Stationen).`, 'Live (Proxy)');
+          icon.classList.remove('animate-spin');
+          return;
+        } catch {}
+      }
+
+      try {
+        const geoCount = await tryFetchGeoSphereLive();
+        if (geoCount > 0) {
+          updateBanner('info', `Nur GeoSphere-Echtzeitdaten verfügbar (${geoCount} Stationen). Keine Demo-Fallbacks.`, 'Teil-Live');
+          icon.classList.remove('animate-spin');
+          return;
+        }
+      } catch {}
+
+      state.stations = createEmptyStations();
+      state.newestTimestamp = null;
+      state.timelineMs = [];
+      state.timeIndex = 0;
+      updateBanner('warn', 'Keine Echtzeitdaten verfügbar (winddata.json/Proxy/API nicht erreichbar). Demo-Fallbacks sind deaktiviert.', 'Keine Daten');
+      renderAll();
+      icon.classList.remove('animate-spin');
+    }
+
+    function updateBanner(tone, text, badgeLabel) {
+      const banner = document.getElementById('statusBanner');
+      const bannerText = document.getElementById('statusBannerText');
+      const badge = document.getElementById('headerStatusBadge');
+      const map = {
+        success: ['border-emerald-500/25 bg-emerald-500/10 text-emerald-200', 'bg-emerald-400'],
+        info:    ['border-sky-500/25 bg-sky-500/10 text-sky-200', 'bg-sky-400'],
+        warn:    ['border-amber-500/25 bg-amber-500/10 text-amber-200', 'bg-amber-400'],
+      };
+      const [cls, dot] = map[tone] || ['border-slate-800 bg-slate-900/80 text-slate-300', 'bg-slate-400'];
+      if (banner) banner.className = `rounded-2xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm ${cls}`;
+      if (bannerText) bannerText.textContent = text;
+      if (badge) {
+        badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium ${cls}`;
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot} status-pulse"></span>${badgeLabel}`;
+      }
+    }
+
+    function setRangeHours(hours) {
+      state.rangeHours = [6, 12, 24, 48].includes(hours) ? hours : 6;
+      buildGlobalTimeline();
+
+      document.querySelectorAll('.range-btn').forEach((btn) => {
+        const active = Number(btn.dataset.range) === state.rangeHours;
+        btn.className = active
+          ? 'range-btn flex-1 sm:flex-none px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold transition-all bg-sky-500 text-slate-950 shadow'
+          : 'range-btn flex-1 sm:flex-none px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white';
+      });
+
+      const rangeNote = document.getElementById('stationChartRangeNote');
+      if (rangeNote) rangeNote.textContent = `Zeitfenster: ${state.rangeHours} h`;
+      renderAll();
+    }
+
+    function openStationInfoModal(stationId) {
+      const s = latestViewStationsById.get(stationId);
+      if (!s) return;
+
+      document.getElementById('stationInfoTitle').textContent = s.name;
+      document.getElementById('stationInfoSubtitle').textContent = `${formatElevation(s.elevation)} · ${s.region}`;
+
+      const statusText = s.status === 'live' ? 'Live (Echtzeit)' : 'Keine Daten';
+      const rows = [
+        ['Quelle', s.source],
+        ['Intervall', s.interval],
+        ['Messzeitpunkt (aktiv)', s.displayTime],
+        ['Letzte Messung (Roh)', formatTimeLabel(s.lastMeasured)],
+        ['Messpunkte im Zeitraum', `${s.points.length} (${state.rangeHours} h)`],
+        ['Windrichtung', degToCompass(s.dirDeg)],
+        ['Status', statusText],
+      ];
+
+      document.getElementById('stationInfoBody').innerHTML = rows.map(([k, v]) => `
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-2.5 last:border-b-0 last:pb-0">
+          <span class="text-slate-900 dark:text-slate-400 text-xs font-semibold">${k}</span>
+          <span class="text-slate-700 dark:text-slate-100 text-xs font-mono text-right">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('stationInfoModal').classList.remove('hidden');
+    }
+
+    function closeStationInfoModal() {
+      document.getElementById('stationInfoModal').classList.add('hidden');
+    }
+
+    function renderAll() {
+      const lastLbl = document.getElementById('lastUpdatedLabel');
+      if (lastLbl) lastLbl.textContent = `Messzeit: ${formatTimeLabel(state.newestTimestamp)}`;
+      const viewStations = getStationsAtSelectedTime();
+      latestViewStationsById = new Map(viewStations.map((s) => [s.id, s]));
+
+      renderHeaderUpdateTime();
+      renderTimeSliderMeta();
+      renderLegend();
+      renderKPIs(viewStations);
+      renderStationRows(viewStations);
+      renderBarChart(viewStations);
+      renderStationCharts(viewStations);
+    }
+
+    function renderHeaderUpdateTime() {
+      const el = document.getElementById('headerLastUpdate');
+      if (!el) return;
+      const latestMs = getLatestDataUpdateMs();
+      el.textContent = latestMs ? formatTimeLabel(latestMs) : '—';
+    }
+
+    function renderTimeSliderMeta() {
+      const list = state.timelineMs;
+      const selectedEl = document.getElementById('timeSliderSelectedTime');
+
+      if (list.length > 0) {
+        const clampedIdx = Math.max(0, Math.min(state.timeIndex, list.length - 1));
+        const lastIdx = list.length - 1;
+        document.getElementById('timeLabelStart').textContent = formatShortTime(list[0]);
+        document.getElementById('timeLabelEnd').textContent = formatShortTime(list[lastIdx]);
+        if (selectedEl) selectedEl.textContent = formatTimeLabel(list[clampedIdx]);
+      } else {
+        document.getElementById('timeLabelStart').textContent = '—';
+        document.getElementById('timeLabelEnd').textContent = '—';
+        if (selectedEl) selectedEl.textContent = '—';
+      }
+    }
+
+    function renderKPIs(viewStations) {
+      if (!document.getElementById('kpiMaxGustValue')) return;
+      const withGust = viewStations.filter((s) => isFiniteNum(s.gustKmh)).sort((a, b) => b.gustKmh - a.gustKmh);
+      const withAvg  = viewStations.filter((s) => isFiniteNum(s.avgKmh)).sort((a, b) => b.avgKmh - a.avgKmh);
+      const valley = viewStations.find((s) => s.id === 'seefeld_ort');
+
+      if (withGust.length) {
+        const maxG = withGust[0];
+        document.getElementById('kpiMaxGustValue').innerHTML = `<span class="${windColorMeta(maxG.gustKmh).text}">${formatWind(maxG.gustKmh)}</span>`;
+        document.getElementById('kpiMaxGustMeta').textContent = `${maxG.name} · ${degToCompass(maxG.dirDeg)}`;
+      } else {
+        document.getElementById('kpiMaxGustValue').textContent = '—';
+        document.getElementById('kpiMaxGustMeta').textContent = 'Keine Echtzeitdaten';
+      }
+
+      if (withAvg.length) {
+        const maxA = withAvg[0];
+        document.getElementById('kpiMaxAvgValue').textContent = formatWind(maxA.avgKmh);
+        document.getElementById('kpiMaxAvgMeta').textContent = `${maxA.name} (${formatElevation(maxA.elevation)})`;
+      } else {
+        document.getElementById('kpiMaxAvgValue').textContent = '—';
+        document.getElementById('kpiMaxAvgMeta').textContent = 'Keine Echtzeitdaten';
+      }
+
+      if (withGust.length && valley && isFiniteNum(valley.gustKmh)) {
+        const spread = withGust[0].gustKmh - valley.gustKmh;
+        document.getElementById('kpiSpreadValue').textContent = `${spread >= 0 ? '+' : ''}${formatWind(spread)}`;
+        document.getElementById('kpiSpreadMeta').textContent = `Gegenüber ${valley.name}`;
+      } else {
+        document.getElementById('kpiSpreadValue').textContent = '—';
+        document.getElementById('kpiSpreadMeta').textContent = 'Keine Echtzeitdaten';
+      }
+
+      const liveCount = state.stations.filter((s) => s.status === 'live').length;
+      document.getElementById('kpiSourceStatus').textContent = `${liveCount}/6 Live`;
+      document.getElementById('kpiSourceMeta').textContent = `Einheit: ${UNIT_CONFIG[state.unit].label} · ${state.rangeHours} h`;
+    }
+
+    function renderStationRows(viewStations) {
+      const container = document.getElementById('stationRowsContainer');
+      const unitLabel = UNIT_CONFIG[state.unit].label;
+
+      container.innerHTML = viewStations.map((s) => {
+        const avgMeta    = windColorMeta(s.avgKmh);
+        const gustMeta   = windColorMeta(s.gustKmh);
+        const avg2hMeta  = windColorMeta(s.avg2hKmh);
+        const gust2hMeta = windColorMeta(s.gust2hKmh);
+        const statusDot  = s.status === 'live' ? 'bg-emerald-400' : 'bg-slate-500';
+        const statusTitle = s.status === 'live' ? 'Live' : 'Keine Daten';
+
+        return `
+          <details data-station-id="${s.id}" class="group rounded-2xl bg-white dark:bg-slate-900/95 border border-slate-300/90 dark:border-slate-700 shadow-sm dark:shadow-lg overflow-hidden">
+            <summary class="cursor-pointer list-none p-3.5 sm:p-5 bg-slate-50/80 dark:bg-slate-950/40 select-none">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">${s.name}</h3>
+                      <span class="w-2.5 h-2.5 rounded-full ${statusDot} shrink-0" title="${statusTitle}"></span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 font-mono truncate">${formatElevation(s.elevation)} · ${s.region}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" data-info-station="${s.id}"
+                      class="station-info-btn shrink-0 w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-sky-500/20 border border-slate-300 dark:border-slate-600 hover:border-sky-500/60 text-sky-700 dark:text-sky-300 text-xs font-bold flex items-center justify-center transition active:scale-95"
+                      aria-label="Stationsinfo für ${s.name} öffnen" title="Quelle, Intervall, Messzeit & Messpunkte">
+                      i
+                    </button>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] sm:min-h-[32px] rounded-full bg-sky-500/15 dark:bg-sky-500/20 border border-sky-500/50 text-sky-700 dark:text-sky-300 text-xs font-bold tracking-wide transition group-hover:bg-sky-500/25">
+                      <span class="toggle-label-more">Verlauf</span>
+                      <span class="toggle-label-less">Weniger</span>
+                      <svg class="w-4 h-4 stroke-[2.6] group-open:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Mobile: 3 große Hauptwerte oben, 2 Ø-Werte darunter | Desktop: 5 in einer Reihe -->
+                <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 text-center">
+                  <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-2.5 sm:p-2.5 min-w-0">
+                    <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Wind</div>
+                    <div class="mt-0.5 text-lg sm:text-base font-extrabold tabular-nums leading-tight ${avgMeta.text}">${formatWind(s.avgKmh, false)}</div>
+                  </div>
+                  <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-2.5 sm:p-2.5 min-w-0">
+                    <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Böen</div>
+                    <div class="mt-0.5 text-lg sm:text-base font-extrabold tabular-nums leading-tight ${gustMeta.text}">${formatWind(s.gustKmh, false)}</div>
+                  </div>
+                  <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-2.5 sm:p-2.5 min-w-0">
+                    <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Richtung</div>
+                    <div class="mt-0.5 text-base font-bold font-mono text-amber-600 dark:text-yellow-300 flex items-center justify-center gap-1 leading-tight">
+                      ${renderWindArrow(s.dirDeg)}
+                      <span>${degToCompass(s.dirDeg)}</span>
+                    </div>
+                  </div>
+
+                  <!-- 2h Ø Werte: auf Mobile sauber in einer Zweier-Zeile darunter -->
+                  <div class="col-span-3 sm:col-span-2 grid grid-cols-2 gap-2">
+                    <div class="rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/80 px-2.5 py-2 sm:p-2.5 flex sm:flex-col items-center justify-between sm:justify-center gap-1 min-w-0">
+                      <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">2h Ø</div>
+                      <div class="text-sm sm:text-base font-extrabold tabular-nums ${avg2hMeta.text}">${formatWind(s.avg2hKmh, false)}</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/80 px-2.5 py-2 sm:p-2.5 flex sm:flex-col items-center justify-between sm:justify-center gap-1 min-w-0">
+                      <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">2h Ø Bö</div>
+                      <div class="text-sm sm:text-base font-extrabold tabular-nums ${gust2hMeta.text}">${formatWind(s.gust2hKmh, false)}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </summary>
+
+            <!-- Unterer Bereich mit Diagramm -->
+            <div class="p-3 sm:p-4 bg-slate-50 dark:bg-[#070b12] border-t border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-2.5">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs px-1">
+                  <span class="text-emerald-700 dark:text-emerald-300 font-semibold">Windverlauf (${unitLabel})</span>
+                  <span class="text-[11px] text-red-600 dark:text-red-400 font-medium">ab 60 rot markiert</span>
+                </div>
+                <div class="relative h-36 sm:h-40 w-full">
+                  <canvas id="chart-${s.id}"></canvas>
+                </div>
+                <div class="relative h-24 sm:h-28 w-full pt-1.5 border-t border-slate-300/80 dark:border-slate-700">
+                  <canvas id="chart-dir-${s.id}"></canvas>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-xs text-slate-700 dark:text-slate-300 pt-2 border-t border-slate-300 dark:border-slate-700">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span class="w-2.5 h-2.5 rounded-xs bg-[#00f5d4]"></span>
+                    <span>Wind:</span><strong id="hoverAvg-${s.id}" class="font-mono tabular-nums text-slate-900 dark:text-white">–</strong>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span class="w-2.5 h-2.5 rounded-xs bg-[#fb923c]"></span>
+                    <span>Böen:</span><strong id="hoverGust-${s.id}" class="font-mono tabular-nums text-slate-900 dark:text-white">–</strong>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span class="w-2.5 h-2.5 rounded-xs bg-[#facc15]"></span>
+                    <span>Richtung:</span><strong id="hoverDir-${s.id}" class="font-mono tabular-nums text-slate-900 dark:text-white">–</strong>
+                  </span>
+                </div>
+                <strong id="hoverTime-${s.id}" class="font-mono tabular-nums text-slate-600 dark:text-slate-300 shrink-0 whitespace-nowrap">–</strong>
+              </div>
+            </div>
+          </details>
+        `;
+      }).join('');
+
+      restoreOpenStations();
+
+      container.querySelectorAll('.station-info-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openStationInfoModal(btn.dataset.infoStation);
+        });
+      });
+    }
+
+    function createAxisCodingGradient(chart, factor, alpha = 0.92) {
+      const xScale = chart?.scales?.x;
+      const area = chart?.chartArea;
+      if (!xScale || !area) return `rgba(52, 211, 153, ${alpha})`;
+
+      const x0 = xScale.getPixelForValue(xScale.min);
+      const x1 = xScale.getPixelForValue(xScale.max);
+      if (!Number.isFinite(x0) || !Number.isFinite(x1) || x1 <= x0) {
+        return `rgba(52, 211, 153, ${alpha})`;
+      }
+
+      const grad = chart.ctx.createLinearGradient(x0, 0, x1, 0);
+      const rgba = (r, g, b) => `rgba(${r}, ${g}, ${b}, ${alpha})`;
+
+      const toStop = (kmh) => {
+        const px = xScale.getPixelForValue(kmh * factor);
+        return Math.max(0, Math.min(1, (px - x0) / (x1 - x0)));
+      };
+
+      const s28 = toStop(28);
+      const s35 = toStop(35);
+      const s45 = toStop(45);
+
+      grad.addColorStop(0,   rgba(52, 211, 153));
+      grad.addColorStop(s28, rgba(52, 211, 153));
+      grad.addColorStop(s28, rgba(250, 204, 21));
+      grad.addColorStop(s35, rgba(250, 204, 21));
+      grad.addColorStop(s35, rgba(251, 146, 60));
+      grad.addColorStop(s45, rgba(251, 146, 60));
+      grad.addColorStop(s45, rgba(220, 38, 38));
+      grad.addColorStop(1,   rgba(220, 38, 38));
+
+      return grad;
+    }
+
+    function renderLegend() {
+      const cfg = UNIT_CONFIG[state.unit];
+      const uEl = document.getElementById('legendUnit');
+      if (!uEl) return;
+      const fmt = (kmh) => (kmh * cfg.factor).toFixed(cfg.decimals).replace('.', ',');
+      uEl.textContent = `[${cfg.label}]`;
+      document.getElementById('legVal1').textContent = `<${fmt(28)}`;
+      document.getElementById('legVal2').textContent = `${fmt(28)}–${fmt(35)}`;
+      document.getElementById('legVal3').textContent = `${fmt(35)}–${fmt(45)}`;
+      document.getElementById('legVal4').textContent = `>${fmt(45)}`;
+    }
+
+    function renderBarChart(viewStations) {
+      const barCanvas = document.getElementById('elevationBarChart');
+      if (!barCanvas) return;
+      const cfg = UNIT_CONFIG[state.unit];
+      const toUnitOrNull = (v) => (isFiniteNum(v) ? Number((v * cfg.factor).toFixed(cfg.decimals)) : null);
+      const avgValues = viewStations.map((s) => toUnitOrNull(s.avgKmh));
+      const gustValues = viewStations.map((s) => toUnitOrNull(s.gustKmh));
+
+      const barCtx = barCanvas.getContext('2d');
+      if (elevationChartInstance) elevationChartInstance.destroy();
+
+      elevationChartInstance = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels: viewStations.map((s) => `${s.name} (${formatElevation(s.elevation)})`),
+          datasets: [
+            {
+              label: `Mittelwind (${cfg.label})`,
+              data: avgValues,
+              backgroundColor(context) {
+                const { chart, dataIndex } = context;
+                if (!isFiniteNum(avgValues[dataIndex])) return 'rgba(71, 85, 105, 0.45)';
+                return createAxisCodingGradient(chart, cfg.factor, 0.95);
+              },
+              borderWidth: 0,
+              borderRadius: 6,
+            },
+            {
+              label: `Windspitze / Böe (${cfg.label})`,
+              data: gustValues,
+              backgroundColor(context) {
+                const { chart, dataIndex } = context;
+                if (!isFiniteNum(gustValues[dataIndex])) return 'rgba(71, 85, 105, 0.3)';
+                return createAxisCodingGradient(chart, cfg.factor, 0.58);
+              },
+              borderColor: 'rgba(220, 38, 38, 0.9)',
+              borderWidth: 1.2,
+              borderRadius: 6,
+            },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                color: state.theme === 'dark' ? '#ffffff' : '#0f172a',
+                font: { size: 11, weight: '600' },
+                generateLabels(chart) {
+                  const fc = state.theme === 'dark' ? '#ffffff' : '#0f172a';
+                  return [
+                    { text: `Mittelwind (${cfg.label})`, fillStyle: 'rgba(52, 211, 153, 0.95)', strokeStyle: 'transparent', lineWidth: 0, fontColor: fc, hidden: !chart.isDatasetVisible(0), datasetIndex: 0 },
+                    { text: `Windspitze / Böe (${cfg.label})`, fillStyle: 'rgba(250, 204, 21, 0.58)', strokeStyle: 'rgba(220, 38, 38, 0.9)', lineWidth: 1.2, fontColor: fc, hidden: !chart.isDatasetVisible(1), datasetIndex: 1 },
+                  ];
+                },
+              },
+              onClick(_e, legendItem, legend) {
+                const idx = legendItem.datasetIndex;
+                const chart = legend.chart;
+                chart.setDatasetVisibility(idx, !chart.isDatasetVisible(idx));
+                chart.update();
+              },
+            },
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#94a3b8' } },
+            y: { grid: { display: false }, ticks: { color: state.theme === 'dark' ? '#e2e8f0' : '#1e293b' } },
+          },
+        },
+      });
+    }
+
+    function formatDayChangeArrow(ms) {
+      const d = new Date(ms);
+      if (isNaN(d.getTime())) return '';
+      return '→ ' + d.toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit' });
+    }
+
+    function getDayBoundaries(minMs, maxMs) {
+      const boundaries = [];
+      const start = new Date(minMs);
+      start.setHours(24, 0, 0, 0);
+      let t = start.getTime();
+      while (t <= maxMs) {
+        boundaries.push(t);
+        t += 24 * 60 * 60 * 1000;
+      }
+      return boundaries;
+    }
+
+    function renderStationCharts(viewStations) {
+      const cfg = UNIT_CONFIG[state.unit];
+      const toUnitOrNull = (v) => (isFiniteNum(v) ? Number((v * cfg.factor).toFixed(cfg.decimals)) : null);
+
+      const maxMs = state.timelineMs.length ? state.timelineMs[state.timelineMs.length - 1] : Date.now();
+      const minMs = maxMs - state.rangeHours * 60 * 60 * 1000;
+      const anchorMs = state.timelineMs.length
+        ? state.timelineMs[Math.min(state.timeIndex, state.timelineMs.length - 1)]
+        : maxMs;
+      const dayBoundaries = getDayBoundaries(minMs, maxMs);
+
+      stationChartInstances.forEach((inst) => inst.destroy());
+      stationChartInstances.clear();
+
+      const makeDayChangePlugin = (showLabels) => ({
+        id: showLabels ? 'dayChangeWithLabels' : 'dayChangeLinesOnly',
+        beforeDatasetsDraw(chart) {
+          const xScale = chart.scales.x;
+          const area = chart.chartArea;
+          if (!xScale || !area) return;
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.strokeStyle = state.theme === 'dark' ? 'rgba(148, 163, 184, 0.45)' : 'rgba(71, 85, 105, 0.45)';
+          ctx.lineWidth = 1.2;
+          dayBoundaries.forEach((bMs) => {
+            const xPx = xScale.getPixelForValue(bMs);
+            if (xPx < area.left || xPx > area.right) return;
+            ctx.beginPath();
+            ctx.moveTo(xPx, area.top);
+            ctx.lineTo(xPx, area.bottom);
+            ctx.stroke();
+          });
+          ctx.restore();
+        },
+        afterDraw(chart) {
+          if (!showLabels) return;
+          const xScale = chart.scales.x;
+          const area = chart.chartArea;
+          if (!xScale || !area) return;
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.fillStyle = state.theme === 'dark' ? '#e2e8f0' : '#0f172a';
+          ctx.font = '600 10px monospace';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          dayBoundaries.forEach((bMs) => {
+            const xPx = xScale.getPixelForValue(bMs);
+            if (xPx < area.left || xPx > area.right) return;
+            ctx.fillText(formatDayChangeArrow(bMs), xPx + 4, area.bottom + 4);
+          });
+          ctx.restore();
+        },
+      });
+
+      const thresholdLinesPlugin = {
+        id: 'thresholdLines',
+        beforeDatasetsDraw(chart) {
+          const yScale = chart.scales.y;
+          const area = chart.chartArea;
+          if (!yScale || !area) return;
+
+          const ctx = chart.ctx;
+          ctx.save();
+
+          // Leichte rote Hinterlegung der Fläche ab 60 km/h
+          const y60 = 60 * cfg.factor;
+          if (y60 < yScale.max) {
+            const topPx = area.top;
+            const bottomPx = Math.min(area.bottom, Math.max(area.top, yScale.getPixelForValue(y60)));
+            if (bottomPx > topPx) {
+              ctx.fillStyle = state.theme === 'dark'
+                ? 'rgba(220, 38, 38, 0.16)'
+                : 'rgba(220, 38, 38, 0.11)';
+              ctx.fillRect(area.left, topPx, area.right - area.left, bottomPx - topPx);
+            }
+          }
+
+          const thresholds = [
+            { kmh: 28, color: 'rgba(250, 204, 21, 0.55)' },
+            { kmh: 35, color: 'rgba(251, 146, 60, 0.55)' },
+            { kmh: 45, color: 'rgba(220, 38, 38, 0.65)' },
+          ];
+
+          ctx.lineWidth = 0.9;
+          ctx.setLineDash([4, 4]);
+          thresholds.forEach((t) => {
+            const val = t.kmh * cfg.factor;
+            if (val < yScale.min || val > yScale.max) return;
+            const yPx = yScale.getPixelForValue(val);
+            ctx.beginPath();
+            ctx.strokeStyle = t.color;
+            ctx.moveTo(area.left, yPx);
+            ctx.lineTo(area.right, yPx);
+            ctx.stroke();
+          });
+          ctx.restore();
+        },
+      };
+
+      const cardinalTicks = [
+        { deg: 0, label: 'N' },
+        { deg: 90, label: 'O' },
+        { deg: 180, label: 'S' },
+        { deg: 270, label: 'W' },
+        { deg: 360, label: 'N' },
+      ];
+
+      const SHARED_Y_AXIS_WIDTH = 38;
+      const SHARED_RIGHT_PAD = 18;
+
+      viewStations.forEach((s) => {
+        const windCanvas = document.getElementById(`chart-${s.id}`);
+        const dirCanvas = document.getElementById(`chart-dir-${s.id}`);
+        if (!windCanvas || !dirCanvas) return;
+
+        const pts = s.points || [];
+        const avgData = pts.map((p) => ({ x: p.ms, y: toUnitOrNull(p.avg) }));
+        const gustData = pts.map((p) => ({ x: p.ms, y: toUnitOrNull(p.gust) }));
+        const dirData = pts.map((p) => ({
+          x: p.ms,
+          y: isFiniteNum(p.dir) ? ((p.dir % 360) + 360) % 360 : null,
+        }));
+        const activeIdx = s.activePointIndex;
+
+        const maxObservedKmh = Math.max(
+          0,
+          ...pts.map((p) => p.avg).filter(isFiniteNum),
+          ...pts.map((p) => p.gust).filter(isFiniteNum)
+        );
+        const yMaxKmh = maxObservedKmh < 70 ? 70 : maxObservedKmh * 1.15;
+        const windStep = state.unit === 'kmh' ? 10 : Math.max(5, Math.ceil((yMaxKmh * cfg.factor) / 70) * 10);
+        const yMaxUnit = Math.ceil((yMaxKmh * cfg.factor) / windStep) * windStep;
+
+        let hoverIdx = activeIdx;
+        let syncingHover = false;
+
+        const directionArrowsPlugin = {
+          id: `directionArrows-${s.id}`,
+          afterDatasetsDraw(chart) {
+            const xScale = chart.scales.x;
+            const yScale = chart.scales.y;
+            const area = chart.chartArea;
+            if (!xScale || !yScale || !area) return;
+            const ctx = chart.ctx;
+
+            const step = Math.max(1, Math.ceil(pts.length / 36));
+            for (let i = 0; i < pts.length; i += step) {
+              const pt = pts[i];
+              if (!isFiniteNum(pt.dir)) continue;
+              const deg = ((pt.dir % 360) + 360) % 360;
+              const arrowDeg = windDegToArrowDeg(deg);
+              const xPx = xScale.getPixelForValue(pt.ms);
+              const yPx = yScale.getPixelForValue(deg);
+              if (xPx < area.left || xPx > area.right || yPx < area.top || yPx > area.bottom) continue;
+
+              const isHovered = i === hoverIdx;
+              ctx.save();
+              ctx.translate(xPx, yPx);
+              ctx.rotate((arrowDeg * Math.PI) / 180);
+              ctx.strokeStyle = isHovered ? '#fef08a' : '#facc15';
+              ctx.fillStyle = isHovered ? '#fef08a' : '#facc15';
+              ctx.lineWidth = isHovered ? 2 : 1.5;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+
+              const len = isHovered ? 6 : 4.5;
+              ctx.beginPath();
+              ctx.moveTo(0, len);
+              ctx.lineTo(0, -len);
+              ctx.moveTo(-2.8, -len + 3);
+              ctx.lineTo(0, -len);
+              ctx.lineTo(2.8, -len + 3);
+              ctx.stroke();
+
+              ctx.rotate((-arrowDeg * Math.PI) / 180);
+              ctx.font = '700 8px monospace';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'bottom';
+              if (isHovered) {
+                ctx.fillText(degToCompass(deg), 0, -len - 2);
+              }
+              ctx.restore();
+            }
+          },
+        };
+
+        const hoverGuidePlugin = {
+          id: `hoverGuide-${s.id}`,
+          afterDatasetsDraw(chart) {
+            const xScale = chart.scales.x;
+            const area = chart.chartArea;
+            if (!xScale || !area) return;
+            const ctx = chart.ctx;
+
+            if (Number.isFinite(anchorMs)) {
+              const aPx = xScale.getPixelForValue(anchorMs);
+              if (aPx >= area.left && aPx <= area.right) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.setLineDash([2, 2]);
+                ctx.strokeStyle = 'rgba(248, 250, 252, 0.45)';
+                ctx.lineWidth = 1;
+                ctx.moveTo(aPx, area.top);
+                ctx.lineTo(aPx, area.bottom);
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+
+            if (hoverIdx >= 0 && hoverIdx < pts.length) {
+              const hMs = pts[hoverIdx].ms;
+              const hPx = xScale.getPixelForValue(hMs);
+              if (hPx >= area.left && hPx <= area.right) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.setLineDash([]);
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+                ctx.lineWidth = 1.25;
+                ctx.moveTo(hPx, area.top);
+                ctx.lineTo(hPx, area.bottom);
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+          },
+        };
+
+        const setElWithFlash = (el, nextText, animate) => {
+          if (!el) return;
+          const prevText = el.textContent;
+          el.textContent = nextText;
+          if (animate && prevText !== nextText) {
+            el.classList.remove('value-flash');
+            void el.offsetWidth;
+            el.classList.add('value-flash');
+          }
+        };
+
+        const setReadout = (idx, animate = false) => {
+          const tEl = document.getElementById(`hoverTime-${s.id}`);
+          const aEl = document.getElementById(`hoverAvg-${s.id}`);
+          const gEl = document.getElementById(`hoverGust-${s.id}`);
+          const dEl = document.getElementById(`hoverDir-${s.id}`);
+          if (!tEl) return;
+
+          if (idx === null || idx < 0 || idx >= pts.length) {
+            setElWithFlash(tEl, '–', animate);
+            setElWithFlash(aEl, '–', animate);
+            setElWithFlash(gEl, '–', animate);
+            setElWithFlash(dEl, '–', animate);
+            return;
+          }
+          const pt = pts[idx];
+          setElWithFlash(tEl, formatShortTime(pt.ms), animate);
+          setElWithFlash(aEl, isFiniteNum(pt.avg) ? formatWind(pt.avg) : '–', animate);
+          setElWithFlash(gEl, isFiniteNum(pt.gust) ? formatWind(pt.gust) : '–', animate);
+          setElWithFlash(dEl, isFiniteNum(pt.dir) ? formatDirectionWithDeg(pt.dir) : '–', animate);
+        };
+        setReadout(activeIdx, false);
+
+        let windChart = null;
+        let dirChart = null;
+
+        const syncPairHover = (idx) => {
+          if (syncingHover) return;
+          syncingHover = true;
+          hoverIdx = idx;
+          setReadout(idx, true);
+
+          const validIdx = idx >= 0 && idx < pts.length ? idx : null;
+          const windActive = validIdx !== null ? [{ datasetIndex: 0, index: validIdx }, { datasetIndex: 1, index: validIdx }] : [];
+          const dirActive = validIdx !== null ? [{ datasetIndex: 0, index: validIdx }] : [];
+
+          if (windChart) {
+            windChart.setActiveElements(windActive);
+            windChart.update('none');
+          }
+          if (dirChart) {
+            dirChart.setActiveElements(dirActive);
+            dirChart.update('none');
+          }
+          syncingHover = false;
+        };
+
+        windChart = new Chart(windCanvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            datasets: [
+              {
+                label: 'Wind',
+                data: avgData,
+                borderColor: '#00f5d4',
+                backgroundColor: '#00f5d4',
+                borderWidth: 1.5,
+                spanGaps: false,
+                tension: 0.2,
+                pointRadius: 0,
+                pointHoverRadius: 4,
+              },
+              {
+                label: 'Böen',
+                data: gustData,
+                borderColor: '#fb923c',
+                backgroundColor: '#fb923c',
+                borderWidth: 1.2,
+                spanGaps: false,
+                tension: 0.2,
+                pointRadius: 0,
+                pointHoverRadius: 4,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            layout: { padding: { left: 0, right: SHARED_RIGHT_PAD, top: 2, bottom: 0 } },
+            interaction: { mode: 'index', axis: 'x', intersect: false },
+            onHover(_event, elements) {
+              const idx = elements?.length ? elements[0].index : null;
+              if (idx !== null && idx !== undefined) {
+                syncPairHover(idx);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: false },
+            },
+            scales: {
+              x: {
+                type: 'linear',
+                min: minMs,
+                max: maxMs,
+                bounds: 'ticks',
+                offset: false,
+                display: true,
+                border: { display: false },
+                afterFit(axis) { axis.height = 0; },
+                grid: {
+                  color: 'rgba(148,163,184,0.08)',
+                  drawTicks: false,
+                },
+                ticks: {
+                  display: false,
+                  autoSkip: true,
+                  maxTicksLimit: 6,
+                },
+              },
+              y: {
+                min: 0,
+                max: yMaxUnit,
+                afterFit(axis) { axis.width = SHARED_Y_AXIS_WIDTH; },
+                grid: { color: 'rgba(148,163,184,0.12)' },
+                afterBuildTicks(axis) {
+                  const ticks = [];
+                  for (let v = 0; v <= yMaxUnit; v += windStep) ticks.push({ value: v });
+                  axis.ticks = ticks;
+                },
+                ticks: {
+                  color: state.theme === 'dark' ? '#2dd4bf' : '#0f766e',
+                  autoSkip: false,
+                  padding: 4,
+                  font: { size: 10, family: 'monospace' },
+                },
+              },
+            },
+          },
+          plugins: [thresholdLinesPlugin, makeDayChangePlugin(false), hoverGuidePlugin],
+        });
+
+        dirChart = new Chart(dirCanvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            datasets: [
+              {
+                label: 'Richtung',
+                data: dirData,
+                showLine: false,
+                borderColor: 'transparent',
+                backgroundColor: 'transparent',
+                pointRadius: 0,
+                pointHoverRadius: 0,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            layout: { padding: { left: 0, right: SHARED_RIGHT_PAD, top: 0, bottom: 0 } },
+            interaction: { mode: 'index', axis: 'x', intersect: false },
+            onHover(_event, elements) {
+              const idx = elements?.length ? elements[0].index : null;
+              if (idx !== null && idx !== undefined) {
+                syncPairHover(idx);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: false },
+            },
+            scales: {
+              x: {
+                type: 'linear',
+                min: minMs,
+                max: maxMs,
+                bounds: 'ticks',
+                offset: false,
+                grid: { color: 'rgba(148,163,184,0.08)' },
+                ticks: {
+                  color: '#94a3b8',
+                  maxRotation: 0,
+                  autoSkip: true,
+                  maxTicksLimit: 6,
+                  font: { size: 10, family: 'monospace' },
+                  callback(val) {
+                    if (dayBoundaries.some((b) => Math.abs(b - val) < 15 * 60 * 1000)) return '';
+                    const d = new Date(val);
+                    return d.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' });
+                  },
+                },
+              },
+              y: {
+                min: 0,
+                max: 360,
+                afterFit(axis) { axis.width = SHARED_Y_AXIS_WIDTH; },
+                grid: { color: 'rgba(148,163,184,0.12)' },
+                afterBuildTicks(axis) {
+                  axis.ticks = cardinalTicks.map((t) => ({ value: t.deg }));
+                },
+                ticks: {
+                  color: state.theme === 'dark' ? '#facc15' : '#b45309',
+                  autoSkip: false,
+                  padding: 4,
+                  font: { size: 10, family: 'monospace' },
+                  callback(val) {
+                    const hit = cardinalTicks.find((t) => t.deg === Number(val));
+                    return hit ? hit.label : degToCardinal4(val);
+                  },
+                },
+              },
+            },
+          },
+          plugins: [makeDayChangePlugin(true), directionArrowsPlugin, hoverGuidePlugin],
+        });
+
+        const clearHover = () => {
+          hoverIdx = activeIdx;
+          setReadout(activeIdx, true);
+          [windChart, dirChart].forEach((c) => {
+            if (!c) return;
+            c.setActiveElements([]);
+            c.update('none');
+          });
+        };
+
+        windCanvas.addEventListener('mouseleave', clearHover);
+        dirCanvas.addEventListener('mouseleave', clearHover);
+        stationChartInstances.set(s.id, windChart);
+        stationChartInstances.set(`dir-${s.id}`, dirChart);
+      });
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'light' ? 'light' : 'dark';
+      localStorage.setItem('alpineWindTheme', state.theme);
+      const root = document.documentElement;
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#090d16' : '#f1f5f9');
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        const active = btn.dataset.theme === state.theme;
+        btn.className = active
+          ? 'theme-btn w-8 h-8 sm:w-9 sm:h-8 rounded-lg flex items-center justify-center transition-all bg-sky-500 text-slate-950 shadow'
+          : 'theme-btn w-8 h-8 sm:w-9 sm:h-8 rounded-lg flex items-center justify-center transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white';
+      });
+    }
+
+    function initEvents() {
+      const timeSlider = document.getElementById('timeSlider');
+      timeSlider.addEventListener('input', (e) => {
+        state.timeIndex = Number(e.target.value);
+        renderAll();
+      });
+
+      document.querySelectorAll('.range-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setRangeHours(Number(btn.dataset.range)));
+      });
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.theme);
+          renderAll();
+        });
+      });
+      applyTheme(state.theme);
+
+      let externalPopupLock = false;
+      function openExternalAppWindow(url, winName) {
+        if (externalPopupLock) return;
+        externalPopupLock = true;
+        setTimeout(() => { externalPopupLock = false; }, 350);
+
+        const features = 'popup=yes,width=1280,height=820,noopener,noreferrer';
+        try {
+          window.open(url, winName || '_blank', features);
+        } catch {
+          // Kein zweiter window.open-Fallback, um Doppel-Fenster zu vermeiden
+        }
+      }
+
+      document.querySelectorAll('.app-popup-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openExternalAppWindow(link.href, link.dataset.popupWin);
+        });
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', refreshData);
+
+      document.getElementById('closeStationInfoBtn').addEventListener('click', closeStationInfoModal);
+      document.getElementById('stationInfoModal').addEventListener('click', (e) => {
+        if (e.target.id === 'stationInfoModal') closeStationInfoModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeStationInfoModal();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initEvents();
+      refreshData();
+      startAutoRefresh();
+    });
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service Worker Registrierung fehlgeschlagen:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
