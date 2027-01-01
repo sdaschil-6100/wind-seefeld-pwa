@@ -242,15 +242,15 @@
           <span id="legVal1">&lt;28</span>
         </span>
         <span class="inline-flex items-center gap-1 whitespace-nowrap">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 shrink-0"></span>
           <span id="legVal2">28–35</span>
         </span>
         <span class="inline-flex items-center gap-1 whitespace-nowrap">
-          <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-orange-400 shrink-0"></span>
           <span id="legVal3">35–45</span>
         </span>
         <span class="inline-flex items-center gap-1 whitespace-nowrap">
-          <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0"></span>
           <span id="legVal4">&gt;45</span>
         </span>
       </div>
@@ -672,12 +672,13 @@
       return withUnit ? `${val} ${cfg.label}` : val;
     }
 
+    // Farbcodierung: <28 grün, 28–35 gelb, 35–45 orange, >45 signalrot
     function windColorMeta(kmh) {
       if (!isFiniteNum(kmh)) return { label: '—', text: 'text-slate-500', bar: '#475569' };
       if (kmh < 28)  return { label: 'Schwach', text: 'text-emerald-600 dark:text-emerald-400', bar: '#34d399' };
-      if (kmh <= 35) return { label: 'Mäßig',   text: 'text-amber-600 dark:text-amber-400',   bar: '#fbbf24' };
-      if (kmh <= 45) return { label: 'Stark',   text: 'text-rose-600 dark:text-rose-400',    bar: '#f43f5e' };
-      return { label: 'Extrem', text: 'text-purple-600 dark:text-purple-400', bar: '#a855f7' };
+      if (kmh <= 35) return { label: 'Mäßig',   text: 'text-yellow-600 dark:text-yellow-400',   bar: '#facc15' };
+      if (kmh <= 45) return { label: 'Stark',   text: 'text-orange-600 dark:text-orange-400',   bar: '#fb923c' };
+      return { label: 'Extrem', text: 'text-red-600 dark:text-red-500', bar: '#dc2626' };
     }
 
     function degToCompass(deg) {
@@ -724,7 +725,7 @@
         info: 'bg-slate-900 border-sky-500/40 text-sky-200',
         success: 'bg-slate-900 border-emerald-500/40 text-emerald-200',
         warn: 'bg-slate-900 border-amber-500/40 text-amber-200',
-        error: 'bg-slate-900 border-rose-500/40 text-rose-200',
+        error: 'bg-slate-900 border-red-600/50 text-red-200',
       };
       const el = document.createElement('div');
       el.className = `px-4 py-3 rounded-xl border shadow-xl text-xs font-medium ${colors[type] || colors.info}`;
@@ -1165,12 +1166,12 @@
 
       grad.addColorStop(0,   rgba(52, 211, 153));
       grad.addColorStop(s28, rgba(52, 211, 153));
-      grad.addColorStop(s28, rgba(251, 191, 36));
-      grad.addColorStop(s35, rgba(251, 191, 36));
-      grad.addColorStop(s35, rgba(244, 63, 94));
-      grad.addColorStop(s45, rgba(244, 63, 94));
-      grad.addColorStop(s45, rgba(168, 85, 247));
-      grad.addColorStop(1,   rgba(168, 85, 247));
+      grad.addColorStop(s28, rgba(250, 204, 21));
+      grad.addColorStop(s35, rgba(250, 204, 21));
+      grad.addColorStop(s35, rgba(251, 146, 60));
+      grad.addColorStop(s45, rgba(251, 146, 60));
+      grad.addColorStop(s45, rgba(220, 38, 38));
+      grad.addColorStop(1,   rgba(220, 38, 38));
 
       return grad;
     }
@@ -1222,7 +1223,7 @@
                 if (!isFiniteNum(gustValues[dataIndex])) return 'rgba(71, 85, 105, 0.3)';
                 return createAxisCodingGradient(chart, cfg.factor, 0.58);
               },
-              borderColor: 'rgba(244, 63, 94, 0.9)',
+              borderColor: 'rgba(220, 38, 38, 0.9)',
               borderWidth: 1.2,
               borderRadius: 6,
             },
@@ -1241,7 +1242,7 @@
                   const fc = state.theme === 'dark' ? '#ffffff' : '#0f172a';
                   return [
                     { text: `Mittelwind (${cfg.label})`, fillStyle: 'rgba(52, 211, 153, 0.95)', strokeStyle: 'transparent', lineWidth: 0, fontColor: fc, hidden: !chart.isDatasetVisible(0), datasetIndex: 0 },
-                    { text: `Windspitze / Böe (${cfg.label})`, fillStyle: 'rgba(251, 191, 36, 0.58)', strokeStyle: 'rgba(244, 63, 94, 0.9)', lineWidth: 1.2, fontColor: fc, hidden: !chart.isDatasetVisible(1), datasetIndex: 1 },
+                    { text: `Windspitze / Böe (${cfg.label})`, fillStyle: 'rgba(250, 204, 21, 0.58)', strokeStyle: 'rgba(220, 38, 38, 0.9)', lineWidth: 1.2, fontColor: fc, hidden: !chart.isDatasetVisible(1), datasetIndex: 1 },
                   ];
                 },
               },
@@ -1340,14 +1341,28 @@
           const area = chart.chartArea;
           if (!yScale || !area) return;
 
-          const thresholds = [
-            { kmh: 28, color: 'rgba(251, 191, 36, 0.55)' },
-            { kmh: 35, color: 'rgba(244, 63, 94, 0.55)' },
-            { kmh: 45, color: 'rgba(168, 85, 247, 0.6)' },
-          ];
-
           const ctx = chart.ctx;
           ctx.save();
+
+          // Leichte rote Hinterlegung der Fläche ab 60 km/h
+          const y60 = 60 * cfg.factor;
+          if (y60 < yScale.max) {
+            const topPx = area.top;
+            const bottomPx = Math.min(area.bottom, Math.max(area.top, yScale.getPixelForValue(y60)));
+            if (bottomPx > topPx) {
+              ctx.fillStyle = state.theme === 'dark'
+                ? 'rgba(220, 38, 38, 0.16)'
+                : 'rgba(220, 38, 38, 0.11)';
+              ctx.fillRect(area.left, topPx, area.right - area.left, bottomPx - topPx);
+            }
+          }
+
+          const thresholds = [
+            { kmh: 28, color: 'rgba(250, 204, 21, 0.55)' },
+            { kmh: 35, color: 'rgba(251, 146, 60, 0.55)' },
+            { kmh: 45, color: 'rgba(220, 38, 38, 0.65)' },
+          ];
+
           ctx.lineWidth = 0.9;
           ctx.setLineDash([4, 4]);
           thresholds.forEach((t) => {
