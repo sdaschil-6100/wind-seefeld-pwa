@@ -1,20 +1,18 @@
 {
-  "timestamp": "2027-01-01T00:00:00+00:00",
+  "timestamp": "2027-01-01T00:10:00+00:00",
   "stations": [
     {
       "id": "zugspitze",
       "name": "Zugspitze",
-      "avgKmh": 35,
-      "gustKmh": 64,
-      "dirDeg": 260,
-      "time": "2026-12-31T23:20:00+00:00",
+      "avgKmh": 30,
+      "gustKmh": 56,
+      "dirDeg": 270,
+      "time": "2026-12-31T23:50:00+00:00",
       "source": "DWD Open Data",
       "interval": "10 min",
       "status": "live",
       "history": {
         "labels": [
-          "Mi 00:15",
-          "Mi 00:30",
           "Mi 00:45",
           "Mi 01:00",
           "Mi 01:15",
@@ -205,11 +203,11 @@
           "Do 23:30",
           "Do 23:45",
           "Fr 00:00",
-          "Fr 00:15"
+          "Fr 00:15",
+          "Fr 00:30",
+          "Fr 00:45"
         ],
         "avgSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -400,11 +398,11 @@
           41,
           46,
           42,
-          44
+          44,
+          26,
+          30
         ],
         "gustSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -595,11 +593,11 @@
           64,
           72,
           81,
-          79
+          79,
+          50,
+          56
         ],
         "dirSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -790,11 +788,11 @@
           250,
           250,
           240,
-          260
+          260,
+          260,
+          270
         ],
         "timesSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -985,7 +983,9 @@
           "2026-12-31T22:30:00+00:00",
           "2026-12-31T22:40:00+00:00",
           "2026-12-31T23:00:00+00:00",
-          "2026-12-31T23:10:00+00:00"
+          "2026-12-31T23:10:00+00:00",
+          "2026-12-31T23:30:00+00:00",
+          "2026-12-31T23:40:00+00:00"
         ]
       }
     },
@@ -994,8 +994,8 @@
       "name": "Hohe Munde",
       "avgKmh": 14,
       "gustKmh": 45,
-      "dirDeg": 220,
-      "time": "2027-01-01T00:00:00+00:00",
+      "dirDeg": 221,
+      "time": "2027-01-01T00:10:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
@@ -1388,7 +1388,7 @@
           11,
           15,
           16,
-          14
+          15
         ],
         "gustSeries": [
           25,
@@ -1583,7 +1583,7 @@
           33,
           38,
           44,
-          45
+          37
         ],
         "dirSeries": [
           188,
@@ -1778,7 +1778,7 @@
           248,
           241,
           202,
-          220
+          213
         ],
         "timesSeries": [
           "2026-12-30T00:00:00+00:00",
@@ -1983,7 +1983,7 @@
       "avgKmh": 32,
       "gustKmh": 65,
       "dirDeg": 214,
-      "time": "2027-01-01T00:00:00+00:00",
+      "time": "2027-01-01T00:10:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
@@ -2376,7 +2376,7 @@
           40,
           42,
           42,
-          32
+          34
         ],
         "gustSeries": [
           41,
@@ -2571,7 +2571,7 @@
           55,
           55,
           56,
-          65
+          51
         ],
         "dirSeries": [
           229,
@@ -2766,7 +2766,7 @@
           214,
           214,
           214,
-          214
+          216
         ],
         "timesSeries": [
           "2026-12-30T00:00:00+00:00",
@@ -2968,10 +2968,10 @@
     {
       "id": "patscherkofel",
       "name": "Patscherkofel",
-      "avgKmh": 16,
-      "gustKmh": 29,
-      "dirDeg": 287,
-      "time": "2027-01-01T00:00:00+00:00",
+      "avgKmh": 23,
+      "gustKmh": 31,
+      "dirDeg": 289,
+      "time": "2027-01-01T00:10:00+00:00",
       "source": "GeoSphere Austria TAWES",
       "interval": "10 min",
       "status": "live",
@@ -3956,10 +3956,10 @@
     {
       "id": "rosshuette",
       "name": "Rosshütte",
-      "avgKmh": 13,
-      "gustKmh": 25,
-      "dirDeg": 198,
-      "time": "2027-01-01T00:00:00+00:00",
+      "avgKmh": 14,
+      "gustKmh": 33,
+      "dirDeg": 199,
+      "time": "2027-01-01T00:10:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
@@ -4352,7 +4352,7 @@
           14,
           14,
           13,
-          13
+          14
         ],
         "gustSeries": [
           11,
@@ -4547,7 +4547,7 @@
           22,
           22,
           19,
-          25
+          21
         ],
         "dirSeries": [
           197,
@@ -4742,7 +4742,7 @@
           200,
           196,
           183,
-          198
+          201
         ],
         "timesSeries": [
           "2026-12-30T00:00:00+00:00",
@@ -4946,8 +4946,8 @@
       "name": "Seefeld Ort",
       "avgKmh": 6,
       "gustKmh": 9,
-      "dirDeg": 233,
-      "time": "2027-01-01T00:00:00+00:00",
+      "dirDeg": 225,
+      "time": "2027-01-01T00:10:00+00:00",
       "source": "GeoSphere Austria TAWES",
       "interval": "10 min",
       "status": "live",
