@@ -1,20 +1,18 @@
 {
-  "timestamp": "2027-01-02T00:00:00+00:00",
+  "timestamp": "2027-01-02T00:10:00+00:00",
   "stations": [
     {
       "id": "zugspitze",
       "name": "Zugspitze",
-      "avgKmh": 53,
-      "gustKmh": 87,
-      "dirDeg": 220,
-      "time": "2027-01-01T23:20:00+00:00",
+      "avgKmh": 29,
+      "gustKmh": 63,
+      "dirDeg": 230,
+      "time": "2027-01-01T23:50:00+00:00",
       "source": "DWD Open Data",
       "interval": "10 min",
       "status": "live",
       "history": {
         "labels": [
-          "Do 00:15",
-          "Do 00:30",
           "Do 00:45",
           "Do 01:00",
           "Do 01:15",
@@ -205,11 +203,11 @@
           "Fr 23:30",
           "Fr 23:45",
           "Sa 00:00",
-          "Sa 00:15"
+          "Sa 00:15",
+          "Sa 00:30",
+          "Sa 00:45"
         ],
         "avgSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -400,11 +398,11 @@
           35,
           41,
           60,
-          57
+          57,
+          45,
+          42
         ],
         "gustSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -595,11 +593,11 @@
           68,
           68,
           90,
-          84
+          84,
+          80,
+          75
         ],
         "dirSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -790,11 +788,11 @@
           250,
           230,
           240,
-          250
+          250,
+          190,
+          230
         ],
         "timesSeries": [
-          null,
-          null,
           null,
           null,
           null,
@@ -985,7 +983,9 @@
           "2027-01-01T22:30:00+00:00",
           "2027-01-01T22:40:00+00:00",
           "2027-01-01T23:00:00+00:00",
-          "2027-01-01T23:10:00+00:00"
+          "2027-01-01T23:10:00+00:00",
+          "2027-01-01T23:30:00+00:00",
+          "2027-01-01T23:40:00+00:00"
         ]
       }
     },
@@ -994,8 +994,8 @@
       "name": "Hohe Munde",
       "avgKmh": 23,
       "gustKmh": 73,
-      "dirDeg": 226,
-      "time": "2027-01-02T00:00:00+00:00",
+      "dirDeg": 227,
+      "time": "2027-01-02T00:10:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
@@ -1583,7 +1583,7 @@
           48,
           43,
           48,
-          73
+          56
         ],
         "dirSeries": [
           196,
@@ -1778,7 +1778,7 @@
           249,
           234,
           221,
-          226
+          230
         ],
         "timesSeries": [
           "2026-12-31T00:00:00+00:00",
@@ -1983,7 +1983,7 @@
       "avgKmh": 26,
       "gustKmh": 63,
       "dirDeg": 207,
-      "time": "2027-01-02T00:00:00+00:00",
+      "time": "2027-01-02T00:10:00+00:00",
       "source": "LWD Tirol / lawinen.report",
       "interval": "3 h",
       "status": "live",
@@ -2376,7 +2376,7 @@
           35,
           22,
           34,
-          26
+          28
         ],
         "gustSeries": [
           13,
@@ -2571,7 +2571,7 @@
           51,
           51,
           54,
-          63
+          54
         ],
         "dirSeries": [
           155,
@@ -2766,7 +2766,7 @@
           204,
           189,
           202,
-          207
+          208
         ],
         "timesSeries": [
           "2026-12-31T00:00:00+00:00",
@@ -2968,10 +2968,10 @@
     {
       "id": "patscherkofel",
       "name": "Patscherkofel",
-      "avgKmh": 76,
-      "gustKmh": 103,
-      "dirDeg": 167,
-      "time": "2027-01-02T00:00:00+00:00",
+      "avgKmh": 78,
+      "gustKmh": 99,
+      "dirDeg": 170,
+      "time": "2027-01-02T00:10:00+00:00",
       "source": "GeoSphere Austria TAWES",
       "interval": "10 min",
       "status": "live",
@@ -4944,10 +4944,10 @@
     {
       "id": "seefeld_ort",
       "name": "Seefeld Ort",
-      "avgKmh": 3,
-      "gustKmh": 12,
-      "dirDeg": 244,
-      "time": "2027-01-02T00:00:00+00:00",
+      "avgKmh": 4,
+      "gustKmh": 9,
+      "dirDeg": 258,
+      "time": "2027-01-02T00:10:00+00:00",
       "source": "GeoSphere Austria TAWES",
       "interval": "10 min",
       "status": "live",
